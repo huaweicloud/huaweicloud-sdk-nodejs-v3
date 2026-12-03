@@ -17,6 +17,7 @@ export class ShowDesktopPoolDetailResponse extends SdkResponse {
     private 'desktop_count'?: number;
     private 'desktop_used'?: number;
     private 'availability_zone'?: string;
+    private 'site_type'?: string;
     private 'subnet_id'?: string;
     private 'subnet_ids'?: Array<string>;
     public product?: ProductInfo;
@@ -44,6 +45,7 @@ export class ShowDesktopPoolDetailResponse extends SdkResponse {
     private 'vpc_id'?: string;
     private 'isolation_num'?: number;
     public domain?: string;
+    private 'backup_vault_id'?: string;
     public constructor() { 
         super();
     }
@@ -112,6 +114,16 @@ export class ShowDesktopPoolDetailResponse extends SdkResponse {
     }
     public get availabilityZone(): string | undefined {
         return this['availability_zone'];
+    }
+    public withSiteType(siteType: string): ShowDesktopPoolDetailResponse {
+        this['site_type'] = siteType;
+        return this;
+    }
+    public set siteType(siteType: string  | undefined) {
+        this['site_type'] = siteType;
+    }
+    public get siteType(): string | undefined {
+        return this['site_type'];
     }
     public withSubnetId(subnetId: string): ShowDesktopPoolDetailResponse {
         this['subnet_id'] = subnetId;
@@ -358,5 +370,15 @@ export class ShowDesktopPoolDetailResponse extends SdkResponse {
     public withDomain(domain: string): ShowDesktopPoolDetailResponse {
         this['domain'] = domain;
         return this;
+    }
+    public withBackupVaultId(backupVaultId: string): ShowDesktopPoolDetailResponse {
+        this['backup_vault_id'] = backupVaultId;
+        return this;
+    }
+    public set backupVaultId(backupVaultId: string  | undefined) {
+        this['backup_vault_id'] = backupVaultId;
+    }
+    public get backupVaultId(): string | undefined {
+        return this['backup_vault_id'];
     }
 }

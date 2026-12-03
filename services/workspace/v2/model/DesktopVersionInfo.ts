@@ -7,6 +7,7 @@ export class DesktopVersionInfo {
     public username?: string;
     public status?: string;
     private 'task_status'?: string;
+    private 'desktop_pool_id'?: string;
     public constructor() { 
     }
     public withDesktopId(desktopId: string): DesktopVersionInfo {
@@ -50,5 +51,15 @@ export class DesktopVersionInfo {
     }
     public get taskStatus(): string | undefined {
         return this['task_status'];
+    }
+    public withDesktopPoolId(desktopPoolId: string): DesktopVersionInfo {
+        this['desktop_pool_id'] = desktopPoolId;
+        return this;
+    }
+    public set desktopPoolId(desktopPoolId: string  | undefined) {
+        this['desktop_pool_id'] = desktopPoolId;
+    }
+    public get desktopPoolId(): string | undefined {
+        return this['desktop_pool_id'];
     }
 }

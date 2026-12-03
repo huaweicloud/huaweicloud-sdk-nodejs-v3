@@ -12,6 +12,7 @@ export class LdapConfig {
     private 'username_attribute'?: string;
     private 'object_class'?: string;
     private 'security_type'?: LdapConfigSecurityTypeEnum | string;
+    private 'platform_auth_enabled'?: boolean;
     public constructor() { 
     }
     public withHost(host: string): LdapConfig {
@@ -111,6 +112,16 @@ export class LdapConfig {
     }
     public get securityType(): LdapConfigSecurityTypeEnum | string | undefined {
         return this['security_type'];
+    }
+    public withPlatformAuthEnabled(platformAuthEnabled: boolean): LdapConfig {
+        this['platform_auth_enabled'] = platformAuthEnabled;
+        return this;
+    }
+    public set platformAuthEnabled(platformAuthEnabled: boolean  | undefined) {
+        this['platform_auth_enabled'] = platformAuthEnabled;
+    }
+    public get platformAuthEnabled(): boolean | undefined {
+        return this['platform_auth_enabled'];
     }
 }
 

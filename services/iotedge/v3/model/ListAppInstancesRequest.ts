@@ -2,6 +2,8 @@
 
 export class ListAppInstancesRequest {
     private 'cluster_id'?: string;
+    public limit?: number;
+    public offset?: number;
     public constructor(clusterId?: string) { 
         this['cluster_id'] = clusterId;
     }
@@ -14,5 +16,13 @@ export class ListAppInstancesRequest {
     }
     public get clusterId(): string | undefined {
         return this['cluster_id'];
+    }
+    public withLimit(limit: number): ListAppInstancesRequest {
+        this['limit'] = limit;
+        return this;
+    }
+    public withOffset(offset: number): ListAppInstancesRequest {
+        this['offset'] = offset;
+        return this;
     }
 }

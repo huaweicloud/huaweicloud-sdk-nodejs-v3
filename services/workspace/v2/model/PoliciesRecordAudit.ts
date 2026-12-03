@@ -6,6 +6,7 @@ export class PoliciesRecordAudit {
     public rules?: PoliciesRecordAuditRules;
     private 'storage_type'?: string;
     private 'obs_bucket_source'?: string;
+    private 'obs_location'?: string;
     private 'obs_bucket_name'?: string;
     private 'retention_duration'?: number;
     private 'reminder_frequency'?: number;
@@ -38,6 +39,16 @@ export class PoliciesRecordAudit {
     }
     public get obsBucketSource(): string | undefined {
         return this['obs_bucket_source'];
+    }
+    public withObsLocation(obsLocation: string): PoliciesRecordAudit {
+        this['obs_location'] = obsLocation;
+        return this;
+    }
+    public set obsLocation(obsLocation: string  | undefined) {
+        this['obs_location'] = obsLocation;
+    }
+    public get obsLocation(): string | undefined {
+        return this['obs_location'];
     }
     public withObsBucketName(obsBucketName: string): PoliciesRecordAudit {
         this['obs_bucket_name'] = obsBucketName;

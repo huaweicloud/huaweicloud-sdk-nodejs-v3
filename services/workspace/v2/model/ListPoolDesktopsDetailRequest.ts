@@ -27,6 +27,7 @@ export class ListPoolDesktopsDetailRequest {
     private 'is_support_internet'?: boolean;
     private 'availability_zone'?: string;
     public isolated?: boolean;
+    private 'agent_version'?: string;
     public constructor(poolId?: string) { 
         this['pool_id'] = poolId;
     }
@@ -260,6 +261,16 @@ export class ListPoolDesktopsDetailRequest {
         this['isolated'] = isolated;
         return this;
     }
+    public withAgentVersion(agentVersion: string): ListPoolDesktopsDetailRequest {
+        this['agent_version'] = agentVersion;
+        return this;
+    }
+    public set agentVersion(agentVersion: string  | undefined) {
+        this['agent_version'] = agentVersion;
+    }
+    public get agentVersion(): string | undefined {
+        return this['agent_version'];
+    }
 }
 
 /**
@@ -271,6 +282,7 @@ export enum ListPoolDesktopsDetailRequestInconsistentTypeEnum {
     IMAGE_ID = 'IMAGE_ID',
     DISK_NUM = 'DISK_NUM',
     DISK_SIZE = 'DISK_SIZE',
+    DISK_TYPE = 'DISK_TYPE',
     AUTO_ISOLATION = 'AUTO_ISOLATION'
 }
 /**

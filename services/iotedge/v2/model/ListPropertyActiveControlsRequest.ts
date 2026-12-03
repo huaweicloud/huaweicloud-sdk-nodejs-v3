@@ -5,6 +5,8 @@ export class ListPropertyActiveControlsRequest {
     private 'device_id'?: string;
     private 'service_id'?: string;
     public property?: string;
+    public limit?: number;
+    public offset?: number;
     public constructor(edgeNodeId?: string, deviceId?: string, property?: string) { 
         this['edge_node_id'] = edgeNodeId;
         this['device_id'] = deviceId;
@@ -42,6 +44,14 @@ export class ListPropertyActiveControlsRequest {
     }
     public withProperty(property: string): ListPropertyActiveControlsRequest {
         this['property'] = property;
+        return this;
+    }
+    public withLimit(limit: number): ListPropertyActiveControlsRequest {
+        this['limit'] = limit;
+        return this;
+    }
+    public withOffset(offset: number): ListPropertyActiveControlsRequest {
+        this['offset'] = offset;
         return this;
     }
 }

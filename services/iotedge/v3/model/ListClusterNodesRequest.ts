@@ -2,6 +2,8 @@
 
 export class ListClusterNodesRequest {
     private 'cluster_id'?: string;
+    public limit?: number;
+    public offset?: number;
     public constructor(clusterId?: string) { 
         this['cluster_id'] = clusterId;
     }
@@ -14,5 +16,13 @@ export class ListClusterNodesRequest {
     }
     public get clusterId(): string | undefined {
         return this['cluster_id'];
+    }
+    public withLimit(limit: number): ListClusterNodesRequest {
+        this['limit'] = limit;
+        return this;
+    }
+    public withOffset(offset: number): ListClusterNodesRequest {
+        this['offset'] = offset;
+        return this;
     }
 }

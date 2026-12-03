@@ -2,6 +2,7 @@ import { AuthTypeEnum } from './AuthTypeEnum';
 import { LoginCaptchaConfig } from './LoginCaptchaConfig';
 import { RadiusGatewayConfig } from './RadiusGatewayConfig';
 import { Saml2AuthConfig } from './Saml2AuthConfig';
+import { ThirdGatewayConfigInfo } from './ThirdGatewayConfigInfo';
 import { ThirdPartyAuthConfig } from './ThirdPartyAuthConfig';
 
 
@@ -15,6 +16,8 @@ export class AuthMethodConfigRequest {
     private 'saml2_auth_config'?: Saml2AuthConfig;
     private 'sms_login_enabled'?: boolean;
     private 'login_captcha'?: LoginCaptchaConfig;
+    private 'third_gateway_config'?: ThirdGatewayConfigInfo;
+    private 'ad_emergency_mode'?: string;
     public constructor() { 
     }
     public withId(id: string): AuthMethodConfigRequest {
@@ -100,5 +103,25 @@ export class AuthMethodConfigRequest {
     }
     public get loginCaptcha(): LoginCaptchaConfig | undefined {
         return this['login_captcha'];
+    }
+    public withThirdGatewayConfig(thirdGatewayConfig: ThirdGatewayConfigInfo): AuthMethodConfigRequest {
+        this['third_gateway_config'] = thirdGatewayConfig;
+        return this;
+    }
+    public set thirdGatewayConfig(thirdGatewayConfig: ThirdGatewayConfigInfo  | undefined) {
+        this['third_gateway_config'] = thirdGatewayConfig;
+    }
+    public get thirdGatewayConfig(): ThirdGatewayConfigInfo | undefined {
+        return this['third_gateway_config'];
+    }
+    public withAdEmergencyMode(adEmergencyMode: string): AuthMethodConfigRequest {
+        this['ad_emergency_mode'] = adEmergencyMode;
+        return this;
+    }
+    public set adEmergencyMode(adEmergencyMode: string  | undefined) {
+        this['ad_emergency_mode'] = adEmergencyMode;
+    }
+    public get adEmergencyMode(): string | undefined {
+        return this['ad_emergency_mode'];
     }
 }

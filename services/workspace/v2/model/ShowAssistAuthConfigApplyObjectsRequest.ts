@@ -3,6 +3,8 @@
 export class ShowAssistAuthConfigApplyObjectsRequest {
     private 'object_type'?: ShowAssistAuthConfigApplyObjectsRequestObjectTypeEnum | string;
     private 'object_name'?: string;
+    private 'config_id'?: Array<string>;
+    public keyword?: string;
     public offset?: number;
     public limit?: number;
     public constructor() { 
@@ -26,6 +28,20 @@ export class ShowAssistAuthConfigApplyObjectsRequest {
     }
     public get objectName(): string | undefined {
         return this['object_name'];
+    }
+    public withConfigId(configId: Array<string>): ShowAssistAuthConfigApplyObjectsRequest {
+        this['config_id'] = configId;
+        return this;
+    }
+    public set configId(configId: Array<string>  | undefined) {
+        this['config_id'] = configId;
+    }
+    public get configId(): Array<string> | undefined {
+        return this['config_id'];
+    }
+    public withKeyword(keyword: string): ShowAssistAuthConfigApplyObjectsRequest {
+        this['keyword'] = keyword;
+        return this;
     }
     public withOffset(offset: number): ShowAssistAuthConfigApplyObjectsRequest {
         this['offset'] = offset;

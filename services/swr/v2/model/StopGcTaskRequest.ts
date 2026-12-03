@@ -2,8 +2,8 @@
 
 export class StopGcTaskRequest {
     private 'instance_id'?: string;
-    private 'gc_id'?: number;
-    public constructor(instanceId?: string, gcId?: number) { 
+    private 'gc_id'?: string;
+    public constructor(instanceId?: string, gcId?: string) { 
         this['instance_id'] = instanceId;
         this['gc_id'] = gcId;
     }
@@ -17,14 +17,14 @@ export class StopGcTaskRequest {
     public get instanceId(): string | undefined {
         return this['instance_id'];
     }
-    public withGcId(gcId: number): StopGcTaskRequest {
+    public withGcId(gcId: string): StopGcTaskRequest {
         this['gc_id'] = gcId;
         return this;
     }
-    public set gcId(gcId: number  | undefined) {
+    public set gcId(gcId: string  | undefined) {
         this['gc_id'] = gcId;
     }
-    public get gcId(): number | undefined {
+    public get gcId(): string | undefined {
         return this['gc_id'];
     }
 }

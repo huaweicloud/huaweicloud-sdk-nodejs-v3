@@ -21,7 +21,6 @@ import { AppServerTaskStatus } from './model/AppServerTaskStatus';
 import { AppSession } from './model/AppSession';
 import { AppStateEnum } from './model/AppStateEnum';
 import { AppTypeEnum } from './model/AppTypeEnum';
-import { ApsJobResourceInfo } from './model/ApsJobResourceInfo';
 import { AssignShareFolderReq } from './model/AssignShareFolderReq';
 import { AssignUserFolderReq } from './model/AssignUserFolderReq';
 import { Assignment } from './model/Assignment';
@@ -104,6 +103,9 @@ import { BatchStartServerResponse } from './model/BatchStartServerResponse';
 import { BatchStopServerRequest } from './model/BatchStopServerRequest';
 import { BatchStopServerResponse } from './model/BatchStopServerResponse';
 import { BatchUpdateAppReq } from './model/BatchUpdateAppReq';
+import { BatchUpdateSidReq } from './model/BatchUpdateSidReq';
+import { BatchUpdateSidRequest } from './model/BatchUpdateSidRequest';
+import { BatchUpdateSidResponse } from './model/BatchUpdateSidResponse';
 import { BatchUpdateTsviRequest } from './model/BatchUpdateTsviRequest';
 import { BatchUpdateTsviResponse } from './model/BatchUpdateTsviResponse';
 import { BatchUpgradeHdaVersionReq } from './model/BatchUpgradeHdaVersionReq';
@@ -146,6 +148,9 @@ import { ContactsConfigurations } from './model/ContactsConfigurations';
 import { CorpConfigInfo } from './model/CorpConfigInfo';
 import { CountImageSubJobsRequest } from './model/CountImageSubJobsRequest';
 import { CountImageSubJobsResponse } from './model/CountImageSubJobsResponse';
+import { CountServerByHdaVersionReq } from './model/CountServerByHdaVersionReq';
+import { CountServerByHdaVersionRequest } from './model/CountServerByHdaVersionRequest';
+import { CountServerByHdaVersionResponse } from './model/CountServerByHdaVersionResponse';
 import { CountSubJobsRequest } from './model/CountSubJobsRequest';
 import { CountSubJobsResponse } from './model/CountSubJobsResponse';
 import { CreateAppGroupReq } from './model/CreateAppGroupReq';
@@ -256,6 +261,8 @@ import { DownloadsConfigurations } from './model/DownloadsConfigurations';
 import { EcsNetWork } from './model/EcsNetWork';
 import { ExportAppConnectionRequest } from './model/ExportAppConnectionRequest';
 import { ExportAppConnectionResponse } from './model/ExportAppConnectionResponse';
+import { ExportServerHdaDetailsRequest } from './model/ExportServerHdaDetailsRequest';
+import { ExportServerHdaDetailsResponse } from './model/ExportServerHdaDetailsResponse';
 import { ExportSessionsReq } from './model/ExportSessionsReq';
 import { ExportSessionsRequest } from './model/ExportSessionsRequest';
 import { ExportSessionsResponse } from './model/ExportSessionsResponse';
@@ -275,6 +282,8 @@ import { FlavorLink } from './model/FlavorLink';
 import { FolderInfo } from './model/FolderInfo';
 import { FolderRedirectionOptions } from './model/FolderRedirectionOptions';
 import { FolderRedirectionV2Options } from './model/FolderRedirectionV2Options';
+import { HdaVersionFilter } from './model/HdaVersionFilter';
+import { HdaVersionStatistic } from './model/HdaVersionStatistic';
 import { HotspotSessionMigrationConfig } from './model/HotspotSessionMigrationConfig';
 import { I18n } from './model/I18n';
 import { ImageAccountInfo } from './model/ImageAccountInfo';
@@ -2273,7 +2282,7 @@ export class WorkspaceAppClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 子任务查询
-     * @param {string} jobType job类型 * &#x60;CREATE_SERVER&#x60; - 创建服务器 * &#x60;DELETE_SERVER&#x60; - 删除服务器 * &#x60;REJOIN_DOMAIN&#x60; - 服务器重新加域 * &#x60;CHANGE_SERVER_IMAGE&#x60; - 修改服务器镜像 * &#x60;REINSTALL_OS&#x60; - 服务器重装操作系统 * &#x60;MIGRATE_SERVER&#x60; - 迁移服务器 * &#x60;UPDATE_SERVER_TSVI&#x60; - 更新虚拟IP配置 * &#x60;UPGRADE_ACCESS_AGENT&#x60; - hda升级 * &#x60;SCHEDULED_TASK&#x60; - 定时任务 * &#x60;UPDATE_FREEZE_STATUS&#x60; - 更新服务器冻结状态
+     * @param {string} jobType job类型 * &#x60;CREATE_SERVER&#x60; - 创建服务器 * &#x60;DELETE_SERVER&#x60; - 删除服务器 * &#x60;REJOIN_DOMAIN&#x60; - 服务器重新加域 * &#x60;UPDATE_SERVER_SID&#x60; - 更新服务器SID * &#x60;CHANGE_SERVER_IMAGE&#x60; - 修改服务器镜像 * &#x60;REINSTALL_OS&#x60; - 服务器重装操作系统 * &#x60;MIGRATE_SERVER&#x60; - 迁移服务器 * &#x60;UPDATE_SERVER_TSVI&#x60; - 更新虚拟IP配置 * &#x60;UPGRADE_ACCESS_AGENT&#x60; - hda升级 * &#x60;SCHEDULED_TASK&#x60; - 定时任务 * &#x60;UPDATE_FREEZE_STATUS&#x60; - 更新服务器冻结状态
      * @param {string} [status] job详情的状态： * &#x60;WAITING&#x60; - 等待 * &#x60;RUNNING&#x60; - 运行中 * &#x60;SUCCESS&#x60; - 成功 * &#x60;FAILED&#x60; - 失败 * &#x60;ABNORMAL&#x60; - 异常 * &#x60;ROLLBACK&#x60; - 回滚中 * &#x60;ABORTING&#x60; - 取消
      * @param {number} [offset] 查询的偏移量，默认值0。
      * @param {number} [limit] 查询的数量，值区间[1-100]，默认值10。
@@ -3398,6 +3407,26 @@ export class WorkspaceAppClient {
     }
 
     /**
+     * 批量更新服务器SID。
+     * 该接口为异步接口，可通过返回的job_id查询任务执行状态。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 批量更新服务器SID
+     * @param {BatchUpdateSidReq} batchUpdateSidRequestBody 批量更新服务器SID的请求内容。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public batchUpdateSid(batchUpdateSidRequest?: BatchUpdateSidRequest): Promise<BatchUpdateSidResponse> {
+        const options = ParamCreater().batchUpdateSid(batchUpdateSidRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 批量更新服务器虚拟会话IP配置，按需重启机器。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -3457,6 +3486,25 @@ export class WorkspaceAppClient {
     }
 
     /**
+     * 根据传入的HDA版本号和操作系统类型列表，统计每个版本和操作系统类型组合下的云应用服务器数量。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 按HDA版本统计云应用服务器数量
+     * @param {CountServerByHdaVersionReq} countServerByHdaVersionRequestBody 按HDA版本统计云应用服务器数量的请求内容，传入需要统计的HDA版本号和操作系统类型列表。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public countServerByHdaVersion(countServerByHdaVersionRequest?: CountServerByHdaVersionRequest): Promise<CountServerByHdaVersionResponse> {
+        const options = ParamCreater().countServerByHdaVersion(countServerByHdaVersionRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 创建云服务器接口。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -3497,6 +3545,30 @@ export class WorkspaceAppClient {
     }
 
     /**
+     * 导出服务器的HDA相关信息，支持按HDA版本号和操作系统类型过滤，通过language参数指定导出语言。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 导出服务器的HDA相关信息
+     * @param {string} [serverId] 服务器id。
+     * @param {string} [serverGroupId] 服务器组id。
+     * @param {string} [serverName] 服务器名称。
+     * @param {string} [agentVersion] HDA版本号。
+     * @param {'Windows' | 'Linux'} [osType] 操作系统类型： * &#x60;Windows&#x60; - Windows操作系统 * &#x60;Linux&#x60; - Linux操作系统
+     * @param {'zh-cn' | 'en-us'} [language] 导出语言： * &#x60;zh-cn&#x60; - 中文 * &#x60;en-us&#x60; - 英文
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public exportServerHdaDetails(exportServerHdaDetailsRequest?: ExportServerHdaDetailsRequest): Promise<ExportServerHdaDetailsResponse> {
+        const options = ParamCreater().exportServerHdaDetails(exportServerHdaDetailsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 查询租户的所有HDA最新版本。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -3515,15 +3587,18 @@ export class WorkspaceAppClient {
     }
 
     /**
-     * 查询服务器的HDA相关信息。
+     * 查询服务器的HDA相关信息，支持按HDA版本号和操作系统类型过滤。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询服务器的HDA相关信息
      * @param {number} [offset] 查询的偏移量，默认值0。
      * @param {number} [limit] 查询的数量，值区间[1-100]，默认值10。
+     * @param {string} [serverId] 服务器id。
      * @param {string} [serverGroupId] 服务器组id。
      * @param {string} [serverName] 服务器名称。
+     * @param {string} [agentVersion] HDA版本号。
+     * @param {'Windows' | 'Linux'} [osType] 操作系统类型： * &#x60;Windows&#x60; - Windows操作系统 * &#x60;Linux&#x60; - Linux操作系统
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -10299,6 +10374,45 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 批量更新服务器SID。
+         * 该接口为异步接口，可通过返回的job_id查询任务执行状态。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        batchUpdateSid(batchUpdateSidRequest?: BatchUpdateSidRequest) {
+            const options = {
+                method: "POST",
+                url: "/v1/{project_id}/app-servers/actions/batch-update-sid",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (batchUpdateSidRequest !== null && batchUpdateSidRequest !== undefined) {
+                if (batchUpdateSidRequest instanceof BatchUpdateSidRequest) {
+                    body = batchUpdateSidRequest.body
+                } else {
+                    body = batchUpdateSidRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 批量更新服务器虚拟会话IP配置，按需重启机器。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -10422,6 +10536,44 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 根据传入的HDA版本号和操作系统类型列表，统计每个版本和操作系统类型组合下的云应用服务器数量。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        countServerByHdaVersion(countServerByHdaVersionRequest?: CountServerByHdaVersionRequest) {
+            const options = {
+                method: "POST",
+                url: "/v1/{project_id}/app-servers/statistics/by-version",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (countServerByHdaVersionRequest !== null && countServerByHdaVersionRequest !== undefined) {
+                if (countServerByHdaVersionRequest instanceof CountServerByHdaVersionRequest) {
+                    body = countServerByHdaVersionRequest.body
+                } else {
+                    body = countServerByHdaVersionRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 创建云服务器接口。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -10511,6 +10663,78 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 导出服务器的HDA相关信息，支持按HDA版本号和操作系统类型过滤，通过language参数指定导出语言。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        exportServerHdaDetails(exportServerHdaDetailsRequest?: ExportServerHdaDetailsRequest) {
+            const options = {
+                method: "GET",
+                url: "/v1/{project_id}/app-servers/access-agent/list/export",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let serverId;
+            
+            let serverGroupId;
+            
+            let serverName;
+            
+            let agentVersion;
+            
+            let osType;
+            
+            let language;
+
+            if (exportServerHdaDetailsRequest !== null && exportServerHdaDetailsRequest !== undefined) {
+                if (exportServerHdaDetailsRequest instanceof ExportServerHdaDetailsRequest) {
+                    serverId = exportServerHdaDetailsRequest.serverId;
+                    serverGroupId = exportServerHdaDetailsRequest.serverGroupId;
+                    serverName = exportServerHdaDetailsRequest.serverName;
+                    agentVersion = exportServerHdaDetailsRequest.agentVersion;
+                    osType = exportServerHdaDetailsRequest.osType;
+                    language = exportServerHdaDetailsRequest.language;
+                } else {
+                    serverId = exportServerHdaDetailsRequest['server_id'];
+                    serverGroupId = exportServerHdaDetailsRequest['server_group_id'];
+                    serverName = exportServerHdaDetailsRequest['server_name'];
+                    agentVersion = exportServerHdaDetailsRequest['agent_version'];
+                    osType = exportServerHdaDetailsRequest['os_type'];
+                    language = exportServerHdaDetailsRequest['language'];
+                }
+            }
+
+        
+            if (serverId !== null && serverId !== undefined) {
+                localVarQueryParameter['server_id'] = serverId;
+            }
+            if (serverGroupId !== null && serverGroupId !== undefined) {
+                localVarQueryParameter['server_group_id'] = serverGroupId;
+            }
+            if (serverName !== null && serverName !== undefined) {
+                localVarQueryParameter['server_name'] = serverName;
+            }
+            if (agentVersion !== null && agentVersion !== undefined) {
+                localVarQueryParameter['agent_version'] = agentVersion;
+            }
+            if (osType !== null && osType !== undefined) {
+                localVarQueryParameter['os_type'] = osType;
+            }
+            if (language !== null && language !== undefined) {
+                localVarQueryParameter['language'] = language;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 查询租户的所有HDA最新版本。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -10532,7 +10756,7 @@ export const ParamCreater = function () {
         },
     
         /**
-         * 查询服务器的HDA相关信息。
+         * 查询服务器的HDA相关信息，支持按HDA版本号和操作系统类型过滤。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
          */
@@ -10552,21 +10776,33 @@ export const ParamCreater = function () {
             
             let limit;
             
+            let serverId;
+            
             let serverGroupId;
             
             let serverName;
+            
+            let agentVersion;
+            
+            let osType;
 
             if (listServerHdaDetailsRequest !== null && listServerHdaDetailsRequest !== undefined) {
                 if (listServerHdaDetailsRequest instanceof ListServerHdaDetailsRequest) {
                     offset = listServerHdaDetailsRequest.offset;
                     limit = listServerHdaDetailsRequest.limit;
+                    serverId = listServerHdaDetailsRequest.serverId;
                     serverGroupId = listServerHdaDetailsRequest.serverGroupId;
                     serverName = listServerHdaDetailsRequest.serverName;
+                    agentVersion = listServerHdaDetailsRequest.agentVersion;
+                    osType = listServerHdaDetailsRequest.osType;
                 } else {
                     offset = listServerHdaDetailsRequest['offset'];
                     limit = listServerHdaDetailsRequest['limit'];
+                    serverId = listServerHdaDetailsRequest['server_id'];
                     serverGroupId = listServerHdaDetailsRequest['server_group_id'];
                     serverName = listServerHdaDetailsRequest['server_name'];
+                    agentVersion = listServerHdaDetailsRequest['agent_version'];
+                    osType = listServerHdaDetailsRequest['os_type'];
                 }
             }
 
@@ -10577,11 +10813,20 @@ export const ParamCreater = function () {
             if (limit !== null && limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
             }
+            if (serverId !== null && serverId !== undefined) {
+                localVarQueryParameter['server_id'] = serverId;
+            }
             if (serverGroupId !== null && serverGroupId !== undefined) {
                 localVarQueryParameter['server_group_id'] = serverGroupId;
             }
             if (serverName !== null && serverName !== undefined) {
                 localVarQueryParameter['server_name'] = serverName;
+            }
+            if (agentVersion !== null && agentVersion !== undefined) {
+                localVarQueryParameter['agent_version'] = agentVersion;
+            }
+            if (osType !== null && osType !== undefined) {
+                localVarQueryParameter['os_type'] = osType;
             }
 
             options.queryParams = localVarQueryParameter;

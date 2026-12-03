@@ -9,6 +9,7 @@ export class SiteInfo {
     public status?: string;
     private 'create_time'?: string;
     private 'network_config'?: NetworkConfig;
+    private 'net_flag'?: number;
     public constructor() { 
     }
     public withSiteId(siteId: string): SiteInfo {
@@ -74,6 +75,16 @@ export class SiteInfo {
     }
     public get networkConfig(): NetworkConfig | undefined {
         return this['network_config'];
+    }
+    public withNetFlag(netFlag: number): SiteInfo {
+        this['net_flag'] = netFlag;
+        return this;
+    }
+    public set netFlag(netFlag: number  | undefined) {
+        this['net_flag'] = netFlag;
+    }
+    public get netFlag(): number | undefined {
+        return this['net_flag'];
     }
 }
 

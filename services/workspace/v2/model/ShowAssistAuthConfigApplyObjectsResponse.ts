@@ -1,14 +1,14 @@
-import { ApplyObjects } from './ApplyObjects';
+import { ApplyObjectsForStrategy } from './ApplyObjectsForStrategy';
 
 import { SdkResponse } from "@huaweicloud/huaweicloud-sdk-core/SdkResponse";
 
 export class ShowAssistAuthConfigApplyObjectsResponse extends SdkResponse {
-    public objects?: Array<ApplyObjects>;
+    public objects?: Array<ApplyObjectsForStrategy>;
     private 'total_count'?: number;
     public constructor() { 
         super();
     }
-    public withObjects(objects: Array<ApplyObjects>): ShowAssistAuthConfigApplyObjectsResponse {
+    public withObjects(objects: Array<ApplyObjectsForStrategy>): ShowAssistAuthConfigApplyObjectsResponse {
         this['objects'] = objects;
         return this;
     }

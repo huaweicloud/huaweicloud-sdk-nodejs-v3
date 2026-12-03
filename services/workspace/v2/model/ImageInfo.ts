@@ -13,6 +13,7 @@ export class ImageInfo {
     private 'product_code'?: string;
     private 'created_at'?: string;
     private 'kms_id'?: string;
+    public tags?: Array<string>;
     public constructor() { 
     }
     public withId(id: string): ImageInfo {
@@ -116,5 +117,9 @@ export class ImageInfo {
     }
     public get kmsId(): string | undefined {
         return this['kms_id'];
+    }
+    public withTags(tags: Array<string>): ImageInfo {
+        this['tags'] = tags;
+        return this;
     }
 }

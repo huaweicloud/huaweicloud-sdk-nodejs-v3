@@ -7,6 +7,7 @@ export class ExecuteTriggerUpgradeRequestBody {
     private 'is_notify'?: number;
     private 'extra_params'?: string;
     private 'desktop_sids'?: Array<string>;
+    private 'image_ids'?: Array<string>;
     public constructor(isForceExecute?: number, targetVersion?: string, isNotify?: number) { 
         this['is_force_execute'] = isForceExecute;
         this['target_version'] = targetVersion;
@@ -65,5 +66,15 @@ export class ExecuteTriggerUpgradeRequestBody {
     }
     public get desktopSids(): Array<string> | undefined {
         return this['desktop_sids'];
+    }
+    public withImageIds(imageIds: Array<string>): ExecuteTriggerUpgradeRequestBody {
+        this['image_ids'] = imageIds;
+        return this;
+    }
+    public set imageIds(imageIds: Array<string>  | undefined) {
+        this['image_ids'] = imageIds;
+    }
+    public get imageIds(): Array<string> | undefined {
+        return this['image_ids'];
     }
 }

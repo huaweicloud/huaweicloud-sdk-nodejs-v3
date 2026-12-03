@@ -18,6 +18,9 @@ import { BackupPolicy } from './model/BackupPolicy';
 import { BackupSpaceUsage } from './model/BackupSpaceUsage';
 import { BackupStrategyOption } from './model/BackupStrategyOption';
 import { BackupStrategyResult } from './model/BackupStrategyResult';
+import { BatchDeleteEnlargeFailedNodesRequest } from './model/BatchDeleteEnlargeFailedNodesRequest';
+import { BatchDeleteEnlargeFailedNodesRequestBody } from './model/BatchDeleteEnlargeFailedNodesRequestBody';
+import { BatchDeleteEnlargeFailedNodesResponse } from './model/BatchDeleteEnlargeFailedNodesResponse';
 import { BatchDeleteManualBackupRequest } from './model/BatchDeleteManualBackupRequest';
 import { BatchDeleteManualBackupRequestBody } from './model/BatchDeleteManualBackupRequestBody';
 import { BatchDeleteManualBackupResponse } from './model/BatchDeleteManualBackupResponse';
@@ -378,6 +381,8 @@ import { ShowBackupPoliciesResponse } from './model/ShowBackupPoliciesResponse';
 import { ShowBackupPolicyRequest } from './model/ShowBackupPolicyRequest';
 import { ShowBackupPolicyResponse } from './model/ShowBackupPolicyResponse';
 import { ShowBackupPolicyResult } from './model/ShowBackupPolicyResult';
+import { ShowColdVolumeRequest } from './model/ShowColdVolumeRequest';
+import { ShowColdVolumeResponse } from './model/ShowColdVolumeResponse';
 import { ShowConfigurationDetailRequest } from './model/ShowConfigurationDetailRequest';
 import { ShowConfigurationDetailResponse } from './model/ShowConfigurationDetailResponse';
 import { ShowDisasterRecoverySettingsRequest } from './model/ShowDisasterRecoverySettingsRequest';
@@ -542,6 +547,26 @@ export class GaussDBforNoSQLClient {
      */
     public applyConfigurationToInstances(applyConfigurationToInstancesRequest?: ApplyConfigurationToInstancesRequest): Promise<ApplyConfigurationToInstancesResponse> {
         const options = ParamCreater().applyConfigurationToInstances(applyConfigurationToInstancesRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 删除扩容失败的节点
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 删除扩容失败的节点
+     * @param {string} instanceId **参数解释：** 实例ID，可以调用“查询实例列表”接口获取。如果未申请实例，可以调用“创建实例”接口创建。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {BatchDeleteEnlargeFailedNodesRequestBody} batchDeleteEnlargeFailedNodesRequestBody 请求body体。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public batchDeleteEnlargeFailedNodes(batchDeleteEnlargeFailedNodesRequest?: BatchDeleteEnlargeFailedNodesRequest): Promise<BatchDeleteEnlargeFailedNodesResponse> {
+        const options = ParamCreater().batchDeleteEnlargeFailedNodes(batchDeleteEnlargeFailedNodesRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -2711,6 +2736,25 @@ export class GaussDBforNoSQLClient {
     }
 
     /**
+     * 查询实例冷数据存储信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询实例冷数据存储信息
+     * @param {string} instanceId **参数解释：** 实例ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public showColdVolume(showColdVolumeRequest?: ShowColdVolumeRequest): Promise<ShowColdVolumeResponse> {
+        const options = ParamCreater().showColdVolume(showColdVolumeRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 获取指定参数模板的详细信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -3718,6 +3762,52 @@ export const ParamCreater = function () {
 
             options.data = body !== undefined ? body : {};
             options.pathParams = { 'config_id': configId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 删除扩容失败的节点
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        batchDeleteEnlargeFailedNodes(batchDeleteEnlargeFailedNodesRequest?: BatchDeleteEnlargeFailedNodesRequest) {
+            const options = {
+                method: "POST",
+                url: "/v3/{project_id}/instances/{instance_id}/enlarge-failed-nodes/batch-delete",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let instanceId;
+
+            if (batchDeleteEnlargeFailedNodesRequest !== null && batchDeleteEnlargeFailedNodesRequest !== undefined) {
+                if (batchDeleteEnlargeFailedNodesRequest instanceof BatchDeleteEnlargeFailedNodesRequest) {
+                    instanceId = batchDeleteEnlargeFailedNodesRequest.instanceId;
+                    body = batchDeleteEnlargeFailedNodesRequest.body
+                } else {
+                    instanceId = batchDeleteEnlargeFailedNodesRequest['instance_id'];
+                    body = batchDeleteEnlargeFailedNodesRequest['body'];
+                }
+            }
+
+        
+            if (instanceId === null || instanceId === undefined) {
+            throw new RequiredError('instanceId','Required parameter instanceId was null or undefined when calling batchDeleteEnlargeFailedNodes.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'instance_id': instanceId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -8848,6 +8938,43 @@ export const ParamCreater = function () {
         
             if (instanceId === null || instanceId === undefined) {
             throw new RequiredError('instanceId','Required parameter instanceId was null or undefined when calling showBackupPolicy.');
+            }
+
+            options.pathParams = { 'instance_id': instanceId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 查询实例冷数据存储信息。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        showColdVolume(showColdVolumeRequest?: ShowColdVolumeRequest) {
+            const options = {
+                method: "GET",
+                url: "/v3/{project_id}/instances/{instance_id}/cold-volume",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            
+            let instanceId;
+
+            if (showColdVolumeRequest !== null && showColdVolumeRequest !== undefined) {
+                if (showColdVolumeRequest instanceof ShowColdVolumeRequest) {
+                    instanceId = showColdVolumeRequest.instanceId;
+                } else {
+                    instanceId = showColdVolumeRequest['instance_id'];
+                }
+            }
+
+        
+            if (instanceId === null || instanceId === undefined) {
+            throw new RequiredError('instanceId','Required parameter instanceId was null or undefined when calling showColdVolume.');
             }
 
             options.pathParams = { 'instance_id': instanceId, };

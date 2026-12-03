@@ -8,6 +8,7 @@ export class TenantVersionInfo {
     private 'release_note'?: string;
     private 'custom_release_note'?: string;
     private 'version_download_url'?: string;
+    private 'origin_version_download_url'?: string;
     public description?: string;
     private 'version_status'?: string;
     private 'publish_time'?: string;
@@ -71,6 +72,16 @@ export class TenantVersionInfo {
     }
     public get versionDownloadUrl(): string | undefined {
         return this['version_download_url'];
+    }
+    public withOriginVersionDownloadUrl(originVersionDownloadUrl: string): TenantVersionInfo {
+        this['origin_version_download_url'] = originVersionDownloadUrl;
+        return this;
+    }
+    public set originVersionDownloadUrl(originVersionDownloadUrl: string  | undefined) {
+        this['origin_version_download_url'] = originVersionDownloadUrl;
+    }
+    public get originVersionDownloadUrl(): string | undefined {
+        return this['origin_version_download_url'];
     }
     public withDescription(description: string): TenantVersionInfo {
         this['description'] = description;

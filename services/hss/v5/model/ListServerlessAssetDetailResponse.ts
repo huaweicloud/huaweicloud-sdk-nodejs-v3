@@ -17,6 +17,7 @@ export class ListServerlessAssetDetailResponse extends SdkResponse {
     private 'pod_id'?: string;
     private 'pod_name'?: string;
     private 'pod_ip'?: string;
+    private 'protect_status'?: string;
     private 'image_id'?: string;
     private 'image_name'?: string;
     private 'create_time'?: number;
@@ -144,6 +145,16 @@ export class ListServerlessAssetDetailResponse extends SdkResponse {
     }
     public get podIp(): string | undefined {
         return this['pod_ip'];
+    }
+    public withProtectStatus(protectStatus: string): ListServerlessAssetDetailResponse {
+        this['protect_status'] = protectStatus;
+        return this;
+    }
+    public set protectStatus(protectStatus: string  | undefined) {
+        this['protect_status'] = protectStatus;
+    }
+    public get protectStatus(): string | undefined {
+        return this['protect_status'];
     }
     public withImageId(imageId: string): ListServerlessAssetDetailResponse {
         this['image_id'] = imageId;

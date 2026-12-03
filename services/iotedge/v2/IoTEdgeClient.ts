@@ -525,6 +525,8 @@ export class IoTEdgeClient {
      *
      * @summary 查询边缘节点下的主机详情
      * @param {string} edgeNodeId 边缘节点ID
+     * @param {number} [limit] 每页记录数，默认值为10，取值区间为1-1000
+     * @param {number} [offset] 查询的起始位置，取值范围为非负整数，默认为0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -605,6 +607,8 @@ export class IoTEdgeClient {
      *
      * @summary 查询当前边缘软件版本
      * @param {string} edgeNodeId 节点id
+     * @param {number} [limit] 每页记录数，默认值为10，取值区间为1-1000
+     * @param {number} [offset] 查询的起始位置，取值范围为非负整数，默认为0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -689,6 +693,8 @@ export class IoTEdgeClient {
      * @param {string} deviceId 设备ID
      * @param {string} property 设备属性。必选
      * @param {string} [serviceId] 设备服务id。可选，在属性平铺场景不需要填，如果不填则表示service_id为空字符串
+     * @param {number} [limit] 每页记录数，默认值为10，取值区间为1-1000
+     * @param {number} [offset] 查询的起始位置，取值范围为非负整数，默认为0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -793,6 +799,8 @@ export class IoTEdgeClient {
      *
      * @summary 获取协议配置
      * @param {string} protocolType 协议类型
+     * @param {number} [limit] 每页记录数，默认值为10，取值区间为1-1000
+     * @param {number} [offset] 查询的起始位置，取值范围为非负整数，默认为0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1696,6 +1704,8 @@ export class IoTEdgeClient {
      * @summary 查询边缘路由列表
      * @param {string} edgeNodeId 边缘节点ID
      * @param {boolean} [parsed] 是否解析路由
+     * @param {number} [limit] 每页记录数，默认值为10，取值区间为1-1000
+     * @param {number} [offset] 查询的起始位置，取值范围为非负整数，默认为0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1873,6 +1883,8 @@ export class IoTEdgeClient {
      * @summary 导出点位表文件
      * @param {string} edgeNodeId 边缘节点ID
      * @param {string} dsId 采集数据源id，创建数据源配置时设置，节点下唯一。
+     * @param {number} [limit] 每页记录数，默认值为10，取值区间为1-1000
+     * @param {number} [offset] 查询的起始位置，取值范围为非负整数，默认为0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2769,15 +2781,23 @@ export const ParamCreater = function () {
                 headers: {}
             };
             const localVarHeaderParameter = {} as any;
-
+            const localVarQueryParameter = {} as any;
             
             let edgeNodeId;
+            
+            let limit;
+            
+            let offset;
 
             if (showEdgeNodeHostsInfoRequest !== null && showEdgeNodeHostsInfoRequest !== undefined) {
                 if (showEdgeNodeHostsInfoRequest instanceof ShowEdgeNodeHostsInfoRequest) {
                     edgeNodeId = showEdgeNodeHostsInfoRequest.edgeNodeId;
+                    limit = showEdgeNodeHostsInfoRequest.limit;
+                    offset = showEdgeNodeHostsInfoRequest.offset;
                 } else {
                     edgeNodeId = showEdgeNodeHostsInfoRequest['edge_node_id'];
+                    limit = showEdgeNodeHostsInfoRequest['limit'];
+                    offset = showEdgeNodeHostsInfoRequest['offset'];
                 }
             }
 
@@ -2785,7 +2805,14 @@ export const ParamCreater = function () {
             if (edgeNodeId === null || edgeNodeId === undefined) {
             throw new RequiredError('edgeNodeId','Required parameter edgeNodeId was null or undefined when calling showEdgeNodeHostsInfo.');
             }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
 
+            options.queryParams = localVarQueryParameter;
             options.pathParams = { 'edge_node_id': edgeNodeId, };
             options.headers = localVarHeaderParameter;
             return options;
@@ -2951,15 +2978,23 @@ export const ParamCreater = function () {
                 headers: {}
             };
             const localVarHeaderParameter = {} as any;
-
+            const localVarQueryParameter = {} as any;
             
             let edgeNodeId;
+            
+            let limit;
+            
+            let offset;
 
             if (showEdgeNodeSoftwareVersionRequest !== null && showEdgeNodeSoftwareVersionRequest !== undefined) {
                 if (showEdgeNodeSoftwareVersionRequest instanceof ShowEdgeNodeSoftwareVersionRequest) {
                     edgeNodeId = showEdgeNodeSoftwareVersionRequest.edgeNodeId;
+                    limit = showEdgeNodeSoftwareVersionRequest.limit;
+                    offset = showEdgeNodeSoftwareVersionRequest.offset;
                 } else {
                     edgeNodeId = showEdgeNodeSoftwareVersionRequest['edge_node_id'];
+                    limit = showEdgeNodeSoftwareVersionRequest['limit'];
+                    offset = showEdgeNodeSoftwareVersionRequest['offset'];
                 }
             }
 
@@ -2967,7 +3002,14 @@ export const ParamCreater = function () {
             if (edgeNodeId === null || edgeNodeId === undefined) {
             throw new RequiredError('edgeNodeId','Required parameter edgeNodeId was null or undefined when calling showEdgeNodeSoftwareVersion.');
             }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
 
+            options.queryParams = localVarQueryParameter;
             options.pathParams = { 'edge_node_id': edgeNodeId, };
             options.headers = localVarHeaderParameter;
             return options;
@@ -3149,6 +3191,10 @@ export const ParamCreater = function () {
             let property;
             
             let serviceId;
+            
+            let limit;
+            
+            let offset;
 
             if (listPropertyActiveControlsRequest !== null && listPropertyActiveControlsRequest !== undefined) {
                 if (listPropertyActiveControlsRequest instanceof ListPropertyActiveControlsRequest) {
@@ -3156,11 +3202,15 @@ export const ParamCreater = function () {
                     deviceId = listPropertyActiveControlsRequest.deviceId;
                     property = listPropertyActiveControlsRequest.property;
                     serviceId = listPropertyActiveControlsRequest.serviceId;
+                    limit = listPropertyActiveControlsRequest.limit;
+                    offset = listPropertyActiveControlsRequest.offset;
                 } else {
                     edgeNodeId = listPropertyActiveControlsRequest['edge_node_id'];
                     deviceId = listPropertyActiveControlsRequest['device_id'];
                     property = listPropertyActiveControlsRequest['property'];
                     serviceId = listPropertyActiveControlsRequest['service_id'];
+                    limit = listPropertyActiveControlsRequest['limit'];
+                    offset = listPropertyActiveControlsRequest['offset'];
                 }
             }
 
@@ -3179,6 +3229,12 @@ export const ParamCreater = function () {
             }
             if (serviceId !== null && serviceId !== undefined) {
                 localVarQueryParameter['service_id'] = serviceId;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
             }
 
             options.queryParams = localVarQueryParameter;
@@ -3421,12 +3477,20 @@ export const ParamCreater = function () {
             const localVarQueryParameter = {} as any;
             
             let protocolType;
+            
+            let limit;
+            
+            let offset;
 
             if (showProductConfigRequest !== null && showProductConfigRequest !== undefined) {
                 if (showProductConfigRequest instanceof ShowProductConfigRequest) {
                     protocolType = showProductConfigRequest.protocolType;
+                    limit = showProductConfigRequest.limit;
+                    offset = showProductConfigRequest.offset;
                 } else {
                     protocolType = showProductConfigRequest['protocol_type'];
+                    limit = showProductConfigRequest['limit'];
+                    offset = showProductConfigRequest['offset'];
                 }
             }
 
@@ -3436,6 +3500,12 @@ export const ParamCreater = function () {
             }
             if (protocolType !== null && protocolType !== undefined) {
                 localVarQueryParameter['protocol_type'] = protocolType;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
             }
 
             options.queryParams = localVarQueryParameter;
@@ -5646,14 +5716,22 @@ export const ParamCreater = function () {
             let edgeNodeId;
             
             let parsed;
+            
+            let limit;
+            
+            let offset;
 
             if (listRoutesRequest !== null && listRoutesRequest !== undefined) {
                 if (listRoutesRequest instanceof ListRoutesRequest) {
                     edgeNodeId = listRoutesRequest.edgeNodeId;
                     parsed = listRoutesRequest.parsed;
+                    limit = listRoutesRequest.limit;
+                    offset = listRoutesRequest.offset;
                 } else {
                     edgeNodeId = listRoutesRequest['edge_node_id'];
                     parsed = listRoutesRequest['parsed'];
+                    limit = listRoutesRequest['limit'];
+                    offset = listRoutesRequest['offset'];
                 }
             }
 
@@ -5663,6 +5741,12 @@ export const ParamCreater = function () {
             }
             if (parsed !== null && parsed !== undefined) {
                 localVarQueryParameter['parsed'] = parsed;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
             }
 
             options.queryParams = localVarQueryParameter;
@@ -6022,19 +6106,27 @@ export const ParamCreater = function () {
                 headers: {}
             };
             const localVarHeaderParameter = {} as any;
-
+            const localVarQueryParameter = {} as any;
             
             let edgeNodeId;
             
             let dsId;
+            
+            let limit;
+            
+            let offset;
 
             if (showPointsRequest !== null && showPointsRequest !== undefined) {
                 if (showPointsRequest instanceof ShowPointsRequest) {
                     edgeNodeId = showPointsRequest.edgeNodeId;
                     dsId = showPointsRequest.dsId;
+                    limit = showPointsRequest.limit;
+                    offset = showPointsRequest.offset;
                 } else {
                     edgeNodeId = showPointsRequest['edge_node_id'];
                     dsId = showPointsRequest['ds_id'];
+                    limit = showPointsRequest['limit'];
+                    offset = showPointsRequest['offset'];
                 }
             }
 
@@ -6045,7 +6137,14 @@ export const ParamCreater = function () {
             if (dsId === null || dsId === undefined) {
             throw new RequiredError('dsId','Required parameter dsId was null or undefined when calling showPoints.');
             }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
 
+            options.queryParams = localVarQueryParameter;
             options.pathParams = { 'edge_node_id': edgeNodeId,'ds_id': dsId, };
             options.headers = localVarHeaderParameter;
             return options;

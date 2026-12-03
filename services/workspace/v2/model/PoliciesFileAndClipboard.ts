@@ -11,6 +11,7 @@ export class PoliciesFileAndClipboard {
     private 'fd_mobile_client_redir_enable'?: boolean;
     private 'clipboard_redirection'?: PoliciesFileAndClipboardClipboardRedirectionEnum | string;
     private 'clipboard_redirection_options'?: PoliciesFileAndClipboardClipboardRedirectionOptions;
+    private 'file_transfer_enable'?: string;
     public constructor() { 
     }
     public withFileRedirection(fileRedirection: PoliciesFileAndClipboardFileRedirection): PoliciesFileAndClipboard {
@@ -92,6 +93,16 @@ export class PoliciesFileAndClipboard {
     }
     public get clipboardRedirectionOptions(): PoliciesFileAndClipboardClipboardRedirectionOptions | undefined {
         return this['clipboard_redirection_options'];
+    }
+    public withFileTransferEnable(fileTransferEnable: string): PoliciesFileAndClipboard {
+        this['file_transfer_enable'] = fileTransferEnable;
+        return this;
+    }
+    public set fileTransferEnable(fileTransferEnable: string  | undefined) {
+        this['file_transfer_enable'] = fileTransferEnable;
+    }
+    public get fileTransferEnable(): string | undefined {
+        return this['file_transfer_enable'];
     }
 }
 

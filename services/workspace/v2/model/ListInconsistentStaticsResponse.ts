@@ -6,6 +6,7 @@ export class ListInconsistentStaticsResponse extends SdkResponse {
     private 'image_id'?: number;
     private 'disk_num'?: number;
     private 'disk_size'?: number;
+    private 'disk_type'?: number;
     public constructor() { 
         super();
     }
@@ -48,5 +49,15 @@ export class ListInconsistentStaticsResponse extends SdkResponse {
     }
     public get diskSize(): number | undefined {
         return this['disk_size'];
+    }
+    public withDiskType(diskType: number): ListInconsistentStaticsResponse {
+        this['disk_type'] = diskType;
+        return this;
+    }
+    public set diskType(diskType: number  | undefined) {
+        this['disk_type'] = diskType;
+    }
+    public get diskType(): number | undefined {
+        return this['disk_type'];
     }
 }

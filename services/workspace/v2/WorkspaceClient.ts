@@ -51,6 +51,7 @@ import { AgenciesPermissionInfo } from './model/AgenciesPermissionInfo';
 import { AgentInfo } from './model/AgentInfo';
 import { AgentInstanceInfo } from './model/AgentInstanceInfo';
 import { AgentRisk } from './model/AgentRisk';
+import { AgentVersionOsType } from './model/AgentVersionOsType';
 import { AgentsCondition } from './model/AgentsCondition';
 import { AlarmCondition } from './model/AlarmCondition';
 import { AlarmHistoryItem } from './model/AlarmHistoryItem';
@@ -79,6 +80,7 @@ import { ApplyObject } from './model/ApplyObject';
 import { ApplyObjectDetailInfo } from './model/ApplyObjectDetailInfo';
 import { ApplyObjectInfo } from './model/ApplyObjectInfo';
 import { ApplyObjects } from './model/ApplyObjects';
+import { ApplyObjectsForStrategy } from './model/ApplyObjectsForStrategy';
 import { ApplyRuleInfo } from './model/ApplyRuleInfo';
 import { ApplySharedVpcDedicatedParam } from './model/ApplySharedVpcDedicatedParam';
 import { ApplySubnetBandwidthReq } from './model/ApplySubnetBandwidthReq';
@@ -92,6 +94,7 @@ import { AssignAppAuthorizationsReq } from './model/AssignAppAuthorizationsReq';
 import { AssignModelInfo } from './model/AssignModelInfo';
 import { AssignType } from './model/AssignType';
 import { AssistAuthApplyObjectsRequest } from './model/AssistAuthApplyObjectsRequest';
+import { AssistAuthConfigStrategy } from './model/AssistAuthConfigStrategy';
 import { AssistAuthMethodConfigRequest } from './model/AssistAuthMethodConfigRequest';
 import { AssociateDesktopsEipReq } from './model/AssociateDesktopsEipReq';
 import { AssociateDesktopsEipRequest } from './model/AssociateDesktopsEipRequest';
@@ -164,6 +167,9 @@ import { BatchDeleteAppRulesResponse } from './model/BatchDeleteAppRulesResponse
 import { BatchDeleteAppsReq } from './model/BatchDeleteAppsReq';
 import { BatchDeleteAppsRequest } from './model/BatchDeleteAppsRequest';
 import { BatchDeleteAppsResponse } from './model/BatchDeleteAppsResponse';
+import { BatchDeleteAssistAuthConfigRequest } from './model/BatchDeleteAssistAuthConfigRequest';
+import { BatchDeleteAssistAuthConfigsRequest } from './model/BatchDeleteAssistAuthConfigsRequest';
+import { BatchDeleteAssistAuthConfigsResponse } from './model/BatchDeleteAssistAuthConfigsResponse';
 import { BatchDeleteDesktopNamePolicyReq } from './model/BatchDeleteDesktopNamePolicyReq';
 import { BatchDeleteDesktopNamePolicyRequest } from './model/BatchDeleteDesktopNamePolicyRequest';
 import { BatchDeleteDesktopNamePolicyResponse } from './model/BatchDeleteDesktopNamePolicyResponse';
@@ -224,6 +230,9 @@ import { BatchLogoffDesktopsResponse } from './model/BatchLogoffDesktopsResponse
 import { BatchModifyQosVolumesReq } from './model/BatchModifyQosVolumesReq';
 import { BatchModifyQosVolumesRequest } from './model/BatchModifyQosVolumesRequest';
 import { BatchModifyQosVolumesResponse } from './model/BatchModifyQosVolumesResponse';
+import { BatchMoveDesktopsReq } from './model/BatchMoveDesktopsReq';
+import { BatchMoveDesktopsRequest } from './model/BatchMoveDesktopsRequest';
+import { BatchMoveDesktopsResponse } from './model/BatchMoveDesktopsResponse';
 import { BatchOperateAppRulesReq } from './model/BatchOperateAppRulesReq';
 import { BatchOperateAppsReq } from './model/BatchOperateAppsReq';
 import { BatchOperateJobsReq } from './model/BatchOperateJobsReq';
@@ -238,6 +247,11 @@ import { BatchRestoreSnapshotReq } from './model/BatchRestoreSnapshotReq';
 import { BatchRunDesktopsRequest } from './model/BatchRunDesktopsRequest';
 import { BatchRunDesktopsResponse } from './model/BatchRunDesktopsResponse';
 import { BatchSetMaintenanceModeReq } from './model/BatchSetMaintenanceModeReq';
+import { BatchStopDesktopProcessesReq } from './model/BatchStopDesktopProcessesReq';
+import { BatchStopDesktopProcessesRequest } from './model/BatchStopDesktopProcessesRequest';
+import { BatchStopDesktopProcessesResponse } from './model/BatchStopDesktopProcessesResponse';
+import { BatchStopProcessReqItem } from './model/BatchStopProcessReqItem';
+import { BatchStopProcessResult } from './model/BatchStopProcessResult';
 import { BatchUpdateAppAuthorizationsRequest } from './model/BatchUpdateAppAuthorizationsRequest';
 import { BatchUpdateAppAuthorizationsResponse } from './model/BatchUpdateAppAuthorizationsResponse';
 import { BatchUpdateDesktopDomainRequest } from './model/BatchUpdateDesktopDomainRequest';
@@ -280,15 +294,23 @@ import { CheckEdgeSiteResourcesVolume } from './model/CheckEdgeSiteResourcesVolu
 import { CheckEnterpriseIdReq } from './model/CheckEnterpriseIdReq';
 import { CheckEnterpriseIdRequest } from './model/CheckEnterpriseIdRequest';
 import { CheckEnterpriseIdResponse } from './model/CheckEnterpriseIdResponse';
+import { CheckKerberosPasswordRsp } from './model/CheckKerberosPasswordRsp';
+import { CheckStatusRequest } from './model/CheckStatusRequest';
+import { CheckStatusResponse } from './model/CheckStatusResponse';
 import { CheckSysprepInfoRequest } from './model/CheckSysprepInfoRequest';
 import { CheckSysprepInfoRequestBody } from './model/CheckSysprepInfoRequestBody';
 import { CheckSysprepInfoResponse } from './model/CheckSysprepInfoResponse';
+import { ClientVersionOsType } from './model/ClientVersionOsType';
+import { ClientVersionStatistic } from './model/ClientVersionStatistic';
+import { ClientVersionUser } from './model/ClientVersionUser';
 import { CloseDomainNewReq } from './model/CloseDomainNewReq';
 import { CloseDomainNewRequest } from './model/CloseDomainNewRequest';
 import { CloseDomainNewResponse } from './model/CloseDomainNewResponse';
 import { CloudServiceRatingResult } from './model/CloudServiceRatingResult';
 import { ConnectDesktopsInfo } from './model/ConnectDesktopsInfo';
 import { ControlItem } from './model/ControlItem';
+import { CountImagesByAgentVersionAndOsTypeRequest } from './model/CountImagesByAgentVersionAndOsTypeRequest';
+import { CountImagesByAgentVersionAndOsTypeResponse } from './model/CountImagesByAgentVersionAndOsTypeResponse';
 import { CouponUnsubscribeResult } from './model/CouponUnsubscribeResult';
 import { CreateAccessPolicyReq } from './model/CreateAccessPolicyReq';
 import { CreateAccessPolicyRequest } from './model/CreateAccessPolicyRequest';
@@ -301,6 +323,10 @@ import { CreateAndAuthorizeBucketResponse } from './model/CreateAndAuthorizeBuck
 import { CreateAppRuleReq } from './model/CreateAppRuleReq';
 import { CreateAppRuleRequest } from './model/CreateAppRuleRequest';
 import { CreateAppRuleResponse } from './model/CreateAppRuleResponse';
+import { CreateAssistAuthMethodConfigRequest } from './model/CreateAssistAuthMethodConfigRequest';
+import { CreateAssistAuthMethodConfigRequestBody } from './model/CreateAssistAuthMethodConfigRequestBody';
+import { CreateAssistAuthMethodConfigResponse } from './model/CreateAssistAuthMethodConfigResponse';
+import { CreateAssistAuthMethodConfigResponseBodyData } from './model/CreateAssistAuthMethodConfigResponseBodyData';
 import { CreateBatchChangeOrderRequestBody } from './model/CreateBatchChangeOrderRequestBody';
 import { CreateBucketCredentialReq } from './model/CreateBucketCredentialReq';
 import { CreateBucketCredentialRequest } from './model/CreateBucketCredentialRequest';
@@ -475,6 +501,9 @@ import { DeleteTerminalsBindingDesktopsRequest } from './model/DeleteTerminalsBi
 import { DeleteTerminalsBindingDesktopsRequestBody } from './model/DeleteTerminalsBindingDesktopsRequestBody';
 import { DeleteTerminalsBindingDesktopsResponse } from './model/DeleteTerminalsBindingDesktopsResponse';
 import { DeleteTerminalsBindingDesktopsResult } from './model/DeleteTerminalsBindingDesktopsResult';
+import { DeleteUpgradeRecordDetailsReq } from './model/DeleteUpgradeRecordDetailsReq';
+import { DeleteUpgradeRecordDetailsRequest } from './model/DeleteUpgradeRecordDetailsRequest';
+import { DeleteUpgradeRecordDetailsResponse } from './model/DeleteUpgradeRecordDetailsResponse';
 import { DeleteUpgradeTaskRequest } from './model/DeleteUpgradeTaskRequest';
 import { DeleteUpgradeTaskRequestBody } from './model/DeleteUpgradeTaskRequestBody';
 import { DeleteUpgradeTaskResponse } from './model/DeleteUpgradeTaskResponse';
@@ -497,6 +526,11 @@ import { DesktopNetworkResult } from './model/DesktopNetworkResult';
 import { DesktopPoolActionReq } from './model/DesktopPoolActionReq';
 import { DesktopPoolStatistics } from './model/DesktopPoolStatistics';
 import { DesktopPoolVolumeInfo } from './model/DesktopPoolVolumeInfo';
+import { DesktopProcessDiskInfo } from './model/DesktopProcessDiskInfo';
+import { DesktopProcessGpuInfo } from './model/DesktopProcessGpuInfo';
+import { DesktopProcessInfo } from './model/DesktopProcessInfo';
+import { DesktopProcessMemoryInfo } from './model/DesktopProcessMemoryInfo';
+import { DesktopProcessNetworkInfo } from './model/DesktopProcessNetworkInfo';
 import { DesktopResourceItem } from './model/DesktopResourceItem';
 import { DesktopResourcePackage } from './model/DesktopResourcePackage';
 import { DesktopRunStatisticsRsp } from './model/DesktopRunStatisticsRsp';
@@ -595,14 +629,16 @@ import { ExportCertCsrFileRequest } from './model/ExportCertCsrFileRequest';
 import { ExportCertCsrFileResponse } from './model/ExportCertCsrFileResponse';
 import { ExportCertPemFileRequest } from './model/ExportCertPemFileRequest';
 import { ExportCertPemFileResponse } from './model/ExportCertPemFileResponse';
-import { ExportDesktopListNewRequest } from './model/ExportDesktopListNewRequest';
-import { ExportDesktopListNewResponse } from './model/ExportDesktopListNewResponse';
+import { ExportClientVersionUsersRequest } from './model/ExportClientVersionUsersRequest';
+import { ExportClientVersionUsersResponse } from './model/ExportClientVersionUsersResponse';
 import { ExportDesktopUsageMetricNewRequest } from './model/ExportDesktopUsageMetricNewRequest';
 import { ExportDesktopUsageMetricNewResponse } from './model/ExportDesktopUsageMetricNewResponse';
 import { ExportDesktopVersionListRequest } from './model/ExportDesktopVersionListRequest';
 import { ExportDesktopVersionListResponse } from './model/ExportDesktopVersionListResponse';
 import { ExportHostsDetailRequest } from './model/ExportHostsDetailRequest';
 import { ExportHostsDetailResponse } from './model/ExportHostsDetailResponse';
+import { ExportImagesRequest } from './model/ExportImagesRequest';
+import { ExportImagesResponse } from './model/ExportImagesResponse';
 import { ExportIpTemplateRequest } from './model/ExportIpTemplateRequest';
 import { ExportIpTemplateResponse } from './model/ExportIpTemplateResponse';
 import { ExportPolicyGroupsReq } from './model/ExportPolicyGroupsReq';
@@ -637,6 +673,7 @@ import { ExportUsersNewRequest } from './model/ExportUsersNewRequest';
 import { ExportUsersNewResponse } from './model/ExportUsersNewResponse';
 import { ExportUsersTemplateRequest } from './model/ExportUsersTemplateRequest';
 import { ExportUsersTemplateResponse } from './model/ExportUsersTemplateResponse';
+import { FailedDesktop } from './model/FailedDesktop';
 import { FileStoreLink } from './model/FileStoreLink';
 import { FileStoreTypeEnum } from './model/FileStoreTypeEnum';
 import { FixedIp } from './model/FixedIp';
@@ -653,6 +690,8 @@ import { IdpMetadataInfo } from './model/IdpMetadataInfo';
 import { ImChannelConfig } from './model/ImChannelConfig';
 import { ImChannelItem } from './model/ImChannelItem';
 import { Image } from './model/Image';
+import { ImageCountByAgentVersion } from './model/ImageCountByAgentVersion';
+import { ImageCountByAgentVersionReq } from './model/ImageCountByAgentVersionReq';
 import { ImageInfo } from './model/ImageInfo';
 import { ImportCertRequest } from './model/ImportCertRequest';
 import { ImportCertResponse } from './model/ImportCertResponse';
@@ -719,12 +758,19 @@ import { ListApplyObjectsRequest } from './model/ListApplyObjectsRequest';
 import { ListApplyObjectsResponse } from './model/ListApplyObjectsResponse';
 import { ListAppsRequest } from './model/ListAppsRequest';
 import { ListAppsResponse } from './model/ListAppsResponse';
+import { ListAssistAuthConfigsRequest } from './model/ListAssistAuthConfigsRequest';
+import { ListAssistAuthConfigsResponse } from './model/ListAssistAuthConfigsResponse';
 import { ListAvailabilityZonesRequest } from './model/ListAvailabilityZonesRequest';
 import { ListAvailabilityZonesResponse } from './model/ListAvailabilityZonesResponse';
 import { ListAzsRequest } from './model/ListAzsRequest';
 import { ListAzsResponse } from './model/ListAzsResponse';
 import { ListCertsRequest } from './model/ListCertsRequest';
 import { ListCertsResponse } from './model/ListCertsResponse';
+import { ListClientVersionStatisticsReq } from './model/ListClientVersionStatisticsReq';
+import { ListClientVersionStatisticsRequest } from './model/ListClientVersionStatisticsRequest';
+import { ListClientVersionStatisticsResponse } from './model/ListClientVersionStatisticsResponse';
+import { ListClientVersionUsersRequest } from './model/ListClientVersionUsersRequest';
+import { ListClientVersionUsersResponse } from './model/ListClientVersionUsersResponse';
 import { ListCommonSkillPackagesRequest } from './model/ListCommonSkillPackagesRequest';
 import { ListCommonSkillPackagesResponse } from './model/ListCommonSkillPackagesResponse';
 import { ListCommonSkillResourcesRequest } from './model/ListCommonSkillResourcesRequest';
@@ -747,6 +793,8 @@ import { ListDesktopPoolsByUsersRequest } from './model/ListDesktopPoolsByUsersR
 import { ListDesktopPoolsByUsersResponse } from './model/ListDesktopPoolsByUsersResponse';
 import { ListDesktopPoolsRequest } from './model/ListDesktopPoolsRequest';
 import { ListDesktopPoolsResponse } from './model/ListDesktopPoolsResponse';
+import { ListDesktopProcessesRequest } from './model/ListDesktopProcessesRequest';
+import { ListDesktopProcessesResponse } from './model/ListDesktopProcessesResponse';
 import { ListDesktopSnapshotRequest } from './model/ListDesktopSnapshotRequest';
 import { ListDesktopSnapshotResponse } from './model/ListDesktopSnapshotResponse';
 import { ListDesktopStatisticsByVersionRequest } from './model/ListDesktopStatisticsByVersionRequest';
@@ -896,6 +944,10 @@ import { ListSharerProductsRequest } from './model/ListSharerProductsRequest';
 import { ListSharerProductsResponse } from './model/ListSharerProductsResponse';
 import { ListSiteConfigsRequest } from './model/ListSiteConfigsRequest';
 import { ListSiteConfigsResponse } from './model/ListSiteConfigsResponse';
+import { ListSkillInstallationEventsRequest } from './model/ListSkillInstallationEventsRequest';
+import { ListSkillInstallationEventsResponse } from './model/ListSkillInstallationEventsResponse';
+import { ListSkillInstallationsRequest } from './model/ListSkillInstallationsRequest';
+import { ListSkillInstallationsResponse } from './model/ListSkillInstallationsResponse';
 import { ListSkillPackagesRequest } from './model/ListSkillPackagesRequest';
 import { ListSkillPackagesResponse } from './model/ListSkillPackagesResponse';
 import { ListSkillResourcesRequest } from './model/ListSkillResourcesRequest';
@@ -1090,6 +1142,8 @@ import { ProviderTemplateInfo } from './model/ProviderTemplateInfo';
 import { PublicIp } from './model/PublicIp';
 import { Qos } from './model/Qos';
 import { QueryDesktopByTagReq } from './model/QueryDesktopByTagReq';
+import { QuerySkillInstallationEventsReq } from './model/QuerySkillInstallationEventsReq';
+import { QuerySkillInstallationsReq } from './model/QuerySkillInstallationsReq';
 import { QuotaNoLimit } from './model/QuotaNoLimit';
 import { RadiusGatewayConfig } from './model/RadiusGatewayConfig';
 import { RadiusGatewayConfigInfo } from './model/RadiusGatewayConfigInfo';
@@ -1134,6 +1188,9 @@ import { RetryJobsResponse } from './model/RetryJobsResponse';
 import { RetryScriptExecutionReq } from './model/RetryScriptExecutionReq';
 import { RetryScriptExecutionRequest } from './model/RetryScriptExecutionRequest';
 import { RetryScriptExecutionResponse } from './model/RetryScriptExecutionResponse';
+import { RetryUpgradeRecordDetailRequest } from './model/RetryUpgradeRecordDetailRequest';
+import { RetryUpgradeRecordDetailRequestBody } from './model/RetryUpgradeRecordDetailRequestBody';
+import { RetryUpgradeRecordDetailResponse } from './model/RetryUpgradeRecordDetailResponse';
 import { Rule } from './model/Rule';
 import { RuleScope } from './model/RuleScope';
 import { RunActionsOnGroupRequest } from './model/RunActionsOnGroupRequest';
@@ -1253,6 +1310,8 @@ import { ShowSkillPackageResponse } from './model/ShowSkillPackageResponse';
 import { ShowSkillRequest } from './model/ShowSkillRequest';
 import { ShowSkillResp } from './model/ShowSkillResp';
 import { ShowSkillResponse } from './model/ShowSkillResponse';
+import { ShowSpeedLimitQuotasRequest } from './model/ShowSpeedLimitQuotasRequest';
+import { ShowSpeedLimitQuotasResponse } from './model/ShowSpeedLimitQuotasResponse';
 import { ShowSubnetBandwidthControlListRequest } from './model/ShowSubnetBandwidthControlListRequest';
 import { ShowSubnetBandwidthControlListResponse } from './model/ShowSubnetBandwidthControlListResponse';
 import { ShowSysprepInfoRequest } from './model/ShowSysprepInfoRequest';
@@ -1282,6 +1341,8 @@ import { SiteConfigsResponse } from './model/SiteConfigsResponse';
 import { SiteInfo } from './model/SiteInfo';
 import { SiteQuotaNoLimit } from './model/SiteQuotaNoLimit';
 import { SkillCategoryEnum } from './model/SkillCategoryEnum';
+import { SkillInstallationEventItemVO } from './model/SkillInstallationEventItemVO';
+import { SkillInstallationItemVO } from './model/SkillInstallationItemVO';
 import { SkillListItemVO } from './model/SkillListItemVO';
 import { SkillOwnerTypeEnum } from './model/SkillOwnerTypeEnum';
 import { SkillPackageItemVO } from './model/SkillPackageItemVO';
@@ -1291,6 +1352,7 @@ import { SkillResourceItemVO } from './model/SkillResourceItemVO';
 import { SkillSourceEnum } from './model/SkillSourceEnum';
 import { SkillStatusEnum } from './model/SkillStatusEnum';
 import { SoldOutInfo } from './model/SoldOutInfo';
+import { SpeedLimitQuotaItem } from './model/SpeedLimitQuotaItem';
 import { StopScriptExecutionReq } from './model/StopScriptExecutionReq';
 import { StopScriptExecutionRequest } from './model/StopScriptExecutionRequest';
 import { StopScriptExecutionResponse } from './model/StopScriptExecutionResponse';
@@ -1323,6 +1385,7 @@ import { TenantUpgradeStrategyDetailRsp } from './model/TenantUpgradeStrategyDet
 import { TenantVersionInfo } from './model/TenantVersionInfo';
 import { TerminalsBindingDesktopsConfig } from './model/TerminalsBindingDesktopsConfig';
 import { TerminalsBindingDesktopsInfo } from './model/TerminalsBindingDesktopsInfo';
+import { ThirdGatewayConfigInfo } from './model/ThirdGatewayConfigInfo';
 import { ThirdPartyAuthConfig } from './model/ThirdPartyAuthConfig';
 import { Throughput } from './model/Throughput';
 import { Timezones } from './model/Timezones';
@@ -1359,6 +1422,9 @@ import { UpdateAuthConfigRequest } from './model/UpdateAuthConfigRequest';
 import { UpdateAuthConfigResponse } from './model/UpdateAuthConfigResponse';
 import { UpdateAuthMethodConfigRequest } from './model/UpdateAuthMethodConfigRequest';
 import { UpdateAuthMethodConfigResponse } from './model/UpdateAuthMethodConfigResponse';
+import { UpdateCustomVersionConfigReq } from './model/UpdateCustomVersionConfigReq';
+import { UpdateCustomVersionConfigRequest } from './model/UpdateCustomVersionConfigRequest';
+import { UpdateCustomVersionConfigResponse } from './model/UpdateCustomVersionConfigResponse';
 import { UpdateDcVncRequest } from './model/UpdateDcVncRequest';
 import { UpdateDcVncRequestBody } from './model/UpdateDcVncRequestBody';
 import { UpdateDcVncResponse } from './model/UpdateDcVncResponse';
@@ -1433,6 +1499,9 @@ import { UpdateSkillPackageResponse } from './model/UpdateSkillPackageResponse';
 import { UpdateSkillReq } from './model/UpdateSkillReq';
 import { UpdateSkillRequest } from './model/UpdateSkillRequest';
 import { UpdateSkillResponse } from './model/UpdateSkillResponse';
+import { UpdateSpeedLimitQuotasReq } from './model/UpdateSpeedLimitQuotasReq';
+import { UpdateSpeedLimitQuotasRequest } from './model/UpdateSpeedLimitQuotasRequest';
+import { UpdateSpeedLimitQuotasResponse } from './model/UpdateSpeedLimitQuotasResponse';
 import { UpdateStrategyApplyObjectsRequest } from './model/UpdateStrategyApplyObjectsRequest';
 import { UpdateStrategyApplyObjectsRequestBody } from './model/UpdateStrategyApplyObjectsRequestBody';
 import { UpdateStrategyApplyObjectsResponse } from './model/UpdateStrategyApplyObjectsResponse';
@@ -1647,7 +1716,7 @@ export class WorkspaceClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询接入策略
-     * @param {string} [accessControlType] 接入策略控制类型 * ACCESS_TYPE： 接入类型 * IP_WHITE_LIST： IP白名单
+     * @param {string} [accessControlType] 接入策略控制类型 * ACCESS_TYPE： 接入类型（含专线和互联网接入） * IP_WHITE_LIST： IP白名单
      * @param {number} [limit] 每页数量,范围0-100,默认100。
      * @param {number} [offset] 偏移量,范围0-99,默认0。
      * @param {*} [options] Override http request option.
@@ -1828,6 +1897,8 @@ export class WorkspaceClient {
      *
      * @summary 查询 Agent 实例统计信息
      * @param {string} [aiAgentType] Agent 类型
+     * @param {number} [offset] 偏移量，从0开始
+     * @param {number} [limit] 每页条数
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2526,6 +2597,63 @@ export class WorkspaceClient {
     }
 
     /**
+     * 根据策略ID列表批量删除辅助认证策略。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 批量删除辅助认证策略
+     * @param {BatchDeleteAssistAuthConfigRequest} batchDeleteAssistAuthConfigsRequestBody 批量删除辅助认证策略请求。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public batchDeleteAssistAuthConfigs(batchDeleteAssistAuthConfigsRequest?: BatchDeleteAssistAuthConfigsRequest): Promise<BatchDeleteAssistAuthConfigsResponse> {
+        const options = ParamCreater().batchDeleteAssistAuthConfigs(batchDeleteAssistAuthConfigsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 检测相关状态。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 检测相关状态
+     * @param {string} checkType 检测类型，包括KERBEROS_PASSWORD、MFA_SERVER等。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public checkStatus(checkStatusRequest?: CheckStatusRequest): Promise<CheckStatusResponse> {
+        const options = ParamCreater().checkStatus(checkStatusRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 创建辅助认证策略配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 创建辅助认证策略配置
+     * @param {CreateAssistAuthMethodConfigRequestBody} createAssistAuthMethodConfigRequestBody 创建认证策略配置请求。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createAssistAuthMethodConfig(createAssistAuthMethodConfigRequest?: CreateAssistAuthMethodConfigRequest): Promise<CreateAssistAuthMethodConfigResponse> {
+        const options = ParamCreater().createAssistAuthMethodConfig(createAssistAuthMethodConfigRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 下载SAML 2.0元数据信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -2566,12 +2694,40 @@ export class WorkspaceClient {
     }
 
     /**
+     * 查询辅助认证策略列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询辅助认证策略列表
+     * @param {string} [configId] 策略ID。
+     * @param {string} [name] 策略名称。
+     * @param {string} [authType] 认证类型。
+     * @param {boolean} [enabled] 是否启用。
+     * @param {string} [accessMode] 接入模式： - INTERNET：互联网接入。 - DEDICATED：专线接入。 - BOTH: 全部。
+     * @param {number} [priority] 优先级。
+     * @param {string} [keyword] 模糊查询关键词。
+     * @param {number} [offset] 用于分页查询，查询的起始记录序号，从0开始。
+     * @param {number} [limit] 用于分页查询，返回查询应用对象限制。取值范围1-100，默认值是20。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listAssistAuthConfigs(listAssistAuthConfigsRequest?: ListAssistAuthConfigsRequest): Promise<ListAssistAuthConfigsResponse> {
+        const options = ParamCreater().listAssistAuthConfigs(listAssistAuthConfigsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 查询辅助认证的配置信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询辅助认证配置
      * @param {string} [mainAuthConfigId] 主认证配置id
+     * @param {string} [configId] 策略 ID
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2592,6 +2748,8 @@ export class WorkspaceClient {
      * @summary 查询辅助认证应用对象列表
      * @param {'USER' | 'USER_GROUP' | 'ALL'} [objectType] 绑定对象类型枚举。 - USER：用户 - USER_GROUP：用户组 - ALL: 全部用户
      * @param {string} [objectName] 对象名称。
+     * @param {Array<string>} [configId] 策略 ID 列表，支持基于策略 ID 批量查询应用对象。
+     * @param {string} [keyword] 模糊查询关键词。
      * @param {number} [offset] 用于分页查询，查询的起始记录序号，从0开始。
      * @param {number} [limit] 用于分页查询，返回查询应用对象限制。取值范围1-1000，默认值是100。
      * @param {*} [options] Override http request option.
@@ -2955,7 +3113,7 @@ export class WorkspaceClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量检查加域
-     * @param {BatchCheckRejoinDomainReq} batchCheckRejoinDomainRequestBody 批量检查加域请求。
+     * @param {BatchCheckRejoinDomainReq} batchCheckDesktopRejoinDomainRequestBody 批量检查加域请求。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -3326,6 +3484,25 @@ export class WorkspaceClient {
     }
 
     /**
+     * 调整桌面归属。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 调整桌面归属
+     * @param {BatchMoveDesktopsReq} batchMoveDesktopsRequestBody 调整桌面归属请求体。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public batchMoveDesktops(batchMoveDesktopsRequest?: BatchMoveDesktopsRequest): Promise<BatchMoveDesktopsResponse> {
+        const options = ParamCreater().batchMoveDesktops(batchMoveDesktopsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 批量重建桌面系统盘。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -3356,6 +3533,26 @@ export class WorkspaceClient {
      */
     public batchRunDesktops(batchRunDesktopsRequest?: BatchRunDesktopsRequest): Promise<BatchRunDesktopsResponse> {
         const options = ParamCreater().batchRunDesktops(batchRunDesktopsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 批量终止指定桌面上的进程。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 批量终止桌面进程
+     * @param {string} desktopId 桌面ID。
+     * @param {BatchStopDesktopProcessesReq} batchStopDesktopProcessesRequestBody 批量终止桌面进程请求体。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public batchStopDesktopProcesses(batchStopDesktopProcessesRequest?: BatchStopDesktopProcessesRequest): Promise<BatchStopDesktopProcessesResponse> {
+        const options = ParamCreater().batchStopDesktopProcesses(batchStopDesktopProcessesRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -3622,6 +3819,27 @@ export class WorkspaceClient {
      */
     public listDesktopDetachInfo(listDesktopDetachInfoRequest?: ListDesktopDetachInfoRequest): Promise<ListDesktopDetachInfoResponse> {
         const options = ParamCreater().listDesktopDetachInfo(listDesktopDetachInfoRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 获取指定桌面的实时进程详细信息列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 获取桌面实时进程列表
+     * @param {string} desktopId 桌面ID。
+     * @param {number} [offset] 用于分页查询，查询的起始记录序号，从0开始。
+     * @param {number} [limit] 用于分页查询，取值范围0-1000，默认值500。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listDesktopProcesses(listDesktopProcessesRequest?: ListDesktopProcessesRequest): Promise<ListDesktopProcessesResponse> {
+        const options = ParamCreater().listDesktopProcesses(listDesktopProcessesRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -4414,7 +4632,7 @@ export class WorkspaceClient {
      *
      * @summary 查询桌面池下的桌面信息
      * @param {string} poolId 桌面池ID。
-     * @param {'PRODUCT_ID' | 'IMAGE_ID' | 'DISK_NUM' | 'DISK_SIZE' | 'AUTO_ISOLATION'} [inconsistentType] 通过该类型过滤出与桌面池规格类型不一致的桌面 - PRODUCT_ID: 查找productID与桌面池套餐ID不一致的桌面 - IMAGE_ID: 查找imageID与桌面池镜像ID不一致的桌面 - DISK_NUM: 查找数据盘数量与桌面池配置不一致的桌面 - DISK_SIZE: 查找磁盘累加容量与桌面池配置不一致的桌面
+     * @param {'PRODUCT_ID' | 'IMAGE_ID' | 'DISK_NUM' | 'DISK_SIZE' | 'DISK_TYPE' | 'AUTO_ISOLATION'} [inconsistentType] 通过该类型过滤出与桌面池规格类型不一致的桌面 - PRODUCT_ID: 查找productID与桌面池套餐ID不一致的桌面 - IMAGE_ID: 查找imageID与桌面池镜像ID不一致的桌面 - DISK_NUM: 查找数据盘数量与桌面池配置不一致的桌面 - DISK_SIZE: 查找磁盘累加容量与桌面池配置不一致的桌面 - DISK_TYPE: 查找磁盘类型与桌面池配置不一致的桌面
      * @param {number} [offset] 用于分页查询，查询的起始记录序号，从0开始。
      * @param {number} [limit] 用于分页查询，返回桌面数量限制。取值范围0-100，默认值是10。
      * @param {string} [status] 桌面状态。  - ACTIVE：运行中。 - SHUTOFF：关机。 - ERROR：异常。 - HIBERNATED：休眠。
@@ -4439,6 +4657,7 @@ export class WorkspaceClient {
      * @param {boolean} [isSupportInternet] 是否支持上网。
      * @param {string} [availabilityZone] 查询可用区。
      * @param {boolean} [isolated] 动态池桌面隔离状态：false表示未隔离，true表示已隔离。
+     * @param {string} [agentVersion] agent版本。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -4748,49 +4967,6 @@ export class WorkspaceClient {
      */
     public showTagByDesktopId(showTagByDesktopIdRequest?: ShowTagByDesktopIdRequest): Promise<ShowTagByDesktopIdResponse> {
         const options = ParamCreater().showTagByDesktopId(showTagByDesktopIdRequest);
-
-         // @ts-ignore
-        options['responseHeaders'] = [''];
-
-        return this.hcClient.sendRequest(options);
-    }
-
-    /**
-     * 导出桌面列表的excel文件。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @summary 导出桌面列表
-     * @param {'zh_CN' | 'en_US'} language 语言。  - zh_CN：中文 - en_US：英文
-     * @param {string} [computerName] 桌面名。
-     * @param {Array<string>} [computerNames] 桌面名列表
-     * @param {string} [desktopIp] 桌面IP地址。
-     * @param {string} [desktopId] 桌面ID。
-     * @param {string} [tag] 桌面的标签。标签的键和标签的值用”&#x3D;”连接。
-     * @param {boolean} [withoutAnyTag] 是否过滤不带标签的桌面，为true时只返回不带任何标签的桌面。
-     * @param {string} [enterpriseProjectId] 企业项目ID。
-     * @param {string} [desktopType] 桌面类型，为空时查所有桌面。 - DEDICATED：普通桌面，包括专享桌面、专属桌面等 - POOLED：池桌面，即桌面池里的桌面
-     * @param {string} [status] 桌面状态。  - ACTIVE：运行中。 - SHUTOFF：关机。 - ERROR：异常。 - HIBERNATED：休眠。
-     * @param {Array<string>} [userNames] 桌面所属用户，批量筛选，最多不超过100个用户。
-     * @param {'created' | 'computer_name'} [sortField] 排序字段名称，需要结合sort_type字段一起使用。 - created 创建时间。 - computer_name 桌面名称。
-     * @param {'ASC' | 'DESC'} [sortType] 排序类型，默认升序，需要结合sort_field字段一起使用。 - ASC 升序。 - DESC 降序。
-     * @param {boolean} [userAttached] 是否分配了用户。
-     * @param {string} [imageId] 镜像ID。
-     * @param {string} [chargeMode] 计费模式，0：包周期，1：按需。
-     * @param {boolean} [inMaintenanceMode] 按照维护模式过滤。
-     * @param {string} [subnetId] 桌面的子网ID。
-     * @param {string} [connectionStatusVersion] 连接状态版本，默认值为OLD。 - NEW：新版本 - OLD：老版本
-     * @param {string} [poolId] 桌面池ID,多个桌面池ID用逗号隔开。
-     * @param {boolean} [includePool] 是否只导出桌面池桌面。 - true：只导出桌面池桌面，此时可配合pool_name、pool_type、pool_in_maintenance_mode过滤参数对桌面池进行过滤 - false：只导出普通桌面，忽略其他pool_name、pool_type、pool_in_maintenance_mode过滤参数参数
-     * @param {string} [poolName] 桌面池名称。
-     * @param {'DYNAMIC' | 'STATIC'} [poolType] 桌面池类型，DYNAMIC：动态池，STATIC：静态池。
-     * @param {boolean} [poolInMaintenanceMode] 按照维护状态过滤。
-     * @param {string} [poolEnterpriseProjectId] 按照企业项目ID过滤桌面池。
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public exportDesktopListNew(exportDesktopListNewRequest?: ExportDesktopListNewRequest): Promise<ExportDesktopListNewResponse> {
-        const options = ParamCreater().exportDesktopListNew(exportDesktopListNewRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -5206,6 +5382,8 @@ export class WorkspaceClient {
      *
      * @summary 查询 IM 通道配置列表
      * @param {string} id Agent 实例主键 ID
+     * @param {number} [offset] 偏移量，从0开始
+     * @param {number} [limit] 每页条数
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -5258,6 +5436,69 @@ export class WorkspaceClient {
      */
     public listImages(listImagesRequest?: ListImagesRequest): Promise<ListImagesResponse> {
         const options = ParamCreater().listImages(listImagesRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 根据(agent_version, os_type)列表批量统计镜像数量。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 根据Agent版本和操作系统类型统计镜像数量
+     * @param {ImageCountByAgentVersionReq} countImagesByAgentVersionAndOsTypeRequestBody 统计请求体。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public countImagesByAgentVersionAndOsType(countImagesByAgentVersionAndOsTypeRequest?: CountImagesByAgentVersionAndOsTypeRequest): Promise<CountImagesByAgentVersionAndOsTypeResponse> {
+        const options = ParamCreater().countImagesByAgentVersionAndOsType(countImagesByAgentVersionAndOsTypeRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 根据筛选条件导出镜像列表Excel，返回导出任务ID。支持按agent_version筛选。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 导出镜像列表
+     * @param {string} imageType 镜像类型。 -public  公共镜像 -private  私有镜像
+     * @param {string} [osType] 产品镜像的操作系统类型，如Windows。
+     * @param {string} [osVersion] 产品镜像的操作系统版本，如Windows 11。
+     * @param {string} [businessType] 镜像用途。 -CloudApps 云应用 -Desktop  云桌面 -Both  云应用和云桌面
+     * @param {string} [platform] 镜像系统类型,如Windows。
+     * @param {string} [architecture] 镜像架构：x86。
+     * @param {string} [packageType] 套餐系列。
+     * @param {string} [name] 镜像名称。
+     * @param {string} [id] 镜像Id。
+     * @param {string} [imageGroupId] 镜像组ID。
+     * @param {string} [imageIds] 镜像id列表。
+     * @param {string} [status] 镜像状态。
+     * @param {string} [enterpriseProjectId] 企业项目。
+     * @param {number} [periodType] 周期类型。
+     * @param {boolean} [isGpu] 是否是GPU类型的规格。
+     * @param {string} [supportGpuType] 支持的GPU类型。
+     * @param {boolean} [isVdi] 是否为vdi模式。
+     * @param {string} [productId] 市场镜像的产品id。
+     * @param {string} [productCode] 市场镜像的产品code。
+     * @param {string} [flavorId] 规格ID。
+     * @param {number} [limit] 每页数量，范围0-100，默认100。
+     * @param {number} [offset] 偏移量,默认0。
+     * @param {string} [agentVersion] Agent版本，支持按照Agent版本筛选镜像。
+     * @param {string} [sortField] 用于排序，表示按照哪个字段排序。取值为镜像属性name、created_at字段，默认为name。
+     * @param {string} [sortType] 用于排序，表示升序还是降序，取值为asc和desc。与sort_field一起组合使用，默认为升序asc。
+     * @param {'zh-cn' | 'en-us'} [language] 语言类型。 * &#x60;zh-cn&#x60; - 中文 * &#x60;en-us&#x60; - 英文
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public exportImages(exportImagesRequest?: ExportImagesRequest): Promise<ExportImagesResponse> {
+        const options = ParamCreater().exportImages(exportImagesRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -5445,7 +5686,7 @@ export class WorkspaceClient {
      * @summary 子任务查询
      * @param {string} [status] 任务状态 - SUCCESS：成功。 - RUNNING：运行中。 - FAILED：失败。 - WAITING：等待。
      * @param {string} [jobId] 任务ID。 “job_type”与“job_id”建议至少填写一个。
-     * @param {string} [jobType] 任务类型。 “job_type”与“job_id”建议至少填写一个  - createDesktops：创建桌面任务。  - applyWorkspace：开通云桌面服务。  - cancelWorkspace：注销云桌面服务。  - expandVolumes: 扩容磁盘。  - addVolumes: 添加磁盘。  - rebuildDesktops：重建桌面系统盘。  - createSnapshot：创建磁盘快照。  - deleteSnapshot：删除磁盘快照。  - deleteDesktops：删除桌面。  - desktopRejoinDomain：桌面重新加域。  - operateDesktops：操作桌面。  - restoreDesktopBySnapshot：使用快照恢复桌面。  - desktopToImage：桌面转镜像。  - attachDesktops：分配桌面。  - deleteVolumes：删除桌面磁盘（数据盘）。  - createWksSnapshot：创建快照。  - deleteWksSnapshot：删除快照。    - createDesktopPool：创建桌面池。  - expandDesktopPool：扩容桌面池。   - deleteDesktopPoolVolumes：桌面池删除桌面磁盘（数据盘）。  - rebuildDesktopPool：桌面池重建系统盘。  - addDesktopPoolVolumes：桌面池添加磁盘。  - detachDesktops：解绑桌面池桌面。  - attachDesktopPool：分配桌面池桌面。  - batchDetachDesktops：批量解绑桌面用户。  - executeDesktopsAction：桌面操作。  - changeDesktopNetwork：桌面切换网络。  - batchChangeDesktopNetwork：桌面切换网络。
+     * @param {string} [jobType] 任务类型。 “job_type”与“job_id”建议至少填写一个  - createDesktops：创建桌面任务。  - applyWorkspace：开通云桌面服务。  - cancelWorkspace：注销云桌面服务。  - expandVolumes: 扩容磁盘。  - addVolumes: 添加磁盘。  - rebuildDesktops：重建桌面系统盘。  - createSnapshot：创建磁盘快照。  - deleteSnapshot：删除磁盘快照。  - deleteDesktops：删除桌面。  - desktopRejoinDomain：桌面重新加域。  - operateDesktops：操作桌面。  - restoreDesktopBySnapshot：使用快照恢复桌面。  - desktopToImage：桌面转镜像。  - attachDesktops：分配桌面。  - deleteVolumes：删除桌面磁盘（数据盘）。  - createWksSnapshot：创建快照。  - deleteWksSnapshot：删除快照。    - createDesktopPool：创建桌面池。  - expandDesktopPool：扩容桌面池。   - deleteDesktopPoolVolumes：桌面池删除桌面磁盘（数据盘）。  - rebuildDesktopPool：桌面池重建系统盘。  - addDesktopPoolVolumes：桌面池添加磁盘。  - detachDesktops：解绑桌面池桌面。  - attachDesktopPool：分配桌面池桌面。  - batchDetachDesktops：批量解绑桌面用户。  - batchMoveDesktops：批量调整桌面归属。  - executeDesktopsAction：桌面操作。  - changeDesktopNetwork：桌面切换网络。  - batchChangeDesktopNetwork：桌面切换网络。  - addVmToCbrVault：桌面绑定存储库。
      * @param {string} [desktopPoolId] 桌面池ID。
      * @param {number} [limit] 用于分页查询，取值范围0~1000，默认1000。
      * @param {number} [offset] 用于分页查询，查询的起始记录序号，从0开始。
@@ -6958,11 +7199,13 @@ export class WorkspaceClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询供应商模板列表
+     * @param {number} [offset] 偏移量，从0开始。
+     * @param {number} [limit] 每页数量，默认20，最大100。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public listProviderTemplates(listProviderTemplatesRequest?: ListProviderTemplatesRequest): Promise<ListProviderTemplatesResponse> {
-        const options = ParamCreater().listProviderTemplates();
+        const options = ParamCreater().listProviderTemplates(listProviderTemplatesRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -7460,6 +7703,26 @@ export class WorkspaceClient {
      */
     public listUpgradeTasks(listUpgradeTasksRequest?: ListUpgradeTasksRequest): Promise<ListUpgradeTasksResponse> {
         const options = ParamCreater().listUpgradeTasks(listUpgradeTasksRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 根据升级记录详情重试
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 根据升级记录详情重试
+     * @param {number} recordId 记录ID
+     * @param {RetryUpgradeRecordDetailRequestBody} retryUpgradeRecordDetailRequestBody 根据升级记录详情重试请求体
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public retryUpgradeRecordDetail(retryUpgradeRecordDetailRequest?: RetryUpgradeRecordDetailRequest): Promise<RetryUpgradeRecordDetailResponse> {
+        const options = ParamCreater().retryUpgradeRecordDetail(retryUpgradeRecordDetailRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -8341,6 +8604,51 @@ export class WorkspaceClient {
     }
 
     /**
+     * 查询技能安装事件流水列表（数据源：tbl_skill_installation_event 事件流水表）。
+     * 一次安装/升级可能经历多次尝试（失败→重试→成功），流水表完整呈现每次操作的过程与终态。
+     * 支持按实例、技能、技能包（匹配 from_package_id 或 to_package_id）、操作类型、操作结果、时间范围组合过滤；
+     * 租户隔离通过 IAM Token 隐式实现，无需显式传 domainId。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询技能安装事件流水
+     * @param {QuerySkillInstallationEventsReq} listSkillInstallationEventsRequestBody 查询技能安装事件流水的请求内容。
+     * @param {'en-us' | 'zh-cn'} [xLanguage] 语言，用于国际化。 - en-us：英文 - zh-cn：中文
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listSkillInstallationEvents(listSkillInstallationEventsRequest?: ListSkillInstallationEventsRequest): Promise<ListSkillInstallationEventsResponse> {
+        const options = ParamCreater().listSkillInstallationEvents(listSkillInstallationEventsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = ['X-Request-Id'];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 查询技能安装状态列表（数据源：tbl_skill_installation 当前状态表）。
+     * 支持按实例、技能、技能包、安装状态、时间范围组合过滤，所有过滤条件均可选；
+     * 租户隔离通过 IAM Token 隐式实现，无需显式传 domainId。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询技能安装状态
+     * @param {QuerySkillInstallationsReq} listSkillInstallationsRequestBody 查询技能安装状态的请求内容。
+     * @param {'en-us' | 'zh-cn'} [xLanguage] 语言，用于国际化。 - en-us：英文 - zh-cn：中文
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listSkillInstallations(listSkillInstallationsRequest?: ListSkillInstallationsRequest): Promise<ListSkillInstallationsResponse> {
+        const options = ParamCreater().listSkillInstallations(listSkillInstallationsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = ['X-Request-Id'];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 根据技能ID列表批量查询当前生效的技能包信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -8794,6 +9102,48 @@ export class WorkspaceClient {
     }
 
     /**
+     * 查询租户的限速配额信息，支持按站点过滤。未配置的站点返回默认值100MB/s。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询限速配额
+     * @param {string} [siteId] 站点ID，不传则查询所有站点。
+     * @param {'site_id' | 'create_time' | 'update_time' | 'upload_speed_limit' | 'download_speed_limit' | 'enabled'} [sortKey] 排序字段，支持site_id、create_time、update_time、upload_speed_limit、download_speed_limit、enabled。
+     * @param {'asc' | 'desc'} [sortDir] 排序方向 desc降序 asc升序
+     * @param {number} [offset] 用于分页查询，查询的起始记录序号，从0开始。
+     * @param {number} [limit] 用于分页查询，返回数量限制。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public showSpeedLimitQuotas(showSpeedLimitQuotasRequest?: ShowSpeedLimitQuotasRequest): Promise<ShowSpeedLimitQuotasResponse> {
+        const options = ParamCreater().showSpeedLimitQuotas(showSpeedLimitQuotasRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 更新租户的限速配额信息，支持批量upsert操作。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 更新限速配额
+     * @param {UpdateSpeedLimitQuotasReq} updateSpeedLimitQuotasRequestBody 更新限速配额请求。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateSpeedLimitQuotas(updateSpeedLimitQuotasRequest?: UpdateSpeedLimitQuotasRequest): Promise<UpdateSpeedLimitQuotasResponse> {
+        const options = ParamCreater().updateSpeedLimitQuotas(updateSpeedLimitQuotasRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 新增对应指标的通知规则;对应指标满足相应的规则条件时发送通知
      * 同一指标的规则不允许重复;
      * 统计指标名称，目前仅支持固定值：desktop_idle_duration
@@ -9005,10 +9355,10 @@ export class WorkspaceClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询指标
-     * @param {string} startTime 开始时间, UTC时间。
-     * @param {string} endTime 结束时间,UTC时间。
-     * @param {Array<string>} metricNames 指标名称列表。
+     * @param {Array<string>} metricNames 指标名称列表。说明：单次查询只能传同组内参数。 - 软件清单参数组：inventory_apps,inventory_services,inventory_drivers,inventory_devices。
      * @param {string} [dim] 指标维度 | 目前最大支持3个维度，必须从0开始；维度格式为dim.{i}&#x3D;key,value，key的最大长度32，value的最大长度为256。 单维度：dim.0&#x3D;instance_id,6f3c6f91-4b24-4e1b-b7d1-a94ac1cb011d 多维度：dim.0&#x3D;key,value&amp;dim.1&#x3D;key,value。
+     * @param {string} [startTime] 开始时间, UTC时间。
+     * @param {string} [endTime] 结束时间,UTC时间。
      * @param {'DAY' | 'HOUR'} [period] 数据周期 | DAY - 天级数据 HOUR - 小时级数据。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -9030,7 +9380,7 @@ export class WorkspaceClient {
      * @summary 查询指标趋势
      * @param {string} startTime 开始时间。
      * @param {string} endTime 结束时间。
-     * @param {Array<string>} metricNames 指标名称列表。
+     * @param {Array<string>} metricNames 指标名称列表。说明：单次查询只能传同组内参数。 - 桌面监控指标参数组：cpu_usage_avg,cpu_usage_max,mem_usage,disk_activity_avg,disk_activity_max,disk_read_bytes_avg,disk_read_bytes_max,disk_write_bytes_avg,disk_write_bytes_max,disk_read_iops_avg,disk_read_iops_max,disk_write_iops_avg,disk_write_iops_max,os_uptime,net_in_avg,net_in_max,net_out_avg,net_out_max,process_count,thread_count,handle_count,gpu_mem_usage,cpu_top,mem_top,disk_activity_top,disk_read_top,disk_write_top,net_in_top,net_out_top,handle_top,gpu_mem_top。
      * @param {string} [dim] 指标维度 | 目前最大支持3个维度，必须从0开始；维度格式为dim.{i}&#x3D;key,value，key的最大长度32，value的最大长度为256。 单维度：dim.0&#x3D;instance_id,6f3c6f91-4b24-4e1b-b7d1-a94ac1cb011d 多维度：dim.0&#x3D;key,value&amp;dim.1&#x3D;key,value。
      * @param {'MIN' | '5MIN' | 'DAY' | 'HOUR'} [period] 数据周期 | MIN - 分钟级 5MIN - 5分钟级 DAY - 天级数据 HOUR - 小时级数据。
      * @param {*} [options] Override http request option.
@@ -9313,6 +9663,80 @@ export class WorkspaceClient {
     }
 
     /**
+     * 创建客户端版本用户列表导出任务。创建后根据taskId调用ListExportTasks查询任务状态，调用DownloadExportFile下载导出文件。数据来源于离线统计表，每小时刷新一次。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 导出客户端版本用户列表
+     * @param {string} clientVersion 客户端版本号。
+     * @param {string} osType 操作系统类型（Linux/Windows/Android/Mac）。
+     * @param {'zh-cn' | 'en-us'} language 导出文件语言（zh-cn/en-us）。
+     * @param {string} [userName] 用户名（模糊匹配）。
+     * @param {string} [clientIp] 终端IP（精确匹配）。
+     * @param {string} [clientMac] 终端MAC地址（精确匹配）。
+     * @param {string} [lastConnectTimeStart] 最近连接时间起始（UTC ISO 8601格式，如2026-07-10T03:52:37Z）。
+     * @param {string} [lastConnectTimeEnd] 最近连接时间截止（UTC ISO 8601格式，如2026-07-10T03:52:37Z）。
+     * @param {string} [timezone] 时区标识（IANA时区ID，如 Asia/Shanghai；或UTC偏移，如 +08:00）。不传时导出文件中last_login_time按UTC返回，传入时按指定时区转换。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public exportClientVersionUsers(exportClientVersionUsersRequest?: ExportClientVersionUsersRequest): Promise<ExportClientVersionUsersResponse> {
+        const options = ParamCreater().exportClientVersionUsers(exportClientVersionUsersRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 根据租户ID和客户端版本号列表，统计每个版本号下的用户数量。数据来源于离线统计表，每小时刷新一次。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询客户端版本用户统计
+     * @param {ListClientVersionStatisticsReq} listClientVersionStatisticsRequestBody 查询客户端版本用户统计请求体。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listClientVersionStatistics(listClientVersionStatisticsRequest?: ListClientVersionStatisticsRequest): Promise<ListClientVersionStatisticsResponse> {
+        const options = ParamCreater().listClientVersionStatistics(listClientVersionStatisticsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 根据租户ID、客户端版本号和操作系统类型，分页查询使用该版本的用户列表，支持用户名模糊筛选。数据来源于离线统计表，每小时刷新一次。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询客户端版本用户列表
+     * @param {string} clientVersion 客户端版本号。
+     * @param {string} osType 操作系统类型（Linux/Windows/Android/Mac），代码层校验。
+     * @param {string} [userName] 用户名（模糊匹配，不含@domain后缀）。
+     * @param {string} [clientIp] 终端IP（精确匹配）。
+     * @param {string} [clientMac] 终端MAC地址（精确匹配）。
+     * @param {string} [lastConnectTimeStart] 最后连接时间起始（UTC ISO 8601格式，如2026-07-10T03:52:37Z）。
+     * @param {string} [lastConnectTimeEnd] 最后连接时间结束（UTC ISO 8601格式，如2026-07-10T03:52:37Z）。
+     * @param {number} [offset] 分页偏移量。
+     * @param {number} [limit] 分页大小。
+     * @param {string} [timezone] 时区标识（IANA时区ID，如 Asia/Shanghai；或UTC偏移，如 +08:00）。不传时last_login_time按UTC返回，传入时按指定时区转换。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listClientVersionUsers(listClientVersionUsersRequest?: ListClientVersionUsersRequest): Promise<ListClientVersionUsersResponse> {
+        const options = ParamCreater().listClientVersionUsers(listClientVersionUsersRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 创建升级策略，同时支持关联应用对象。
      * - 策略名称在当前项目下唯一
      * - 创建后默认按优先级参与升级匹配
@@ -9523,6 +9947,26 @@ export class WorkspaceClient {
     }
 
     /**
+     * 自定义版本配置（租户自定义客户端版本的描述和下载地址）
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 自定义版本配置
+     * @param {string} versionConfigId 版本配置ID
+     * @param {UpdateCustomVersionConfigReq} updateCustomVersionConfigRequestBody 保存租户版本配置请求体
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateCustomVersionConfig(updateCustomVersionConfigRequest?: UpdateCustomVersionConfigRequest): Promise<UpdateCustomVersionConfigResponse> {
+        const options = ParamCreater().updateCustomVersionConfig(updateCustomVersionConfigRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 增加终端与桌面绑定配置。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -9674,6 +10118,25 @@ export class WorkspaceClient {
      */
     public exportTerminalsBindingDesktopsInfoNew(exportTerminalsBindingDesktopsInfoNewRequest?: ExportTerminalsBindingDesktopsInfoNewRequest): Promise<ExportTerminalsBindingDesktopsInfoNewResponse> {
         const options = ParamCreater().exportTerminalsBindingDesktopsInfoNew(exportTerminalsBindingDesktopsInfoNewRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 批量删除历史升级记录详情
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 批量删除历史升级记录详情
+     * @param {DeleteUpgradeRecordDetailsReq} deleteUpgradeRecordDetailsRequestBody 批量删除升级策略请求体
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public deleteUpgradeRecordDetails(deleteUpgradeRecordDetailsRequest?: DeleteUpgradeRecordDetailsRequest): Promise<DeleteUpgradeRecordDetailsResponse> {
+        const options = ParamCreater().deleteUpgradeRecordDetails(deleteUpgradeRecordDetailsRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -10319,11 +10782,12 @@ export class WorkspaceClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询云办公服务详情
+     * @param {string} [language] 语种，如 zh_CN、en_US。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public listWorkspaces(listWorkspacesRequest?: ListWorkspacesRequest): Promise<ListWorkspacesResponse> {
-        const options = ParamCreater().listWorkspaces();
+        const options = ParamCreater().listWorkspaces(listWorkspacesRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -11246,18 +11710,32 @@ export const ParamCreater = function () {
             const localVarQueryParameter = {} as any;
             
             let aiAgentType;
+            
+            let offset;
+            
+            let limit;
 
             if (listInstanceStatisticsRequest !== null && listInstanceStatisticsRequest !== undefined) {
                 if (listInstanceStatisticsRequest instanceof ListInstanceStatisticsRequest) {
                     aiAgentType = listInstanceStatisticsRequest.aiAgentType;
+                    offset = listInstanceStatisticsRequest.offset;
+                    limit = listInstanceStatisticsRequest.limit;
                 } else {
                     aiAgentType = listInstanceStatisticsRequest['ai_agent_type'];
+                    offset = listInstanceStatisticsRequest['offset'];
+                    limit = listInstanceStatisticsRequest['limit'];
                 }
             }
 
         
             if (aiAgentType !== null && aiAgentType !== undefined) {
                 localVarQueryParameter['ai_agent_type'] = aiAgentType;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
             }
 
             options.queryParams = localVarQueryParameter;
@@ -12678,6 +13156,122 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 根据策略ID列表批量删除辅助认证策略。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        batchDeleteAssistAuthConfigs(batchDeleteAssistAuthConfigsRequest?: BatchDeleteAssistAuthConfigsRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/{project_id}/assist-auth-config/batch-delete",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (batchDeleteAssistAuthConfigsRequest !== null && batchDeleteAssistAuthConfigsRequest !== undefined) {
+                if (batchDeleteAssistAuthConfigsRequest instanceof BatchDeleteAssistAuthConfigsRequest) {
+                    body = batchDeleteAssistAuthConfigsRequest.body
+                } else {
+                    body = batchDeleteAssistAuthConfigsRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 检测相关状态。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        checkStatus(checkStatusRequest?: CheckStatusRequest) {
+            const options = {
+                method: "GET",
+                url: "/v2/{project_id}/auth-config/status",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let checkType;
+
+            if (checkStatusRequest !== null && checkStatusRequest !== undefined) {
+                if (checkStatusRequest instanceof CheckStatusRequest) {
+                    checkType = checkStatusRequest.checkType;
+                } else {
+                    checkType = checkStatusRequest['check_type'];
+                }
+            }
+
+        
+            if (checkType === null || checkType === undefined) {
+                throw new RequiredError('checkType','Required parameter checkType was null or undefined when calling checkStatus.');
+            }
+            if (checkType !== null && checkType !== undefined) {
+                localVarQueryParameter['check_type'] = checkType;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 创建辅助认证策略配置。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        createAssistAuthMethodConfig(createAssistAuthMethodConfigRequest?: CreateAssistAuthMethodConfigRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/{project_id}/assist-auth-config/method-config",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (createAssistAuthMethodConfigRequest !== null && createAssistAuthMethodConfigRequest !== undefined) {
+                if (createAssistAuthMethodConfigRequest instanceof CreateAssistAuthMethodConfigRequest) {
+                    body = createAssistAuthMethodConfigRequest.body
+                } else {
+                    body = createAssistAuthMethodConfigRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 下载SAML 2.0元数据信息。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -12778,6 +13372,99 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 查询辅助认证策略列表。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        listAssistAuthConfigs(listAssistAuthConfigsRequest?: ListAssistAuthConfigsRequest) {
+            const options = {
+                method: "GET",
+                url: "/v2/{project_id}/assist-auth-config",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let configId;
+            
+            let name;
+            
+            let authType;
+            
+            let enabled;
+            
+            let accessMode;
+            
+            let priority;
+            
+            let keyword;
+            
+            let offset;
+            
+            let limit;
+
+            if (listAssistAuthConfigsRequest !== null && listAssistAuthConfigsRequest !== undefined) {
+                if (listAssistAuthConfigsRequest instanceof ListAssistAuthConfigsRequest) {
+                    configId = listAssistAuthConfigsRequest.configId;
+                    name = listAssistAuthConfigsRequest.name;
+                    authType = listAssistAuthConfigsRequest.authType;
+                    enabled = listAssistAuthConfigsRequest.enabled;
+                    accessMode = listAssistAuthConfigsRequest.accessMode;
+                    priority = listAssistAuthConfigsRequest.priority;
+                    keyword = listAssistAuthConfigsRequest.keyword;
+                    offset = listAssistAuthConfigsRequest.offset;
+                    limit = listAssistAuthConfigsRequest.limit;
+                } else {
+                    configId = listAssistAuthConfigsRequest['config_id'];
+                    name = listAssistAuthConfigsRequest['name'];
+                    authType = listAssistAuthConfigsRequest['auth_type'];
+                    enabled = listAssistAuthConfigsRequest['enabled'];
+                    accessMode = listAssistAuthConfigsRequest['access_mode'];
+                    priority = listAssistAuthConfigsRequest['priority'];
+                    keyword = listAssistAuthConfigsRequest['keyword'];
+                    offset = listAssistAuthConfigsRequest['offset'];
+                    limit = listAssistAuthConfigsRequest['limit'];
+                }
+            }
+
+        
+            if (configId !== null && configId !== undefined) {
+                localVarQueryParameter['config_id'] = configId;
+            }
+            if (name !== null && name !== undefined) {
+                localVarQueryParameter['name'] = name;
+            }
+            if (authType !== null && authType !== undefined) {
+                localVarQueryParameter['auth_type'] = authType;
+            }
+            if (enabled !== null && enabled !== undefined) {
+                localVarQueryParameter['enabled'] = enabled;
+            }
+            if (accessMode !== null && accessMode !== undefined) {
+                localVarQueryParameter['access_mode'] = accessMode;
+            }
+            if (priority !== null && priority !== undefined) {
+                localVarQueryParameter['priority'] = priority;
+            }
+            if (keyword !== null && keyword !== undefined) {
+                localVarQueryParameter['keyword'] = keyword;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 查询辅助认证的配置信息。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -12795,18 +13482,25 @@ export const ParamCreater = function () {
             const localVarQueryParameter = {} as any;
             
             let mainAuthConfigId;
+            
+            let configId;
 
             if (showAssistAuthConfigRequest !== null && showAssistAuthConfigRequest !== undefined) {
                 if (showAssistAuthConfigRequest instanceof ShowAssistAuthConfigRequest) {
                     mainAuthConfigId = showAssistAuthConfigRequest.mainAuthConfigId;
+                    configId = showAssistAuthConfigRequest.configId;
                 } else {
                     mainAuthConfigId = showAssistAuthConfigRequest['main_auth_config_id'];
+                    configId = showAssistAuthConfigRequest['config_id'];
                 }
             }
 
         
             if (mainAuthConfigId !== null && mainAuthConfigId !== undefined) {
                 localVarQueryParameter['main_auth_config_id'] = mainAuthConfigId;
+            }
+            if (configId !== null && configId !== undefined) {
+                localVarQueryParameter['config_id'] = configId;
             }
 
             options.queryParams = localVarQueryParameter;
@@ -12835,6 +13529,10 @@ export const ParamCreater = function () {
             
             let objectName;
             
+            let configId;
+            
+            let keyword;
+            
             let offset;
             
             let limit;
@@ -12843,11 +13541,15 @@ export const ParamCreater = function () {
                 if (showAssistAuthConfigApplyObjectsRequest instanceof ShowAssistAuthConfigApplyObjectsRequest) {
                     objectType = showAssistAuthConfigApplyObjectsRequest.objectType;
                     objectName = showAssistAuthConfigApplyObjectsRequest.objectName;
+                    configId = showAssistAuthConfigApplyObjectsRequest.configId;
+                    keyword = showAssistAuthConfigApplyObjectsRequest.keyword;
                     offset = showAssistAuthConfigApplyObjectsRequest.offset;
                     limit = showAssistAuthConfigApplyObjectsRequest.limit;
                 } else {
                     objectType = showAssistAuthConfigApplyObjectsRequest['object_type'];
                     objectName = showAssistAuthConfigApplyObjectsRequest['object_name'];
+                    configId = showAssistAuthConfigApplyObjectsRequest['config_id'];
+                    keyword = showAssistAuthConfigApplyObjectsRequest['keyword'];
                     offset = showAssistAuthConfigApplyObjectsRequest['offset'];
                     limit = showAssistAuthConfigApplyObjectsRequest['limit'];
                 }
@@ -12859,6 +13561,12 @@ export const ParamCreater = function () {
             }
             if (objectName !== null && objectName !== undefined) {
                 localVarQueryParameter['object_name'] = objectName;
+            }
+            if (configId !== null && configId !== undefined) {
+                localVarQueryParameter['config_id'] = configId;
+            }
+            if (keyword !== null && keyword !== undefined) {
+                localVarQueryParameter['keyword'] = keyword;
             }
             if (offset !== null && offset !== undefined) {
                 localVarQueryParameter['offset'] = offset;
@@ -14440,6 +15148,44 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 调整桌面归属。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        batchMoveDesktops(batchMoveDesktopsRequest?: BatchMoveDesktopsRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/{project_id}/desktops/batch-move",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (batchMoveDesktopsRequest !== null && batchMoveDesktopsRequest !== undefined) {
+                if (batchMoveDesktopsRequest instanceof BatchMoveDesktopsRequest) {
+                    body = batchMoveDesktopsRequest.body
+                } else {
+                    body = batchMoveDesktopsRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 批量重建桌面系统盘。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -14511,6 +15257,52 @@ export const ParamCreater = function () {
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
             options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 批量终止指定桌面上的进程。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        batchStopDesktopProcesses(batchStopDesktopProcessesRequest?: BatchStopDesktopProcessesRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/{project_id}/desktops/{desktop_id}/processes/batch-stop",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let desktopId;
+
+            if (batchStopDesktopProcessesRequest !== null && batchStopDesktopProcessesRequest !== undefined) {
+                if (batchStopDesktopProcessesRequest instanceof BatchStopDesktopProcessesRequest) {
+                    desktopId = batchStopDesktopProcessesRequest.desktopId;
+                    body = batchStopDesktopProcessesRequest.body
+                } else {
+                    desktopId = batchStopDesktopProcessesRequest['desktop_id'];
+                    body = batchStopDesktopProcessesRequest['body'];
+                }
+            }
+
+        
+            if (desktopId === null || desktopId === undefined) {
+            throw new RequiredError('desktopId','Required parameter desktopId was null or undefined when calling batchStopDesktopProcesses.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'desktop_id': desktopId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -15142,6 +15934,58 @@ export const ParamCreater = function () {
             throw new RequiredError('desktopId','Required parameter desktopId was null or undefined when calling listDesktopDetachInfo.');
             }
 
+            options.pathParams = { 'desktop_id': desktopId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 获取指定桌面的实时进程详细信息列表。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        listDesktopProcesses(listDesktopProcessesRequest?: ListDesktopProcessesRequest) {
+            const options = {
+                method: "GET",
+                url: "/v2/{project_id}/desktops/{desktop_id}/processes",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let desktopId;
+            
+            let offset;
+            
+            let limit;
+
+            if (listDesktopProcessesRequest !== null && listDesktopProcessesRequest !== undefined) {
+                if (listDesktopProcessesRequest instanceof ListDesktopProcessesRequest) {
+                    desktopId = listDesktopProcessesRequest.desktopId;
+                    offset = listDesktopProcessesRequest.offset;
+                    limit = listDesktopProcessesRequest.limit;
+                } else {
+                    desktopId = listDesktopProcessesRequest['desktop_id'];
+                    offset = listDesktopProcessesRequest['offset'];
+                    limit = listDesktopProcessesRequest['limit'];
+                }
+            }
+
+        
+            if (desktopId === null || desktopId === undefined) {
+            throw new RequiredError('desktopId','Required parameter desktopId was null or undefined when calling listDesktopProcesses.');
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            options.queryParams = localVarQueryParameter;
             options.pathParams = { 'desktop_id': desktopId, };
             options.headers = localVarHeaderParameter;
             return options;
@@ -17142,6 +17986,8 @@ export const ParamCreater = function () {
             let availabilityZone;
             
             let isolated;
+            
+            let agentVersion;
 
             if (listPoolDesktopsDetailRequest !== null && listPoolDesktopsDetailRequest !== undefined) {
                 if (listPoolDesktopsDetailRequest instanceof ListPoolDesktopsDetailRequest) {
@@ -17171,6 +18017,7 @@ export const ParamCreater = function () {
                     isSupportInternet = listPoolDesktopsDetailRequest.isSupportInternet;
                     availabilityZone = listPoolDesktopsDetailRequest.availabilityZone;
                     isolated = listPoolDesktopsDetailRequest.isolated;
+                    agentVersion = listPoolDesktopsDetailRequest.agentVersion;
                 } else {
                     poolId = listPoolDesktopsDetailRequest['pool_id'];
                     inconsistentType = listPoolDesktopsDetailRequest['inconsistent_type'];
@@ -17198,6 +18045,7 @@ export const ParamCreater = function () {
                     isSupportInternet = listPoolDesktopsDetailRequest['is_support_internet'];
                     availabilityZone = listPoolDesktopsDetailRequest['availability_zone'];
                     isolated = listPoolDesktopsDetailRequest['isolated'];
+                    agentVersion = listPoolDesktopsDetailRequest['agent_version'];
                 }
             }
 
@@ -17279,6 +18127,9 @@ export const ParamCreater = function () {
             }
             if (isolated !== null && isolated !== undefined) {
                 localVarQueryParameter['isolated'] = isolated;
+            }
+            if (agentVersion !== null && agentVersion !== undefined) {
+                localVarQueryParameter['agent_version'] = agentVersion;
             }
 
             options.queryParams = localVarQueryParameter;
@@ -17987,214 +18838,6 @@ export const ParamCreater = function () {
             }
 
             options.pathParams = { 'desktop_id': desktopId, };
-            options.headers = localVarHeaderParameter;
-            return options;
-        },
-    
-        /**
-         * 导出桌面列表的excel文件。
-         * 
-         * Please refer to HUAWEI cloud API Explorer for details.
-         */
-        exportDesktopListNew(exportDesktopListNewRequest?: ExportDesktopListNewRequest) {
-            const options = {
-                method: "GET",
-                url: "/v3/{project_id}/desktops/export",
-                contentType: "application/json",
-                queryParams: {},
-                pathParams: {},
-                headers: {}
-            };
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-            
-            let language;
-            
-            let computerName;
-            
-            let computerNames;
-            
-            let desktopIp;
-            
-            let desktopId;
-            
-            let tag;
-            
-            let withoutAnyTag;
-            
-            let enterpriseProjectId;
-            
-            let desktopType;
-            
-            let status;
-            
-            let userNames;
-            
-            let sortField;
-            
-            let sortType;
-            
-            let userAttached;
-            
-            let imageId;
-            
-            let chargeMode;
-            
-            let inMaintenanceMode;
-            
-            let subnetId;
-            
-            let connectionStatusVersion;
-            
-            let poolId;
-            
-            let includePool;
-            
-            let poolName;
-            
-            let poolType;
-            
-            let poolInMaintenanceMode;
-            
-            let poolEnterpriseProjectId;
-
-            if (exportDesktopListNewRequest !== null && exportDesktopListNewRequest !== undefined) {
-                if (exportDesktopListNewRequest instanceof ExportDesktopListNewRequest) {
-                    language = exportDesktopListNewRequest.language;
-                    computerName = exportDesktopListNewRequest.computerName;
-                    computerNames = exportDesktopListNewRequest.computerNames;
-                    desktopIp = exportDesktopListNewRequest.desktopIp;
-                    desktopId = exportDesktopListNewRequest.desktopId;
-                    tag = exportDesktopListNewRequest.tag;
-                    withoutAnyTag = exportDesktopListNewRequest.withoutAnyTag;
-                    enterpriseProjectId = exportDesktopListNewRequest.enterpriseProjectId;
-                    desktopType = exportDesktopListNewRequest.desktopType;
-                    status = exportDesktopListNewRequest.status;
-                    userNames = exportDesktopListNewRequest.userNames;
-                    sortField = exportDesktopListNewRequest.sortField;
-                    sortType = exportDesktopListNewRequest.sortType;
-                    userAttached = exportDesktopListNewRequest.userAttached;
-                    imageId = exportDesktopListNewRequest.imageId;
-                    chargeMode = exportDesktopListNewRequest.chargeMode;
-                    inMaintenanceMode = exportDesktopListNewRequest.inMaintenanceMode;
-                    subnetId = exportDesktopListNewRequest.subnetId;
-                    connectionStatusVersion = exportDesktopListNewRequest.connectionStatusVersion;
-                    poolId = exportDesktopListNewRequest.poolId;
-                    includePool = exportDesktopListNewRequest.includePool;
-                    poolName = exportDesktopListNewRequest.poolName;
-                    poolType = exportDesktopListNewRequest.poolType;
-                    poolInMaintenanceMode = exportDesktopListNewRequest.poolInMaintenanceMode;
-                    poolEnterpriseProjectId = exportDesktopListNewRequest.poolEnterpriseProjectId;
-                } else {
-                    language = exportDesktopListNewRequest['language'];
-                    computerName = exportDesktopListNewRequest['computer_name'];
-                    computerNames = exportDesktopListNewRequest['computer_names'];
-                    desktopIp = exportDesktopListNewRequest['desktop_ip'];
-                    desktopId = exportDesktopListNewRequest['desktop_id'];
-                    tag = exportDesktopListNewRequest['tag'];
-                    withoutAnyTag = exportDesktopListNewRequest['without_any_tag'];
-                    enterpriseProjectId = exportDesktopListNewRequest['enterprise_project_id'];
-                    desktopType = exportDesktopListNewRequest['desktop_type'];
-                    status = exportDesktopListNewRequest['status'];
-                    userNames = exportDesktopListNewRequest['user_names'];
-                    sortField = exportDesktopListNewRequest['sort_field'];
-                    sortType = exportDesktopListNewRequest['sort_type'];
-                    userAttached = exportDesktopListNewRequest['user_attached'];
-                    imageId = exportDesktopListNewRequest['image_id'];
-                    chargeMode = exportDesktopListNewRequest['charge_mode'];
-                    inMaintenanceMode = exportDesktopListNewRequest['in_maintenance_mode'];
-                    subnetId = exportDesktopListNewRequest['subnet_id'];
-                    connectionStatusVersion = exportDesktopListNewRequest['connection_status_version'];
-                    poolId = exportDesktopListNewRequest['pool_id'];
-                    includePool = exportDesktopListNewRequest['include_pool'];
-                    poolName = exportDesktopListNewRequest['pool_name'];
-                    poolType = exportDesktopListNewRequest['pool_type'];
-                    poolInMaintenanceMode = exportDesktopListNewRequest['pool_in_maintenance_mode'];
-                    poolEnterpriseProjectId = exportDesktopListNewRequest['pool_enterprise_project_id'];
-                }
-            }
-
-        
-            if (language === null || language === undefined) {
-                throw new RequiredError('language','Required parameter language was null or undefined when calling exportDesktopListNew.');
-            }
-            if (language !== null && language !== undefined) {
-                localVarQueryParameter['language'] = language;
-            }
-            if (computerName !== null && computerName !== undefined) {
-                localVarQueryParameter['computer_name'] = computerName;
-            }
-            if (computerNames !== null && computerNames !== undefined) {
-                localVarQueryParameter['computer_names'] = computerNames;
-            }
-            if (desktopIp !== null && desktopIp !== undefined) {
-                localVarQueryParameter['desktop_ip'] = desktopIp;
-            }
-            if (desktopId !== null && desktopId !== undefined) {
-                localVarQueryParameter['desktop_id'] = desktopId;
-            }
-            if (tag !== null && tag !== undefined) {
-                localVarQueryParameter['tag'] = tag;
-            }
-            if (withoutAnyTag !== null && withoutAnyTag !== undefined) {
-                localVarQueryParameter['without_any_tag'] = withoutAnyTag;
-            }
-            if (enterpriseProjectId !== null && enterpriseProjectId !== undefined) {
-                localVarQueryParameter['enterprise_project_id'] = enterpriseProjectId;
-            }
-            if (desktopType !== null && desktopType !== undefined) {
-                localVarQueryParameter['desktop_type'] = desktopType;
-            }
-            if (status !== null && status !== undefined) {
-                localVarQueryParameter['status'] = status;
-            }
-            if (userNames !== null && userNames !== undefined) {
-                localVarQueryParameter['user_names'] = userNames;
-            }
-            if (sortField !== null && sortField !== undefined) {
-                localVarQueryParameter['sort_field'] = sortField;
-            }
-            if (sortType !== null && sortType !== undefined) {
-                localVarQueryParameter['sort_type'] = sortType;
-            }
-            if (userAttached !== null && userAttached !== undefined) {
-                localVarQueryParameter['user_attached'] = userAttached;
-            }
-            if (imageId !== null && imageId !== undefined) {
-                localVarQueryParameter['image_id'] = imageId;
-            }
-            if (chargeMode !== null && chargeMode !== undefined) {
-                localVarQueryParameter['charge_mode'] = chargeMode;
-            }
-            if (inMaintenanceMode !== null && inMaintenanceMode !== undefined) {
-                localVarQueryParameter['in_maintenance_mode'] = inMaintenanceMode;
-            }
-            if (subnetId !== null && subnetId !== undefined) {
-                localVarQueryParameter['subnet_id'] = subnetId;
-            }
-            if (connectionStatusVersion !== null && connectionStatusVersion !== undefined) {
-                localVarQueryParameter['connection_status_version'] = connectionStatusVersion;
-            }
-            if (poolId !== null && poolId !== undefined) {
-                localVarQueryParameter['pool_id'] = poolId;
-            }
-            if (includePool !== null && includePool !== undefined) {
-                localVarQueryParameter['include_pool'] = includePool;
-            }
-            if (poolName !== null && poolName !== undefined) {
-                localVarQueryParameter['pool_name'] = poolName;
-            }
-            if (poolType !== null && poolType !== undefined) {
-                localVarQueryParameter['pool_type'] = poolType;
-            }
-            if (poolInMaintenanceMode !== null && poolInMaintenanceMode !== undefined) {
-                localVarQueryParameter['pool_in_maintenance_mode'] = poolInMaintenanceMode;
-            }
-            if (poolEnterpriseProjectId !== null && poolEnterpriseProjectId !== undefined) {
-                localVarQueryParameter['pool_enterprise_project_id'] = poolEnterpriseProjectId;
-            }
-
-            options.queryParams = localVarQueryParameter;
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -19298,15 +19941,23 @@ export const ParamCreater = function () {
                 headers: {}
             };
             const localVarHeaderParameter = {} as any;
-
+            const localVarQueryParameter = {} as any;
             
             let id;
+            
+            let offset;
+            
+            let limit;
 
             if (listImChannelsRequest !== null && listImChannelsRequest !== undefined) {
                 if (listImChannelsRequest instanceof ListImChannelsRequest) {
                     id = listImChannelsRequest.id;
+                    offset = listImChannelsRequest.offset;
+                    limit = listImChannelsRequest.limit;
                 } else {
                     id = listImChannelsRequest['id'];
+                    offset = listImChannelsRequest['offset'];
+                    limit = listImChannelsRequest['limit'];
                 }
             }
 
@@ -19314,7 +19965,14 @@ export const ParamCreater = function () {
             if (id === null || id === undefined) {
             throw new RequiredError('id','Required parameter id was null or undefined when calling listImChannels.');
             }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
 
+            options.queryParams = localVarQueryParameter;
             options.pathParams = { 'id': id, };
             options.headers = localVarHeaderParameter;
             return options;
@@ -19451,6 +20109,259 @@ export const ParamCreater = function () {
             }
             if (sortType !== null && sortType !== undefined) {
                 localVarQueryParameter['sort_type'] = sortType;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 根据(agent_version, os_type)列表批量统计镜像数量。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        countImagesByAgentVersionAndOsType(countImagesByAgentVersionAndOsTypeRequest?: CountImagesByAgentVersionAndOsTypeRequest) {
+            const options = {
+                method: "POST",
+                url: "/v3/{project_id}/images/statistics/by-version",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (countImagesByAgentVersionAndOsTypeRequest !== null && countImagesByAgentVersionAndOsTypeRequest !== undefined) {
+                if (countImagesByAgentVersionAndOsTypeRequest instanceof CountImagesByAgentVersionAndOsTypeRequest) {
+                    body = countImagesByAgentVersionAndOsTypeRequest.body
+                } else {
+                    body = countImagesByAgentVersionAndOsTypeRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 根据筛选条件导出镜像列表Excel，返回导出任务ID。支持按agent_version筛选。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        exportImages(exportImagesRequest?: ExportImagesRequest) {
+            const options = {
+                method: "GET",
+                url: "/v3/{project_id}/images/export",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let imageType;
+            
+            let osType;
+            
+            let osVersion;
+            
+            let businessType;
+            
+            let platform;
+            
+            let architecture;
+            
+            let packageType;
+            
+            let name;
+            
+            let id;
+            
+            let imageGroupId;
+            
+            let imageIds;
+            
+            let status;
+            
+            let enterpriseProjectId;
+            
+            let periodType;
+            
+            let isGpu;
+            
+            let supportGpuType;
+            
+            let isVdi;
+            
+            let productId;
+            
+            let productCode;
+            
+            let flavorId;
+            
+            let limit;
+            
+            let offset;
+            
+            let agentVersion;
+            
+            let sortField;
+            
+            let sortType;
+            
+            let language;
+
+            if (exportImagesRequest !== null && exportImagesRequest !== undefined) {
+                if (exportImagesRequest instanceof ExportImagesRequest) {
+                    imageType = exportImagesRequest.imageType;
+                    osType = exportImagesRequest.osType;
+                    osVersion = exportImagesRequest.osVersion;
+                    businessType = exportImagesRequest.businessType;
+                    platform = exportImagesRequest.platform;
+                    architecture = exportImagesRequest.architecture;
+                    packageType = exportImagesRequest.packageType;
+                    name = exportImagesRequest.name;
+                    id = exportImagesRequest.id;
+                    imageGroupId = exportImagesRequest.imageGroupId;
+                    imageIds = exportImagesRequest.imageIds;
+                    status = exportImagesRequest.status;
+                    enterpriseProjectId = exportImagesRequest.enterpriseProjectId;
+                    periodType = exportImagesRequest.periodType;
+                    isGpu = exportImagesRequest.isGpu;
+                    supportGpuType = exportImagesRequest.supportGpuType;
+                    isVdi = exportImagesRequest.isVdi;
+                    productId = exportImagesRequest.productId;
+                    productCode = exportImagesRequest.productCode;
+                    flavorId = exportImagesRequest.flavorId;
+                    limit = exportImagesRequest.limit;
+                    offset = exportImagesRequest.offset;
+                    agentVersion = exportImagesRequest.agentVersion;
+                    sortField = exportImagesRequest.sortField;
+                    sortType = exportImagesRequest.sortType;
+                    language = exportImagesRequest.language;
+                } else {
+                    imageType = exportImagesRequest['image_type'];
+                    osType = exportImagesRequest['os_type'];
+                    osVersion = exportImagesRequest['os_version'];
+                    businessType = exportImagesRequest['business_type'];
+                    platform = exportImagesRequest['platform'];
+                    architecture = exportImagesRequest['architecture'];
+                    packageType = exportImagesRequest['package_type'];
+                    name = exportImagesRequest['name'];
+                    id = exportImagesRequest['id'];
+                    imageGroupId = exportImagesRequest['image_group_id'];
+                    imageIds = exportImagesRequest['image_ids'];
+                    status = exportImagesRequest['status'];
+                    enterpriseProjectId = exportImagesRequest['enterprise_project_id'];
+                    periodType = exportImagesRequest['period_type'];
+                    isGpu = exportImagesRequest['is_gpu'];
+                    supportGpuType = exportImagesRequest['support_gpu_type'];
+                    isVdi = exportImagesRequest['is_vdi'];
+                    productId = exportImagesRequest['product_id'];
+                    productCode = exportImagesRequest['product_code'];
+                    flavorId = exportImagesRequest['flavor_id'];
+                    limit = exportImagesRequest['limit'];
+                    offset = exportImagesRequest['offset'];
+                    agentVersion = exportImagesRequest['agent_version'];
+                    sortField = exportImagesRequest['sort_field'];
+                    sortType = exportImagesRequest['sort_type'];
+                    language = exportImagesRequest['language'];
+                }
+            }
+
+        
+            if (imageType === null || imageType === undefined) {
+                throw new RequiredError('imageType','Required parameter imageType was null or undefined when calling exportImages.');
+            }
+            if (imageType !== null && imageType !== undefined) {
+                localVarQueryParameter['image_type'] = imageType;
+            }
+            if (osType !== null && osType !== undefined) {
+                localVarQueryParameter['os_type'] = osType;
+            }
+            if (osVersion !== null && osVersion !== undefined) {
+                localVarQueryParameter['os_version'] = osVersion;
+            }
+            if (businessType !== null && businessType !== undefined) {
+                localVarQueryParameter['business_type'] = businessType;
+            }
+            if (platform !== null && platform !== undefined) {
+                localVarQueryParameter['platform'] = platform;
+            }
+            if (architecture !== null && architecture !== undefined) {
+                localVarQueryParameter['architecture'] = architecture;
+            }
+            if (packageType !== null && packageType !== undefined) {
+                localVarQueryParameter['package_type'] = packageType;
+            }
+            if (name !== null && name !== undefined) {
+                localVarQueryParameter['name'] = name;
+            }
+            if (id !== null && id !== undefined) {
+                localVarQueryParameter['id'] = id;
+            }
+            if (imageGroupId !== null && imageGroupId !== undefined) {
+                localVarQueryParameter['image_group_id'] = imageGroupId;
+            }
+            if (imageIds !== null && imageIds !== undefined) {
+                localVarQueryParameter['image_ids'] = imageIds;
+            }
+            if (status !== null && status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+            if (enterpriseProjectId !== null && enterpriseProjectId !== undefined) {
+                localVarQueryParameter['enterprise_project_id'] = enterpriseProjectId;
+            }
+            if (periodType !== null && periodType !== undefined) {
+                localVarQueryParameter['period_type'] = periodType;
+            }
+            if (isGpu !== null && isGpu !== undefined) {
+                localVarQueryParameter['is_gpu'] = isGpu;
+            }
+            if (supportGpuType !== null && supportGpuType !== undefined) {
+                localVarQueryParameter['support_gpu_type'] = supportGpuType;
+            }
+            if (isVdi !== null && isVdi !== undefined) {
+                localVarQueryParameter['is_vdi'] = isVdi;
+            }
+            if (productId !== null && productId !== undefined) {
+                localVarQueryParameter['product_id'] = productId;
+            }
+            if (productCode !== null && productCode !== undefined) {
+                localVarQueryParameter['product_code'] = productCode;
+            }
+            if (flavorId !== null && flavorId !== undefined) {
+                localVarQueryParameter['flavor_id'] = flavorId;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+            if (agentVersion !== null && agentVersion !== undefined) {
+                localVarQueryParameter['agent_version'] = agentVersion;
+            }
+            if (sortField !== null && sortField !== undefined) {
+                localVarQueryParameter['sort_field'] = sortField;
+            }
+            if (sortType !== null && sortType !== undefined) {
+                localVarQueryParameter['sort_type'] = sortType;
+            }
+            if (language !== null && language !== undefined) {
+                localVarQueryParameter['language'] = language;
             }
 
             options.queryParams = localVarQueryParameter;
@@ -23338,7 +24249,7 @@ export const ParamCreater = function () {
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
          */
-        listProviderTemplates() {
+        listProviderTemplates(listProviderTemplatesRequest?: ListProviderTemplatesRequest) {
             const options = {
                 method: "GET",
                 url: "/v3/ai-agents/model-provider-templates",
@@ -23348,8 +24259,31 @@ export const ParamCreater = function () {
                 headers: {}
             };
             const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let offset;
+            
+            let limit;
 
+            if (listProviderTemplatesRequest !== null && listProviderTemplatesRequest !== undefined) {
+                if (listProviderTemplatesRequest instanceof ListProviderTemplatesRequest) {
+                    offset = listProviderTemplatesRequest.offset;
+                    limit = listProviderTemplatesRequest.limit;
+                } else {
+                    offset = listProviderTemplatesRequest['offset'];
+                    limit = listProviderTemplatesRequest['limit'];
+                }
+            }
 
+        
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            options.queryParams = localVarQueryParameter;
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -24475,6 +25409,52 @@ export const ParamCreater = function () {
             }
 
             options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 根据升级记录详情重试
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        retryUpgradeRecordDetail(retryUpgradeRecordDetailRequest?: RetryUpgradeRecordDetailRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/{project_id}/upgrade-record-details/{record_id}/retry",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let recordId;
+
+            if (retryUpgradeRecordDetailRequest !== null && retryUpgradeRecordDetailRequest !== undefined) {
+                if (retryUpgradeRecordDetailRequest instanceof RetryUpgradeRecordDetailRequest) {
+                    recordId = retryUpgradeRecordDetailRequest.recordId;
+                    body = retryUpgradeRecordDetailRequest.body
+                } else {
+                    recordId = retryUpgradeRecordDetailRequest['record_id'];
+                    body = retryUpgradeRecordDetailRequest['body'];
+                }
+            }
+
+        
+            if (recordId === null || recordId === undefined) {
+            throw new RequiredError('recordId','Required parameter recordId was null or undefined when calling retryUpgradeRecordDetail.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'record_id': recordId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -26571,6 +27551,101 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 查询技能安装事件流水列表（数据源：tbl_skill_installation_event 事件流水表）。
+         * 一次安装/升级可能经历多次尝试（失败→重试→成功），流水表完整呈现每次操作的过程与终态。
+         * 支持按实例、技能、技能包（匹配 from_package_id 或 to_package_id）、操作类型、操作结果、时间范围组合过滤；
+         * 租户隔离通过 IAM Token 隐式实现，无需显式传 domainId。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        listSkillInstallationEvents(listSkillInstallationEventsRequest?: ListSkillInstallationEventsRequest) {
+            const options = {
+                method: "POST",
+                url: "/v3/ai-agents/skill-installation-events/query",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let xLanguage;
+
+            if (listSkillInstallationEventsRequest !== null && listSkillInstallationEventsRequest !== undefined) {
+                if (listSkillInstallationEventsRequest instanceof ListSkillInstallationEventsRequest) {
+                    body = listSkillInstallationEventsRequest.body
+                    xLanguage = listSkillInstallationEventsRequest.xLanguage;
+                } else {
+                    body = listSkillInstallationEventsRequest['body'];
+                    xLanguage = listSkillInstallationEventsRequest['X-Language'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 查询技能安装状态列表（数据源：tbl_skill_installation 当前状态表）。
+         * 支持按实例、技能、技能包、安装状态、时间范围组合过滤，所有过滤条件均可选；
+         * 租户隔离通过 IAM Token 隐式实现，无需显式传 domainId。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        listSkillInstallations(listSkillInstallationsRequest?: ListSkillInstallationsRequest) {
+            const options = {
+                method: "POST",
+                url: "/v3/ai-agents/skill-installations/query",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let xLanguage;
+
+            if (listSkillInstallationsRequest !== null && listSkillInstallationsRequest !== undefined) {
+                if (listSkillInstallationsRequest instanceof ListSkillInstallationsRequest) {
+                    body = listSkillInstallationsRequest.body
+                    xLanguage = listSkillInstallationsRequest.xLanguage;
+                } else {
+                    body = listSkillInstallationsRequest['body'];
+                    xLanguage = listSkillInstallationsRequest['X-Language'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 根据技能ID列表批量查询当前生效的技能包信息。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -27746,6 +28821,109 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 查询租户的限速配额信息，支持按站点过滤。未配置的站点返回默认值100MB/s。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        showSpeedLimitQuotas(showSpeedLimitQuotasRequest?: ShowSpeedLimitQuotasRequest) {
+            const options = {
+                method: "GET",
+                url: "/v2/{project_id}/sites/bandwidth-quota/configurations",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let siteId;
+            
+            let sortKey;
+            
+            let sortDir;
+            
+            let offset;
+            
+            let limit;
+
+            if (showSpeedLimitQuotasRequest !== null && showSpeedLimitQuotasRequest !== undefined) {
+                if (showSpeedLimitQuotasRequest instanceof ShowSpeedLimitQuotasRequest) {
+                    siteId = showSpeedLimitQuotasRequest.siteId;
+                    sortKey = showSpeedLimitQuotasRequest.sortKey;
+                    sortDir = showSpeedLimitQuotasRequest.sortDir;
+                    offset = showSpeedLimitQuotasRequest.offset;
+                    limit = showSpeedLimitQuotasRequest.limit;
+                } else {
+                    siteId = showSpeedLimitQuotasRequest['site_id'];
+                    sortKey = showSpeedLimitQuotasRequest['sort_key'];
+                    sortDir = showSpeedLimitQuotasRequest['sort_dir'];
+                    offset = showSpeedLimitQuotasRequest['offset'];
+                    limit = showSpeedLimitQuotasRequest['limit'];
+                }
+            }
+
+        
+            if (siteId !== null && siteId !== undefined) {
+                localVarQueryParameter['site_id'] = siteId;
+            }
+            if (sortKey !== null && sortKey !== undefined) {
+                localVarQueryParameter['sort_key'] = sortKey;
+            }
+            if (sortDir !== null && sortDir !== undefined) {
+                localVarQueryParameter['sort_dir'] = sortDir;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 更新租户的限速配额信息，支持批量upsert操作。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        updateSpeedLimitQuotas(updateSpeedLimitQuotasRequest?: UpdateSpeedLimitQuotasRequest) {
+            const options = {
+                method: "PUT",
+                url: "/v2/{project_id}/sites/bandwidth-quota/configurations",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (updateSpeedLimitQuotasRequest !== null && updateSpeedLimitQuotasRequest !== undefined) {
+                if (updateSpeedLimitQuotasRequest instanceof UpdateSpeedLimitQuotasRequest) {
+                    body = updateSpeedLimitQuotasRequest.body
+                } else {
+                    body = updateSpeedLimitQuotasRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 新增对应指标的通知规则;对应指标满足相应的规则条件时发送通知
          * 同一指标的规则不允许重复;
          * 统计指标名称，目前仅支持固定值：desktop_idle_duration
@@ -28285,45 +29463,33 @@ export const ParamCreater = function () {
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
             
-            let startTime;
-            
-            let endTime;
-            
             let metricNames;
             
             let dim;
+            
+            let startTime;
+            
+            let endTime;
             
             let period;
 
             if (listMetricsRequest !== null && listMetricsRequest !== undefined) {
                 if (listMetricsRequest instanceof ListMetricsRequest) {
-                    startTime = listMetricsRequest.startTime;
-                    endTime = listMetricsRequest.endTime;
                     metricNames = listMetricsRequest.metricNames;
                     dim = listMetricsRequest.dim;
+                    startTime = listMetricsRequest.startTime;
+                    endTime = listMetricsRequest.endTime;
                     period = listMetricsRequest.period;
                 } else {
-                    startTime = listMetricsRequest['start_time'];
-                    endTime = listMetricsRequest['end_time'];
                     metricNames = listMetricsRequest['metric_names'];
                     dim = listMetricsRequest['dim'];
+                    startTime = listMetricsRequest['start_time'];
+                    endTime = listMetricsRequest['end_time'];
                     period = listMetricsRequest['period'];
                 }
             }
 
         
-            if (startTime === null || startTime === undefined) {
-                throw new RequiredError('startTime','Required parameter startTime was null or undefined when calling listMetrics.');
-            }
-            if (startTime !== null && startTime !== undefined) {
-                localVarQueryParameter['start_time'] = startTime;
-            }
-            if (endTime === null || endTime === undefined) {
-                throw new RequiredError('endTime','Required parameter endTime was null or undefined when calling listMetrics.');
-            }
-            if (endTime !== null && endTime !== undefined) {
-                localVarQueryParameter['end_time'] = endTime;
-            }
             if (metricNames === null || metricNames === undefined) {
                 throw new RequiredError('metricNames','Required parameter metricNames was null or undefined when calling listMetrics.');
             }
@@ -28332,6 +29498,12 @@ export const ParamCreater = function () {
             }
             if (dim !== null && dim !== undefined) {
                 localVarQueryParameter['dim'] = dim;
+            }
+            if (startTime !== null && startTime !== undefined) {
+                localVarQueryParameter['start_time'] = startTime;
+            }
+            if (endTime !== null && endTime !== undefined) {
+                localVarQueryParameter['end_time'] = endTime;
             }
             if (period !== null && period !== undefined) {
                 localVarQueryParameter['period'] = period;
@@ -29108,6 +30280,252 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 创建客户端版本用户列表导出任务。创建后根据taskId调用ListExportTasks查询任务状态，调用DownloadExportFile下载导出文件。数据来源于离线统计表，每小时刷新一次。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        exportClientVersionUsers(exportClientVersionUsersRequest?: ExportClientVersionUsersRequest) {
+            const options = {
+                method: "GET",
+                url: "/v2/{project_id}/users/list-by-version/export",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let clientVersion;
+            
+            let osType;
+            
+            let language;
+            
+            let userName;
+            
+            let clientIp;
+            
+            let clientMac;
+            
+            let lastConnectTimeStart;
+            
+            let lastConnectTimeEnd;
+            
+            let timezone;
+
+            if (exportClientVersionUsersRequest !== null && exportClientVersionUsersRequest !== undefined) {
+                if (exportClientVersionUsersRequest instanceof ExportClientVersionUsersRequest) {
+                    clientVersion = exportClientVersionUsersRequest.clientVersion;
+                    osType = exportClientVersionUsersRequest.osType;
+                    language = exportClientVersionUsersRequest.language;
+                    userName = exportClientVersionUsersRequest.userName;
+                    clientIp = exportClientVersionUsersRequest.clientIp;
+                    clientMac = exportClientVersionUsersRequest.clientMac;
+                    lastConnectTimeStart = exportClientVersionUsersRequest.lastConnectTimeStart;
+                    lastConnectTimeEnd = exportClientVersionUsersRequest.lastConnectTimeEnd;
+                    timezone = exportClientVersionUsersRequest.timezone;
+                } else {
+                    clientVersion = exportClientVersionUsersRequest['client_version'];
+                    osType = exportClientVersionUsersRequest['os_type'];
+                    language = exportClientVersionUsersRequest['language'];
+                    userName = exportClientVersionUsersRequest['user_name'];
+                    clientIp = exportClientVersionUsersRequest['client_ip'];
+                    clientMac = exportClientVersionUsersRequest['client_mac'];
+                    lastConnectTimeStart = exportClientVersionUsersRequest['last_connect_time_start'];
+                    lastConnectTimeEnd = exportClientVersionUsersRequest['last_connect_time_end'];
+                    timezone = exportClientVersionUsersRequest['timezone'];
+                }
+            }
+
+        
+            if (clientVersion === null || clientVersion === undefined) {
+                throw new RequiredError('clientVersion','Required parameter clientVersion was null or undefined when calling exportClientVersionUsers.');
+            }
+            if (clientVersion !== null && clientVersion !== undefined) {
+                localVarQueryParameter['client_version'] = clientVersion;
+            }
+            if (osType === null || osType === undefined) {
+                throw new RequiredError('osType','Required parameter osType was null or undefined when calling exportClientVersionUsers.');
+            }
+            if (osType !== null && osType !== undefined) {
+                localVarQueryParameter['os_type'] = osType;
+            }
+            if (language === null || language === undefined) {
+                throw new RequiredError('language','Required parameter language was null or undefined when calling exportClientVersionUsers.');
+            }
+            if (language !== null && language !== undefined) {
+                localVarQueryParameter['language'] = language;
+            }
+            if (userName !== null && userName !== undefined) {
+                localVarQueryParameter['user_name'] = userName;
+            }
+            if (clientIp !== null && clientIp !== undefined) {
+                localVarQueryParameter['client_ip'] = clientIp;
+            }
+            if (clientMac !== null && clientMac !== undefined) {
+                localVarQueryParameter['client_mac'] = clientMac;
+            }
+            if (lastConnectTimeStart !== null && lastConnectTimeStart !== undefined) {
+                localVarQueryParameter['last_connect_time_start'] = lastConnectTimeStart;
+            }
+            if (lastConnectTimeEnd !== null && lastConnectTimeEnd !== undefined) {
+                localVarQueryParameter['last_connect_time_end'] = lastConnectTimeEnd;
+            }
+            if (timezone !== null && timezone !== undefined) {
+                localVarQueryParameter['timezone'] = timezone;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 根据租户ID和客户端版本号列表，统计每个版本号下的用户数量。数据来源于离线统计表，每小时刷新一次。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        listClientVersionStatistics(listClientVersionStatisticsRequest?: ListClientVersionStatisticsRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/{project_id}/users/statistics/by-version",
+                contentType: "application/json;charset=UTF-8",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (listClientVersionStatisticsRequest !== null && listClientVersionStatisticsRequest !== undefined) {
+                if (listClientVersionStatisticsRequest instanceof ListClientVersionStatisticsRequest) {
+                    body = listClientVersionStatisticsRequest.body
+                } else {
+                    body = listClientVersionStatisticsRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json;charset=UTF-8';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 根据租户ID、客户端版本号和操作系统类型，分页查询使用该版本的用户列表，支持用户名模糊筛选。数据来源于离线统计表，每小时刷新一次。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        listClientVersionUsers(listClientVersionUsersRequest?: ListClientVersionUsersRequest) {
+            const options = {
+                method: "GET",
+                url: "/v2/{project_id}/users/list-by-version",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let clientVersion;
+            
+            let osType;
+            
+            let userName;
+            
+            let clientIp;
+            
+            let clientMac;
+            
+            let lastConnectTimeStart;
+            
+            let lastConnectTimeEnd;
+            
+            let offset;
+            
+            let limit;
+            
+            let timezone;
+
+            if (listClientVersionUsersRequest !== null && listClientVersionUsersRequest !== undefined) {
+                if (listClientVersionUsersRequest instanceof ListClientVersionUsersRequest) {
+                    clientVersion = listClientVersionUsersRequest.clientVersion;
+                    osType = listClientVersionUsersRequest.osType;
+                    userName = listClientVersionUsersRequest.userName;
+                    clientIp = listClientVersionUsersRequest.clientIp;
+                    clientMac = listClientVersionUsersRequest.clientMac;
+                    lastConnectTimeStart = listClientVersionUsersRequest.lastConnectTimeStart;
+                    lastConnectTimeEnd = listClientVersionUsersRequest.lastConnectTimeEnd;
+                    offset = listClientVersionUsersRequest.offset;
+                    limit = listClientVersionUsersRequest.limit;
+                    timezone = listClientVersionUsersRequest.timezone;
+                } else {
+                    clientVersion = listClientVersionUsersRequest['client_version'];
+                    osType = listClientVersionUsersRequest['os_type'];
+                    userName = listClientVersionUsersRequest['user_name'];
+                    clientIp = listClientVersionUsersRequest['client_ip'];
+                    clientMac = listClientVersionUsersRequest['client_mac'];
+                    lastConnectTimeStart = listClientVersionUsersRequest['last_connect_time_start'];
+                    lastConnectTimeEnd = listClientVersionUsersRequest['last_connect_time_end'];
+                    offset = listClientVersionUsersRequest['offset'];
+                    limit = listClientVersionUsersRequest['limit'];
+                    timezone = listClientVersionUsersRequest['timezone'];
+                }
+            }
+
+        
+            if (clientVersion === null || clientVersion === undefined) {
+                throw new RequiredError('clientVersion','Required parameter clientVersion was null or undefined when calling listClientVersionUsers.');
+            }
+            if (clientVersion !== null && clientVersion !== undefined) {
+                localVarQueryParameter['client_version'] = clientVersion;
+            }
+            if (osType === null || osType === undefined) {
+                throw new RequiredError('osType','Required parameter osType was null or undefined when calling listClientVersionUsers.');
+            }
+            if (osType !== null && osType !== undefined) {
+                localVarQueryParameter['os_type'] = osType;
+            }
+            if (userName !== null && userName !== undefined) {
+                localVarQueryParameter['user_name'] = userName;
+            }
+            if (clientIp !== null && clientIp !== undefined) {
+                localVarQueryParameter['client_ip'] = clientIp;
+            }
+            if (clientMac !== null && clientMac !== undefined) {
+                localVarQueryParameter['client_mac'] = clientMac;
+            }
+            if (lastConnectTimeStart !== null && lastConnectTimeStart !== undefined) {
+                localVarQueryParameter['last_connect_time_start'] = lastConnectTimeStart;
+            }
+            if (lastConnectTimeEnd !== null && lastConnectTimeEnd !== undefined) {
+                localVarQueryParameter['last_connect_time_end'] = lastConnectTimeEnd;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+            if (timezone !== null && timezone !== undefined) {
+                localVarQueryParameter['timezone'] = timezone;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 创建升级策略，同时支持关联应用对象。
          * - 策略名称在当前项目下唯一
          * - 创建后默认按优先级参与升级匹配
@@ -29649,6 +31067,52 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 自定义版本配置（租户自定义客户端版本的描述和下载地址）
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        updateCustomVersionConfig(updateCustomVersionConfigRequest?: UpdateCustomVersionConfigRequest) {
+            const options = {
+                method: "PUT",
+                url: "/v2/{project_id}/version-config/{version_config_id}/customization",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let versionConfigId;
+
+            if (updateCustomVersionConfigRequest !== null && updateCustomVersionConfigRequest !== undefined) {
+                if (updateCustomVersionConfigRequest instanceof UpdateCustomVersionConfigRequest) {
+                    versionConfigId = updateCustomVersionConfigRequest.versionConfigId;
+                    body = updateCustomVersionConfigRequest.body
+                } else {
+                    versionConfigId = updateCustomVersionConfigRequest['version_config_id'];
+                    body = updateCustomVersionConfigRequest['body'];
+                }
+            }
+
+        
+            if (versionConfigId === null || versionConfigId === undefined) {
+            throw new RequiredError('versionConfigId','Required parameter versionConfigId was null or undefined when calling updateCustomVersionConfig.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'version_config_id': versionConfigId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 增加终端与桌面绑定配置。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -29993,6 +31457,44 @@ export const ParamCreater = function () {
             }
 
             options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 批量删除历史升级记录详情
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        deleteUpgradeRecordDetails(deleteUpgradeRecordDetailsRequest?: DeleteUpgradeRecordDetailsRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/{project_id}/upgrade-record-details/batch-delete",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (deleteUpgradeRecordDetailsRequest !== null && deleteUpgradeRecordDetailsRequest !== undefined) {
+                if (deleteUpgradeRecordDetailsRequest instanceof DeleteUpgradeRecordDetailsRequest) {
+                    body = deleteUpgradeRecordDetailsRequest.body
+                } else {
+                    body = deleteUpgradeRecordDetailsRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -31456,7 +32958,7 @@ export const ParamCreater = function () {
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
          */
-        listWorkspaces() {
+        listWorkspaces(listWorkspacesRequest?: ListWorkspacesRequest) {
             const options = {
                 method: "GET",
                 url: "/v2/{project_id}/workspaces",
@@ -31466,8 +32968,24 @@ export const ParamCreater = function () {
                 headers: {}
             };
             const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let language;
 
+            if (listWorkspacesRequest !== null && listWorkspacesRequest !== undefined) {
+                if (listWorkspacesRequest instanceof ListWorkspacesRequest) {
+                    language = listWorkspacesRequest.language;
+                } else {
+                    language = listWorkspacesRequest['language'];
+                }
+            }
 
+        
+            if (language !== null && language !== undefined) {
+                localVarQueryParameter['language'] = language;
+            }
+
+            options.queryParams = localVarQueryParameter;
             options.headers = localVarHeaderParameter;
             return options;
         },

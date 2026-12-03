@@ -3,6 +3,7 @@
 export class ResendEmailReq {
     private 'template_id'?: string;
     private 'phone_template_id'?: string;
+    private 'site_ids'?: Array<string>;
     public constructor() { 
     }
     public withTemplateId(templateId: string): ResendEmailReq {
@@ -24,5 +25,15 @@ export class ResendEmailReq {
     }
     public get phoneTemplateId(): string | undefined {
         return this['phone_template_id'];
+    }
+    public withSiteIds(siteIds: Array<string>): ResendEmailReq {
+        this['site_ids'] = siteIds;
+        return this;
+    }
+    public set siteIds(siteIds: Array<string>  | undefined) {
+        this['site_ids'] = siteIds;
+    }
+    public get siteIds(): Array<string> | undefined {
+        return this['site_ids'];
     }
 }

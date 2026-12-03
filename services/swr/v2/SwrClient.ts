@@ -167,6 +167,9 @@ import { Execution } from './model/Execution';
 import { Filter } from './model/Filter';
 import { GcParameters } from './model/GcParameters';
 import { GcTask } from './model/GcTask';
+import { ImageConfigHistory } from './model/ImageConfigHistory';
+import { ImageConfigRootfs } from './model/ImageConfigRootfs';
+import { ImageContainerConfig } from './model/ImageContainerConfig';
 import { ImageRetention } from './model/ImageRetention';
 import { ImageTag } from './model/ImageTag';
 import { ImmutableRule } from './model/ImmutableRule';
@@ -301,6 +304,7 @@ import { ListSyncRegionsRequest } from './model/ListSyncRegionsRequest';
 import { ListSyncRegionsResponse } from './model/ListSyncRegionsResponse';
 import { ListTriggersDetailsRequest } from './model/ListTriggersDetailsRequest';
 import { ListTriggersDetailsResponse } from './model/ListTriggersDetailsResponse';
+import { ManifestDescriptor } from './model/ManifestDescriptor';
 import { Namespace } from './model/Namespace';
 import { NamespaceMetadata } from './model/NamespaceMetadata';
 import { NativeReportSummary } from './model/NativeReportSummary';
@@ -3579,7 +3583,7 @@ export class SwrClient {
      *
      * @summary 查询制品清理的任务详情
      * @param {string} instanceId 企业仓库实例ID
-     * @param {number} gcId 任务ID
+     * @param {string} gcId 任务ID
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -3993,7 +3997,7 @@ export class SwrClient {
      *
      * @summary 停止制品清理任务
      * @param {string} instanceId 企业仓库实例ID
-     * @param {number} gcId 任务ID
+     * @param {string} gcId 任务ID
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */

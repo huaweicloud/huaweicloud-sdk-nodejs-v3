@@ -2,6 +2,7 @@ import { VolumeTypeExtraSpecs } from './VolumeTypeExtraSpecs';
 
 
 export class VolumeTypeInfo {
+    private 'support_mode'?: VolumeTypeInfoSupportModeEnum | string;
     private 'resource_spec_code'?: string;
     private 'volume_type'?: string;
     private 'volume_product_type'?: string;
@@ -10,6 +11,16 @@ export class VolumeTypeInfo {
     public name?: Array<{ [key: string]: string; }>;
     private 'volume_type_extra_specs'?: VolumeTypeExtraSpecs;
     public constructor() { 
+    }
+    public withSupportMode(supportMode: VolumeTypeInfoSupportModeEnum | string): VolumeTypeInfo {
+        this['support_mode'] = supportMode;
+        return this;
+    }
+    public set supportMode(supportMode: VolumeTypeInfoSupportModeEnum | string  | undefined) {
+        this['support_mode'] = supportMode;
+    }
+    public get supportMode(): VolumeTypeInfoSupportModeEnum | string | undefined {
+        return this['support_mode'];
     }
     public withResourceSpecCode(resourceSpecCode: string): VolumeTypeInfo {
         this['resource_spec_code'] = resourceSpecCode;
@@ -75,4 +86,14 @@ export class VolumeTypeInfo {
     public get volumeTypeExtraSpecs(): VolumeTypeExtraSpecs | undefined {
         return this['volume_type_extra_specs'];
     }
+}
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum VolumeTypeInfoSupportModeEnum {
+    CREATE_AND_EXPAND = 'CREATE_AND_EXPAND',
+    EXPAND_ONLY = 'EXPAND_ONLY',
+    NONE = 'NONE'
 }

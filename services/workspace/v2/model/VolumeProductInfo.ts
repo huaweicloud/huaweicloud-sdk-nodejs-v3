@@ -7,6 +7,7 @@ export class VolumeProductInfo {
     private 'resource_spec_code'?: string;
     private 'volume_type'?: string;
     private 'volume_product_type'?: string;
+    private 'support_mode'?: VolumeProductInfoSupportModeEnum | string;
     private 'resource_type'?: string;
     private 'cloud_service_type'?: string;
     private 'domain_ids'?: Array<string>;
@@ -45,6 +46,16 @@ export class VolumeProductInfo {
     }
     public get volumeProductType(): string | undefined {
         return this['volume_product_type'];
+    }
+    public withSupportMode(supportMode: VolumeProductInfoSupportModeEnum | string): VolumeProductInfo {
+        this['support_mode'] = supportMode;
+        return this;
+    }
+    public set supportMode(supportMode: VolumeProductInfoSupportModeEnum | string  | undefined) {
+        this['support_mode'] = supportMode;
+    }
+    public get supportMode(): VolumeProductInfoSupportModeEnum | string | undefined {
+        return this['support_mode'];
     }
     public withResourceType(resourceType: string): VolumeProductInfo {
         this['resource_type'] = resourceType;
@@ -92,4 +103,14 @@ export class VolumeProductInfo {
         this['throughput'] = throughput;
         return this;
     }
+}
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum VolumeProductInfoSupportModeEnum {
+    CREATE_AND_EXPAND = 'CREATE_AND_EXPAND',
+    EXPAND_ONLY = 'EXPAND_ONLY',
+    NONE = 'NONE'
 }

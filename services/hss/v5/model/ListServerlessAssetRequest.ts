@@ -5,6 +5,7 @@ export class ListServerlessAssetRequest {
     public limit?: number;
     public offset?: number;
     public category?: string;
+    private 'protect_status'?: string;
     public constructor(category?: string) { 
         this['category'] = category;
     }
@@ -29,5 +30,15 @@ export class ListServerlessAssetRequest {
     public withCategory(category: string): ListServerlessAssetRequest {
         this['category'] = category;
         return this;
+    }
+    public withProtectStatus(protectStatus: string): ListServerlessAssetRequest {
+        this['protect_status'] = protectStatus;
+        return this;
+    }
+    public set protectStatus(protectStatus: string  | undefined) {
+        this['protect_status'] = protectStatus;
+    }
+    public get protectStatus(): string | undefined {
+        return this['protect_status'];
     }
 }

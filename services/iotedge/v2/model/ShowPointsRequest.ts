@@ -3,6 +3,8 @@
 export class ShowPointsRequest {
     private 'edge_node_id'?: string;
     private 'ds_id'?: string;
+    public limit?: number;
+    public offset?: number;
     public constructor(edgeNodeId?: string, dsId?: string) { 
         this['edge_node_id'] = edgeNodeId;
         this['ds_id'] = dsId;
@@ -26,5 +28,13 @@ export class ShowPointsRequest {
     }
     public get dsId(): string | undefined {
         return this['ds_id'];
+    }
+    public withLimit(limit: number): ShowPointsRequest {
+        this['limit'] = limit;
+        return this;
+    }
+    public withOffset(offset: number): ShowPointsRequest {
+        this['offset'] = offset;
+        return this;
     }
 }

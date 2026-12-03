@@ -20,6 +20,7 @@ export class PoolDesktopsDetailInfo {
     private 'user_list'?: Array<string>;
     private 'user_group_list'?: Array<string>;
     private 'desktop_type'?: string;
+    private 'desktop_pool_type'?: string;
     public metadata?: { [key: string]: string; };
     public flavor?: FlavorInfo;
     public status?: string;
@@ -144,6 +145,16 @@ export class PoolDesktopsDetailInfo {
     }
     public get desktopType(): string | undefined {
         return this['desktop_type'];
+    }
+    public withDesktopPoolType(desktopPoolType: string): PoolDesktopsDetailInfo {
+        this['desktop_pool_type'] = desktopPoolType;
+        return this;
+    }
+    public set desktopPoolType(desktopPoolType: string  | undefined) {
+        this['desktop_pool_type'] = desktopPoolType;
+    }
+    public get desktopPoolType(): string | undefined {
+        return this['desktop_pool_type'];
     }
     public withMetadata(metadata: { [key: string]: string; }): PoolDesktopsDetailInfo {
         this['metadata'] = metadata;

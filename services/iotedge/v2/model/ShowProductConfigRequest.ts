@@ -2,6 +2,8 @@
 
 export class ShowProductConfigRequest {
     private 'protocol_type'?: string;
+    public limit?: number;
+    public offset?: number;
     public constructor(protocolType?: string) { 
         this['protocol_type'] = protocolType;
     }
@@ -14,5 +16,13 @@ export class ShowProductConfigRequest {
     }
     public get protocolType(): string | undefined {
         return this['protocol_type'];
+    }
+    public withLimit(limit: number): ShowProductConfigRequest {
+        this['limit'] = limit;
+        return this;
+    }
+    public withOffset(offset: number): ShowProductConfigRequest {
+        this['offset'] = offset;
+        return this;
     }
 }

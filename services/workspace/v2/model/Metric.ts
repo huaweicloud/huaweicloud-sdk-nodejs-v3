@@ -3,6 +3,7 @@
 export class Metric {
     private 'metric_name'?: string;
     private 'metric_value'?: number;
+    private 'string_value'?: string;
     public constructor() { 
     }
     public withMetricName(metricName: string): Metric {
@@ -24,5 +25,15 @@ export class Metric {
     }
     public get metricValue(): number | undefined {
         return this['metric_value'];
+    }
+    public withStringValue(stringValue: string): Metric {
+        this['string_value'] = stringValue;
+        return this;
+    }
+    public set stringValue(stringValue: string  | undefined) {
+        this['string_value'] = stringValue;
+    }
+    public get stringValue(): string | undefined {
+        return this['string_value'];
     }
 }

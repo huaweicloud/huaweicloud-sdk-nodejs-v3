@@ -3,6 +3,8 @@
 export class ListRoutesRequest {
     private 'edge_node_id'?: string;
     public parsed?: boolean;
+    public limit?: number;
+    public offset?: number;
     public constructor(edgeNodeId?: string) { 
         this['edge_node_id'] = edgeNodeId;
     }
@@ -18,6 +20,14 @@ export class ListRoutesRequest {
     }
     public withParsed(parsed: boolean): ListRoutesRequest {
         this['parsed'] = parsed;
+        return this;
+    }
+    public withLimit(limit: number): ListRoutesRequest {
+        this['limit'] = limit;
+        return this;
+    }
+    public withOffset(offset: number): ListRoutesRequest {
+        this['offset'] = offset;
         return this;
     }
 }

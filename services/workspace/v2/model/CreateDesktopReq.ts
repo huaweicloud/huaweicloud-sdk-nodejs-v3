@@ -23,7 +23,10 @@ export class CreateDesktopReq {
     private 'desktop_ips'?: Array<string>;
     public size?: number;
     private 'email_notification'?: boolean;
+    private 'disable_scheduled_stop_vm'?: boolean;
     private 'enterprise_project_id'?: string;
+    private 'backup_vault_id'?: string;
+    private 'backup_id'?: string;
     private 'ou_name'?: string;
     public tags?: Array<Tag>;
     private 'apply_shared_vpc_dedicated_param'?: ApplySharedVpcDedicatedParam;
@@ -33,11 +36,9 @@ export class CreateDesktopReq {
     private 'hour_package_offering_id'?: string;
     private 'if_mount_old_desktop_disk'?: boolean;
     public domain?: string;
-    public constructor(desktopType?: string, productId?: string, imageType?: string, imageId?: string, rootVolume?: Volume) { 
+    public constructor(desktopType?: string, productId?: string, rootVolume?: Volume) { 
         this['desktop_type'] = desktopType;
         this['product_id'] = productId;
-        this['image_type'] = imageType;
-        this['image_id'] = imageId;
         this['root_volume'] = rootVolume;
     }
     public withDesktopType(desktopType: CreateDesktopReqDesktopTypeEnum | string): CreateDesktopReq {
@@ -172,6 +173,16 @@ export class CreateDesktopReq {
     public get emailNotification(): boolean | undefined {
         return this['email_notification'];
     }
+    public withDisableScheduledStopVm(disableScheduledStopVm: boolean): CreateDesktopReq {
+        this['disable_scheduled_stop_vm'] = disableScheduledStopVm;
+        return this;
+    }
+    public set disableScheduledStopVm(disableScheduledStopVm: boolean  | undefined) {
+        this['disable_scheduled_stop_vm'] = disableScheduledStopVm;
+    }
+    public get disableScheduledStopVm(): boolean | undefined {
+        return this['disable_scheduled_stop_vm'];
+    }
     public withEnterpriseProjectId(enterpriseProjectId: string): CreateDesktopReq {
         this['enterprise_project_id'] = enterpriseProjectId;
         return this;
@@ -181,6 +192,26 @@ export class CreateDesktopReq {
     }
     public get enterpriseProjectId(): string | undefined {
         return this['enterprise_project_id'];
+    }
+    public withBackupVaultId(backupVaultId: string): CreateDesktopReq {
+        this['backup_vault_id'] = backupVaultId;
+        return this;
+    }
+    public set backupVaultId(backupVaultId: string  | undefined) {
+        this['backup_vault_id'] = backupVaultId;
+    }
+    public get backupVaultId(): string | undefined {
+        return this['backup_vault_id'];
+    }
+    public withBackupId(backupId: string): CreateDesktopReq {
+        this['backup_id'] = backupId;
+        return this;
+    }
+    public set backupId(backupId: string  | undefined) {
+        this['backup_id'] = backupId;
+    }
+    public get backupId(): string | undefined {
+        return this['backup_id'];
     }
     public withOuName(ouName: string): CreateDesktopReq {
         this['ou_name'] = ouName;

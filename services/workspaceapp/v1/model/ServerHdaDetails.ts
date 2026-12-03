@@ -12,6 +12,7 @@ export class ServerHdaDetails {
     private 'session_count'?: number;
     public status?: ServerStatus;
     private 'current_version'?: string;
+    private 'os_type'?: ServerHdaDetailsOsTypeEnum | string;
     public constructor() { 
     }
     public withServerId(serverId: string): ServerHdaDetails {
@@ -102,4 +103,23 @@ export class ServerHdaDetails {
     public get currentVersion(): string | undefined {
         return this['current_version'];
     }
+    public withOsType(osType: ServerHdaDetailsOsTypeEnum | string): ServerHdaDetails {
+        this['os_type'] = osType;
+        return this;
+    }
+    public set osType(osType: ServerHdaDetailsOsTypeEnum | string  | undefined) {
+        this['os_type'] = osType;
+    }
+    public get osType(): ServerHdaDetailsOsTypeEnum | string | undefined {
+        return this['os_type'];
+    }
+}
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum ServerHdaDetailsOsTypeEnum {
+    WINDOWS = 'Windows',
+    LINUX = 'Linux'
 }

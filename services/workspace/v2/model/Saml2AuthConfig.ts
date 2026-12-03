@@ -6,6 +6,7 @@ export class Saml2AuthConfig {
     private 'access_server_address'?: string;
     private 'unique_user_identifier'?: string;
     private 'idp_metadata_info'?: IdpMetadataInfo;
+    private 'platform_auth_enabled'?: boolean;
     public constructor() { 
     }
     public withIdentityProvider(identityProvider: string): Saml2AuthConfig {
@@ -47,5 +48,15 @@ export class Saml2AuthConfig {
     }
     public get idpMetadataInfo(): IdpMetadataInfo | undefined {
         return this['idp_metadata_info'];
+    }
+    public withPlatformAuthEnabled(platformAuthEnabled: boolean): Saml2AuthConfig {
+        this['platform_auth_enabled'] = platformAuthEnabled;
+        return this;
+    }
+    public set platformAuthEnabled(platformAuthEnabled: boolean  | undefined) {
+        this['platform_auth_enabled'] = platformAuthEnabled;
+    }
+    public get platformAuthEnabled(): boolean | undefined {
+        return this['platform_auth_enabled'];
     }
 }

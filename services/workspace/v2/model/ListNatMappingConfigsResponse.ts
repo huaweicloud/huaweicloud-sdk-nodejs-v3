@@ -7,6 +7,7 @@ export class ListNatMappingConfigsResponse extends SdkResponse {
     private 'nat_on'?: boolean;
     private 'vag_ips'?: Array<string>;
     private 'nat_vag_maps'?: Array<NatMappingConfig>;
+    private 'internet_port_enabled'?: boolean;
     public constructor() { 
         super();
     }
@@ -49,5 +50,15 @@ export class ListNatMappingConfigsResponse extends SdkResponse {
     }
     public get natVagMaps(): Array<NatMappingConfig> | undefined {
         return this['nat_vag_maps'];
+    }
+    public withInternetPortEnabled(internetPortEnabled: boolean): ListNatMappingConfigsResponse {
+        this['internet_port_enabled'] = internetPortEnabled;
+        return this;
+    }
+    public set internetPortEnabled(internetPortEnabled: boolean  | undefined) {
+        this['internet_port_enabled'] = internetPortEnabled;
+    }
+    public get internetPortEnabled(): boolean | undefined {
+        return this['internet_port_enabled'];
     }
 }

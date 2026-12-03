@@ -14,6 +14,7 @@ export class ThirdPartyAuthConfig {
     private 'oauth_configs'?: string;
     private 'ldap_configs'?: Array<LdapConfig>;
     private 'third_password_name'?: string;
+    private 'platform_auth_enabled'?: boolean;
     public constructor() { 
     }
     public withUpdateType(updateType: string): ThirdPartyAuthConfig {
@@ -119,6 +120,16 @@ export class ThirdPartyAuthConfig {
     }
     public get thirdPasswordName(): string | undefined {
         return this['third_password_name'];
+    }
+    public withPlatformAuthEnabled(platformAuthEnabled: boolean): ThirdPartyAuthConfig {
+        this['platform_auth_enabled'] = platformAuthEnabled;
+        return this;
+    }
+    public set platformAuthEnabled(platformAuthEnabled: boolean  | undefined) {
+        this['platform_auth_enabled'] = platformAuthEnabled;
+    }
+    public get platformAuthEnabled(): boolean | undefined {
+        return this['platform_auth_enabled'];
     }
 }
 

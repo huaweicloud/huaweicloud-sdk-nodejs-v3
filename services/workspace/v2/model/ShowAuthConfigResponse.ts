@@ -1,6 +1,7 @@
 import { LoginCaptchaConfig } from './LoginCaptchaConfig';
 import { RadiusGatewayConfigInfo } from './RadiusGatewayConfigInfo';
 import { Saml2AuthConfig } from './Saml2AuthConfig';
+import { ThirdGatewayConfigInfo } from './ThirdGatewayConfigInfo';
 import { ThirdPartyAuthConfig } from './ThirdPartyAuthConfig';
 
 import { SdkResponse } from "@huaweicloud/huaweicloud-sdk-core/SdkResponse";
@@ -16,6 +17,8 @@ export class ShowAuthConfigResponse extends SdkResponse {
     private 'sms_login_enabled'?: boolean;
     private 'login_captcha'?: LoginCaptchaConfig;
     private 'saml2_auth_config'?: Saml2AuthConfig;
+    private 'third_gateway_config'?: ThirdGatewayConfigInfo;
+    private 'ad_emergency_mode'?: string;
     public constructor() { 
         super();
     }
@@ -106,5 +109,25 @@ export class ShowAuthConfigResponse extends SdkResponse {
     }
     public get saml2AuthConfig(): Saml2AuthConfig | undefined {
         return this['saml2_auth_config'];
+    }
+    public withThirdGatewayConfig(thirdGatewayConfig: ThirdGatewayConfigInfo): ShowAuthConfigResponse {
+        this['third_gateway_config'] = thirdGatewayConfig;
+        return this;
+    }
+    public set thirdGatewayConfig(thirdGatewayConfig: ThirdGatewayConfigInfo  | undefined) {
+        this['third_gateway_config'] = thirdGatewayConfig;
+    }
+    public get thirdGatewayConfig(): ThirdGatewayConfigInfo | undefined {
+        return this['third_gateway_config'];
+    }
+    public withAdEmergencyMode(adEmergencyMode: string): ShowAuthConfigResponse {
+        this['ad_emergency_mode'] = adEmergencyMode;
+        return this;
+    }
+    public set adEmergencyMode(adEmergencyMode: string  | undefined) {
+        this['ad_emergency_mode'] = adEmergencyMode;
+    }
+    public get adEmergencyMode(): string | undefined {
+        return this['ad_emergency_mode'];
     }
 }

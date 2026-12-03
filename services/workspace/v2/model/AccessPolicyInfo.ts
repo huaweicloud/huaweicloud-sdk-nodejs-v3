@@ -88,7 +88,8 @@ export class AccessPolicyInfo {
     * @enum {string}
     */
 export enum AccessPolicyInfoBlacklistTypeEnum {
-    INTERNET = 'INTERNET'
+    INTERNET = 'INTERNET',
+    DEDICATED = 'DEDICATED'
 }
 /**
     * @export

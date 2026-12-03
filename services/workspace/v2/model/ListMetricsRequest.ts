@@ -6,9 +6,7 @@ export class ListMetricsRequest {
     private 'end_time'?: string;
     private 'metric_names'?: Array<string>;
     public period?: ListMetricsRequestPeriodEnum | string;
-    public constructor(startTime?: string, endTime?: string, metricNames?: Array<string>) { 
-        this['start_time'] = startTime;
-        this['end_time'] = endTime;
+    public constructor(metricNames?: Array<string>) { 
         this['metric_names'] = metricNames;
     }
     public withDim(dim: string): ListMetricsRequest {

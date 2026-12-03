@@ -31,6 +31,7 @@ export class CreateDesktopPoolReq {
     private 'user_reset_policy'?: UserResetPolicy;
     private 'desktop_name_policy_id'?: string;
     public domain?: string;
+    private 'backup_vault_id'?: string;
     public constructor(name?: string, type?: string, size?: number, productId?: string, imageType?: string, imageId?: string, rootVolume?: VolumeInfo, subnetIds?: Array<string>) { 
         this['name'] = name;
         this['type'] = type;
@@ -244,6 +245,16 @@ export class CreateDesktopPoolReq {
     public withDomain(domain: string): CreateDesktopPoolReq {
         this['domain'] = domain;
         return this;
+    }
+    public withBackupVaultId(backupVaultId: string): CreateDesktopPoolReq {
+        this['backup_vault_id'] = backupVaultId;
+        return this;
+    }
+    public set backupVaultId(backupVaultId: string  | undefined) {
+        this['backup_vault_id'] = backupVaultId;
+    }
+    public get backupVaultId(): string | undefined {
+        return this['backup_vault_id'];
     }
 }
 

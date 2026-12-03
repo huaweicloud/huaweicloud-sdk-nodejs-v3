@@ -7,6 +7,7 @@ export class AgentInstanceInfo {
     private 'instance_name'?: string;
     private 'desktop_id'?: string;
     private 'region_id'?: string;
+    private 'project_id'?: string;
     private 'ai_agent_type'?: string;
     private 'agent_status'?: string;
     private 'desktop_status'?: string;
@@ -71,6 +72,16 @@ export class AgentInstanceInfo {
     }
     public get regionId(): string | undefined {
         return this['region_id'];
+    }
+    public withProjectId(projectId: string): AgentInstanceInfo {
+        this['project_id'] = projectId;
+        return this;
+    }
+    public set projectId(projectId: string  | undefined) {
+        this['project_id'] = projectId;
+    }
+    public get projectId(): string | undefined {
+        return this['project_id'];
     }
     public withAiAgentType(aiAgentType: string): AgentInstanceInfo {
         this['ai_agent_type'] = aiAgentType;

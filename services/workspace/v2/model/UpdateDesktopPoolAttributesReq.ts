@@ -23,6 +23,7 @@ export class UpdateDesktopPoolAttributesReq {
     private 'subnet_ids'?: Array<string>;
     private 'security_groups'?: Array<SecurityGroupIdInfo>;
     private 'enterprise_project_id'?: string;
+    private 'backup_vault_id'?: string;
     public constructor() { 
     }
     public withName(name: string): UpdateDesktopPoolAttributesReq {
@@ -176,5 +177,15 @@ export class UpdateDesktopPoolAttributesReq {
     }
     public get enterpriseProjectId(): string | undefined {
         return this['enterprise_project_id'];
+    }
+    public withBackupVaultId(backupVaultId: string): UpdateDesktopPoolAttributesReq {
+        this['backup_vault_id'] = backupVaultId;
+        return this;
+    }
+    public set backupVaultId(backupVaultId: string  | undefined) {
+        this['backup_vault_id'] = backupVaultId;
+    }
+    public get backupVaultId(): string | undefined {
+        return this['backup_vault_id'];
     }
 }

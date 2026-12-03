@@ -245,6 +245,8 @@ export class IoTEdgeClient {
      *
      * @summary 查询应用实例列表
      * @param {string} clusterId 边缘集群ID
+     * @param {number} [limit] 每页记录数，默认值为10，取值区间为1-1000。
+     * @param {number} [offset] 查询的起始位置，取值范围为非负整数，默认为0。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -574,6 +576,8 @@ export class IoTEdgeClient {
      *
      * @summary 查询命名空间列表
      * @param {string} clusterId 边缘集群ID
+     * @param {number} [limit] 每页记录数，默认值为10，取值区间为1-1000。
+     * @param {number} [offset] 查询的起始位置，取值范围为非负整数，默认为0。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -613,6 +617,8 @@ export class IoTEdgeClient {
      *
      * @summary 查询集群的节点列表
      * @param {string} clusterId 边缘集群ID
+     * @param {number} [limit] 每页记录数，默认值为10，取值区间为1-1000。
+     * @param {number} [offset] 查询的起始位置，取值范围为非负整数，默认为0。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -991,15 +997,23 @@ export const ParamCreater = function () {
                 headers: {}
             };
             const localVarHeaderParameter = {} as any;
-
+            const localVarQueryParameter = {} as any;
             
             let clusterId;
+            
+            let limit;
+            
+            let offset;
 
             if (listAppInstancesRequest !== null && listAppInstancesRequest !== undefined) {
                 if (listAppInstancesRequest instanceof ListAppInstancesRequest) {
                     clusterId = listAppInstancesRequest.clusterId;
+                    limit = listAppInstancesRequest.limit;
+                    offset = listAppInstancesRequest.offset;
                 } else {
                     clusterId = listAppInstancesRequest['cluster_id'];
+                    limit = listAppInstancesRequest['limit'];
+                    offset = listAppInstancesRequest['offset'];
                 }
             }
 
@@ -1007,7 +1021,14 @@ export const ParamCreater = function () {
             if (clusterId === null || clusterId === undefined) {
             throw new RequiredError('clusterId','Required parameter clusterId was null or undefined when calling listAppInstances.');
             }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
 
+            options.queryParams = localVarQueryParameter;
             options.pathParams = { 'cluster_id': clusterId, };
             options.headers = localVarHeaderParameter;
             return options;
@@ -1780,15 +1801,23 @@ export const ParamCreater = function () {
                 headers: {}
             };
             const localVarHeaderParameter = {} as any;
-
+            const localVarQueryParameter = {} as any;
             
             let clusterId;
+            
+            let limit;
+            
+            let offset;
 
             if (listClusterNamespacesRequest !== null && listClusterNamespacesRequest !== undefined) {
                 if (listClusterNamespacesRequest instanceof ListClusterNamespacesRequest) {
                     clusterId = listClusterNamespacesRequest.clusterId;
+                    limit = listClusterNamespacesRequest.limit;
+                    offset = listClusterNamespacesRequest.offset;
                 } else {
                     clusterId = listClusterNamespacesRequest['cluster_id'];
+                    limit = listClusterNamespacesRequest['limit'];
+                    offset = listClusterNamespacesRequest['offset'];
                 }
             }
 
@@ -1796,7 +1825,14 @@ export const ParamCreater = function () {
             if (clusterId === null || clusterId === undefined) {
             throw new RequiredError('clusterId','Required parameter clusterId was null or undefined when calling listClusterNamespaces.');
             }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
 
+            options.queryParams = localVarQueryParameter;
             options.pathParams = { 'cluster_id': clusterId, };
             options.headers = localVarHeaderParameter;
             return options;
@@ -1863,15 +1899,23 @@ export const ParamCreater = function () {
                 headers: {}
             };
             const localVarHeaderParameter = {} as any;
-
+            const localVarQueryParameter = {} as any;
             
             let clusterId;
+            
+            let limit;
+            
+            let offset;
 
             if (listClusterNodesRequest !== null && listClusterNodesRequest !== undefined) {
                 if (listClusterNodesRequest instanceof ListClusterNodesRequest) {
                     clusterId = listClusterNodesRequest.clusterId;
+                    limit = listClusterNodesRequest.limit;
+                    offset = listClusterNodesRequest.offset;
                 } else {
                     clusterId = listClusterNodesRequest['cluster_id'];
+                    limit = listClusterNodesRequest['limit'];
+                    offset = listClusterNodesRequest['offset'];
                 }
             }
 
@@ -1879,7 +1923,14 @@ export const ParamCreater = function () {
             if (clusterId === null || clusterId === undefined) {
             throw new RequiredError('clusterId','Required parameter clusterId was null or undefined when calling listClusterNodes.');
             }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
 
+            options.queryParams = localVarQueryParameter;
             options.pathParams = { 'cluster_id': clusterId, };
             options.headers = localVarHeaderParameter;
             return options;
