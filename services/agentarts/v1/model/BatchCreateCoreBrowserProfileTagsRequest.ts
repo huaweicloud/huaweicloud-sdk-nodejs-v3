@@ -2,20 +2,20 @@ import { BatchCreateCoreBrowserProfileTagsRequestBody } from './BatchCreateCoreB
 
 
 export class BatchCreateCoreBrowserProfileTagsRequest {
-    private 'X-Hw-Agentarts-Browser-Profile-Id'?: string;
+    private 'profile_id'?: string;
     public body?: BatchCreateCoreBrowserProfileTagsRequestBody;
-    public constructor(xHwAgentartsBrowserProfileId?: string) { 
-        this['X-Hw-Agentarts-Browser-Profile-Id'] = xHwAgentartsBrowserProfileId;
+    public constructor(profileId?: string) { 
+        this['profile_id'] = profileId;
     }
-    public withXHwAgentartsBrowserProfileId(xHwAgentartsBrowserProfileId: string): BatchCreateCoreBrowserProfileTagsRequest {
-        this['X-Hw-Agentarts-Browser-Profile-Id'] = xHwAgentartsBrowserProfileId;
+    public withProfileId(profileId: string): BatchCreateCoreBrowserProfileTagsRequest {
+        this['profile_id'] = profileId;
         return this;
     }
-    public set xHwAgentartsBrowserProfileId(xHwAgentartsBrowserProfileId: string  | undefined) {
-        this['X-Hw-Agentarts-Browser-Profile-Id'] = xHwAgentartsBrowserProfileId;
+    public set profileId(profileId: string  | undefined) {
+        this['profile_id'] = profileId;
     }
-    public get xHwAgentartsBrowserProfileId(): string | undefined {
-        return this['X-Hw-Agentarts-Browser-Profile-Id'];
+    public get profileId(): string | undefined {
+        return this['profile_id'];
     }
     public withBody(body: BatchCreateCoreBrowserProfileTagsRequestBody): BatchCreateCoreBrowserProfileTagsRequest {
         this['body'] = body;

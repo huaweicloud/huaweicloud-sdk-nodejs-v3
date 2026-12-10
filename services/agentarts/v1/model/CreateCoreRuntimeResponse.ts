@@ -16,9 +16,6 @@ export class CreateCoreRuntimeResponse extends SdkResponse {
     public tags?: Array<CoreRunTagItemResp>;
     public arch?: CreateCoreRuntimeResponseArchEnum | string;
     public status?: CreateCoreRuntimeResponseStatusEnum | string;
-    private 'is_permission_check'?: boolean;
-    private 'platform_version'?: CreateCoreRuntimeResponsePlatformVersionEnum | string;
-    private 'enable_snapshot'?: boolean;
     private 'version_detail'?: CoreRunRuntimeVersion;
     public constructor() { 
         super();
@@ -97,36 +94,6 @@ export class CreateCoreRuntimeResponse extends SdkResponse {
         this['status'] = status;
         return this;
     }
-    public withIsPermissionCheck(isPermissionCheck: boolean): CreateCoreRuntimeResponse {
-        this['is_permission_check'] = isPermissionCheck;
-        return this;
-    }
-    public set isPermissionCheck(isPermissionCheck: boolean  | undefined) {
-        this['is_permission_check'] = isPermissionCheck;
-    }
-    public get isPermissionCheck(): boolean | undefined {
-        return this['is_permission_check'];
-    }
-    public withPlatformVersion(platformVersion: CreateCoreRuntimeResponsePlatformVersionEnum | string): CreateCoreRuntimeResponse {
-        this['platform_version'] = platformVersion;
-        return this;
-    }
-    public set platformVersion(platformVersion: CreateCoreRuntimeResponsePlatformVersionEnum | string  | undefined) {
-        this['platform_version'] = platformVersion;
-    }
-    public get platformVersion(): CreateCoreRuntimeResponsePlatformVersionEnum | string | undefined {
-        return this['platform_version'];
-    }
-    public withEnableSnapshot(enableSnapshot: boolean): CreateCoreRuntimeResponse {
-        this['enable_snapshot'] = enableSnapshot;
-        return this;
-    }
-    public set enableSnapshot(enableSnapshot: boolean  | undefined) {
-        this['enable_snapshot'] = enableSnapshot;
-    }
-    public get enableSnapshot(): boolean | undefined {
-        return this['enable_snapshot'];
-    }
     public withVersionDetail(versionDetail: CoreRunRuntimeVersion): CreateCoreRuntimeResponse {
         this['version_detail'] = versionDetail;
         return this;
@@ -154,12 +121,4 @@ export enum CreateCoreRuntimeResponseArchEnum {
 export enum CreateCoreRuntimeResponseStatusEnum {
     READY = 'READY',
     DELETING = 'DELETING'
-}
-/**
-    * @export
-    * @enum {string}
-    */
-export enum CreateCoreRuntimeResponsePlatformVersionEnum {
-    V1 = 'v1',
-    V2 = 'v2'
 }

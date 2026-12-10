@@ -1,4 +1,4 @@
-import { CoreIngressVpcConfig } from './CoreIngressVpcConfig';
+import { IngressVpcConfig } from './IngressVpcConfig';
 
 import { SdkResponse } from "@huaweicloud/huaweicloud-sdk-core/SdkResponse";
 
@@ -8,7 +8,7 @@ export class ShowCoreIngressResponse extends SdkResponse {
     public description?: string;
     public status?: ShowCoreIngressResponseStatusEnum | string;
     private 'enable_public_network'?: boolean;
-    public vpc?: CoreIngressVpcConfig;
+    public vpc?: IngressVpcConfig;
     private 'public_domain_name'?: string;
     private 'created_at'?: Date;
     private 'updated_at'?: Date;
@@ -41,7 +41,7 @@ export class ShowCoreIngressResponse extends SdkResponse {
     public get enablePublicNetwork(): boolean | undefined {
         return this['enable_public_network'];
     }
-    public withVpc(vpc: CoreIngressVpcConfig): ShowCoreIngressResponse {
+    public withVpc(vpc: IngressVpcConfig): ShowCoreIngressResponse {
         this['vpc'] = vpc;
         return this;
     }

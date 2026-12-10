@@ -385,6 +385,8 @@ import { ListAutoScalingHistoryRequest } from './model/ListAutoScalingHistoryReq
 import { ListAutoScalingHistoryResponse } from './model/ListAutoScalingHistoryResponse';
 import { ListAutoScalingPolicyRequest } from './model/ListAutoScalingPolicyRequest';
 import { ListAutoScalingPolicyResponse } from './model/ListAutoScalingPolicyResponse';
+import { ListAvailableManagementIpCidrRequest } from './model/ListAvailableManagementIpCidrRequest';
+import { ListAvailableManagementIpCidrResponse } from './model/ListAvailableManagementIpCidrResponse';
 import { ListBackupTransfersRequest } from './model/ListBackupTransfersRequest';
 import { ListBackupTransfersResponse } from './model/ListBackupTransfersResponse';
 import { ListBackupsRequest } from './model/ListBackupsRequest';
@@ -2312,6 +2314,27 @@ export class RdsClient {
      */
     public listAutoScalingPolicy(listAutoScalingPolicyRequest?: ListAutoScalingPolicyRequest): Promise<ListAutoScalingPolicyResponse> {
         const options = ParamCreater().listAutoScalingPolicy(listAutoScalingPolicyRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 查询可用管理IP网段
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询可用管理IP网段
+     * @param {string} vpcId 虚拟私有云ID。
+     * @param {string} subnetId 子网ID。
+     * @param {string} [xLanguage] 语言。默认en-us。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listAvailableManagementIpCidr(listAvailableManagementIpCidrRequest?: ListAvailableManagementIpCidrRequest): Promise<ListAvailableManagementIpCidrResponse> {
+        const options = ParamCreater().listAvailableManagementIpCidr(listAvailableManagementIpCidrRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -11826,6 +11849,63 @@ export const ParamCreater = function () {
             }
 
             options.pathParams = { 'instance_id': instanceId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 查询可用管理IP网段
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        listAvailableManagementIpCidr(listAvailableManagementIpCidrRequest?: ListAvailableManagementIpCidrRequest) {
+            const options = {
+                method: "GET",
+                url: "/v3/{project_id}/available-management-ip-cidr",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let vpcId;
+            
+            let subnetId;
+            
+            let xLanguage;
+
+            if (listAvailableManagementIpCidrRequest !== null && listAvailableManagementIpCidrRequest !== undefined) {
+                if (listAvailableManagementIpCidrRequest instanceof ListAvailableManagementIpCidrRequest) {
+                    vpcId = listAvailableManagementIpCidrRequest.vpcId;
+                    subnetId = listAvailableManagementIpCidrRequest.subnetId;
+                    xLanguage = listAvailableManagementIpCidrRequest.xLanguage;
+                } else {
+                    vpcId = listAvailableManagementIpCidrRequest['vpc_id'];
+                    subnetId = listAvailableManagementIpCidrRequest['subnet_id'];
+                    xLanguage = listAvailableManagementIpCidrRequest['X-Language'];
+                }
+            }
+
+        
+            if (vpcId === null || vpcId === undefined) {
+                throw new RequiredError('vpcId','Required parameter vpcId was null or undefined when calling listAvailableManagementIpCidr.');
+            }
+            if (vpcId !== null && vpcId !== undefined) {
+                localVarQueryParameter['vpc_id'] = vpcId;
+            }
+            if (subnetId === null || subnetId === undefined) {
+                throw new RequiredError('subnetId','Required parameter subnetId was null or undefined when calling listAvailableManagementIpCidr.');
+            }
+            if (subnetId !== null && subnetId !== undefined) {
+                localVarQueryParameter['subnet_id'] = subnetId;
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
+            }
+
+            options.queryParams = localVarQueryParameter;
             options.headers = localVarHeaderParameter;
             return options;
         },

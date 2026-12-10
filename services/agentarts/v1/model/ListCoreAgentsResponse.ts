@@ -1,14 +1,14 @@
-import { CoreAgentItem } from './CoreAgentItem';
+import { AgentItem } from './AgentItem';
 
 import { SdkResponse } from "@huaweicloud/huaweicloud-sdk-core/SdkResponse";
 
 export class ListCoreAgentsResponse extends SdkResponse {
-    public items?: Array<CoreAgentItem>;
+    public items?: Array<AgentItem>;
     public total?: number;
     public constructor() { 
         super();
     }
-    public withItems(items: Array<CoreAgentItem>): ListCoreAgentsResponse {
+    public withItems(items: Array<AgentItem>): ListCoreAgentsResponse {
         this['items'] = items;
         return this;
     }

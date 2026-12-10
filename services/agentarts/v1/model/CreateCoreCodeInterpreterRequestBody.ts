@@ -1,7 +1,7 @@
 import { CoreToolsObservability } from './CoreToolsObservability';
 import { CoreToolsOutboundNetwork } from './CoreToolsOutboundNetwork';
 import { CoreToolsTag } from './CoreToolsTag';
-import { CreateCoreCodeInterpreterRequestBodyRootCaCertificates } from './CreateCoreCodeInterpreterRequestBodyRootCaCertificates';
+import { RootCaCertificate } from './RootCaCertificate';
 
 
 export class CreateCoreCodeInterpreterRequestBody {
@@ -15,7 +15,7 @@ export class CreateCoreCodeInterpreterRequestBody {
     private 'network_config'?: CoreToolsOutboundNetwork;
     private 'agent_gateway_id'?: string;
     public tags?: Array<CoreToolsTag>;
-    private 'root_ca_certificates'?: Array<CreateCoreCodeInterpreterRequestBodyRootCaCertificates>;
+    private 'root_ca_certificates'?: Array<RootCaCertificate>;
     public constructor(name?: string) { 
         this['name'] = name;
     }
@@ -95,14 +95,14 @@ export class CreateCoreCodeInterpreterRequestBody {
         this['tags'] = tags;
         return this;
     }
-    public withRootCaCertificates(rootCaCertificates: Array<CreateCoreCodeInterpreterRequestBodyRootCaCertificates>): CreateCoreCodeInterpreterRequestBody {
+    public withRootCaCertificates(rootCaCertificates: Array<RootCaCertificate>): CreateCoreCodeInterpreterRequestBody {
         this['root_ca_certificates'] = rootCaCertificates;
         return this;
     }
-    public set rootCaCertificates(rootCaCertificates: Array<CreateCoreCodeInterpreterRequestBodyRootCaCertificates>  | undefined) {
+    public set rootCaCertificates(rootCaCertificates: Array<RootCaCertificate>  | undefined) {
         this['root_ca_certificates'] = rootCaCertificates;
     }
-    public get rootCaCertificates(): Array<CreateCoreCodeInterpreterRequestBodyRootCaCertificates> | undefined {
+    public get rootCaCertificates(): Array<RootCaCertificate> | undefined {
         return this['root_ca_certificates'];
     }
 }

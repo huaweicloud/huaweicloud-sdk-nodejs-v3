@@ -15,9 +15,6 @@ export class CoreRunAgentRuntime {
     public tags?: Array<CoreRunTagItemResp>;
     public arch?: CoreRunAgentRuntimeArchEnum | string;
     public status?: CoreRunAgentRuntimeStatusEnum | string;
-    private 'is_permission_check'?: boolean;
-    private 'platform_version'?: CoreRunAgentRuntimePlatformVersionEnum | string;
-    private 'enable_snapshot'?: boolean;
     private 'version_detail'?: CoreRunRuntimeVersion;
     public constructor() { 
     }
@@ -95,36 +92,6 @@ export class CoreRunAgentRuntime {
         this['status'] = status;
         return this;
     }
-    public withIsPermissionCheck(isPermissionCheck: boolean): CoreRunAgentRuntime {
-        this['is_permission_check'] = isPermissionCheck;
-        return this;
-    }
-    public set isPermissionCheck(isPermissionCheck: boolean  | undefined) {
-        this['is_permission_check'] = isPermissionCheck;
-    }
-    public get isPermissionCheck(): boolean | undefined {
-        return this['is_permission_check'];
-    }
-    public withPlatformVersion(platformVersion: CoreRunAgentRuntimePlatformVersionEnum | string): CoreRunAgentRuntime {
-        this['platform_version'] = platformVersion;
-        return this;
-    }
-    public set platformVersion(platformVersion: CoreRunAgentRuntimePlatformVersionEnum | string  | undefined) {
-        this['platform_version'] = platformVersion;
-    }
-    public get platformVersion(): CoreRunAgentRuntimePlatformVersionEnum | string | undefined {
-        return this['platform_version'];
-    }
-    public withEnableSnapshot(enableSnapshot: boolean): CoreRunAgentRuntime {
-        this['enable_snapshot'] = enableSnapshot;
-        return this;
-    }
-    public set enableSnapshot(enableSnapshot: boolean  | undefined) {
-        this['enable_snapshot'] = enableSnapshot;
-    }
-    public get enableSnapshot(): boolean | undefined {
-        return this['enable_snapshot'];
-    }
     public withVersionDetail(versionDetail: CoreRunRuntimeVersion): CoreRunAgentRuntime {
         this['version_detail'] = versionDetail;
         return this;
@@ -152,12 +119,4 @@ export enum CoreRunAgentRuntimeArchEnum {
 export enum CoreRunAgentRuntimeStatusEnum {
     READY = 'READY',
     DELETING = 'DELETING'
-}
-/**
-    * @export
-    * @enum {string}
-    */
-export enum CoreRunAgentRuntimePlatformVersionEnum {
-    V1 = 'v1',
-    V2 = 'v2'
 }

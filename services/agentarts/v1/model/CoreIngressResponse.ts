@@ -1,4 +1,4 @@
-import { CoreIngressVpcConfig } from './CoreIngressVpcConfig';
+import { IngressVpcConfig } from './IngressVpcConfig';
 
 
 export class CoreIngressResponse {
@@ -7,7 +7,7 @@ export class CoreIngressResponse {
     public description?: string;
     public status?: CoreIngressResponseStatusEnum | string;
     private 'enable_public_network'?: boolean;
-    public vpc?: CoreIngressVpcConfig;
+    public vpc?: IngressVpcConfig;
     private 'public_domain_name'?: string;
     private 'created_at'?: Date;
     private 'updated_at'?: Date;
@@ -39,7 +39,7 @@ export class CoreIngressResponse {
     public get enablePublicNetwork(): boolean | undefined {
         return this['enable_public_network'];
     }
-    public withVpc(vpc: CoreIngressVpcConfig): CoreIngressResponse {
+    public withVpc(vpc: IngressVpcConfig): CoreIngressResponse {
         this['vpc'] = vpc;
         return this;
     }

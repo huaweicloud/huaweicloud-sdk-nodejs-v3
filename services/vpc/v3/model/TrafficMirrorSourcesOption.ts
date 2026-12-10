@@ -2,8 +2,7 @@
 
 export class TrafficMirrorSourcesOption {
     private 'traffic_mirror_sources'?: Array<string>;
-    public constructor(trafficMirrorSources?: Array<string>) { 
-        this['traffic_mirror_sources'] = trafficMirrorSources;
+    public constructor() { 
     }
     public withTrafficMirrorSources(trafficMirrorSources: Array<string>): TrafficMirrorSourcesOption {
         this['traffic_mirror_sources'] = trafficMirrorSources;

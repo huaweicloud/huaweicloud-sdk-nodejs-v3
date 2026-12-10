@@ -1,4 +1,5 @@
 import { AllowedAddressPair } from './AllowedAddressPair';
+import { ResourceTag } from './ResourceTag';
 
 
 export class BatchCreateSubNetworkInterfaceOption {
@@ -9,6 +10,7 @@ export class BatchCreateSubNetworkInterfaceOption {
     private 'ipv6_enable'?: boolean;
     private 'project_id'?: string;
     private 'allowed_address_pairs'?: Array<AllowedAddressPair>;
+    public tags?: Array<ResourceTag>;
     public constructor(virsubnetId?: string, parentId?: string) { 
         this['virsubnet_id'] = virsubnetId;
         this['parent_id'] = parentId;
@@ -76,5 +78,9 @@ export class BatchCreateSubNetworkInterfaceOption {
     }
     public get allowedAddressPairs(): Array<AllowedAddressPair> | undefined {
         return this['allowed_address_pairs'];
+    }
+    public withTags(tags: Array<ResourceTag>): BatchCreateSubNetworkInterfaceOption {
+        this['tags'] = tags;
+        return this;
     }
 }

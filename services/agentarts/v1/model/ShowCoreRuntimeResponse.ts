@@ -16,10 +16,8 @@ export class ShowCoreRuntimeResponse extends SdkResponse {
     public tags?: Array<CoreRunTagItemResp>;
     public arch?: ShowCoreRuntimeResponseArchEnum | string;
     public status?: ShowCoreRuntimeResponseStatusEnum | string;
-    private 'is_permission_check'?: boolean;
-    private 'platform_version'?: ShowCoreRuntimeResponsePlatformVersionEnum | string;
-    private 'enable_snapshot'?: boolean;
     private 'version_detail'?: CoreRunRuntimeVersion;
+    private 'access_endpoint'?: string;
     public constructor() { 
         super();
     }
@@ -97,36 +95,6 @@ export class ShowCoreRuntimeResponse extends SdkResponse {
         this['status'] = status;
         return this;
     }
-    public withIsPermissionCheck(isPermissionCheck: boolean): ShowCoreRuntimeResponse {
-        this['is_permission_check'] = isPermissionCheck;
-        return this;
-    }
-    public set isPermissionCheck(isPermissionCheck: boolean  | undefined) {
-        this['is_permission_check'] = isPermissionCheck;
-    }
-    public get isPermissionCheck(): boolean | undefined {
-        return this['is_permission_check'];
-    }
-    public withPlatformVersion(platformVersion: ShowCoreRuntimeResponsePlatformVersionEnum | string): ShowCoreRuntimeResponse {
-        this['platform_version'] = platformVersion;
-        return this;
-    }
-    public set platformVersion(platformVersion: ShowCoreRuntimeResponsePlatformVersionEnum | string  | undefined) {
-        this['platform_version'] = platformVersion;
-    }
-    public get platformVersion(): ShowCoreRuntimeResponsePlatformVersionEnum | string | undefined {
-        return this['platform_version'];
-    }
-    public withEnableSnapshot(enableSnapshot: boolean): ShowCoreRuntimeResponse {
-        this['enable_snapshot'] = enableSnapshot;
-        return this;
-    }
-    public set enableSnapshot(enableSnapshot: boolean  | undefined) {
-        this['enable_snapshot'] = enableSnapshot;
-    }
-    public get enableSnapshot(): boolean | undefined {
-        return this['enable_snapshot'];
-    }
     public withVersionDetail(versionDetail: CoreRunRuntimeVersion): ShowCoreRuntimeResponse {
         this['version_detail'] = versionDetail;
         return this;
@@ -136,6 +104,16 @@ export class ShowCoreRuntimeResponse extends SdkResponse {
     }
     public get versionDetail(): CoreRunRuntimeVersion | undefined {
         return this['version_detail'];
+    }
+    public withAccessEndpoint(accessEndpoint: string): ShowCoreRuntimeResponse {
+        this['access_endpoint'] = accessEndpoint;
+        return this;
+    }
+    public set accessEndpoint(accessEndpoint: string  | undefined) {
+        this['access_endpoint'] = accessEndpoint;
+    }
+    public get accessEndpoint(): string | undefined {
+        return this['access_endpoint'];
     }
 }
 
@@ -154,12 +132,4 @@ export enum ShowCoreRuntimeResponseArchEnum {
 export enum ShowCoreRuntimeResponseStatusEnum {
     READY = 'READY',
     DELETING = 'DELETING'
-}
-/**
-    * @export
-    * @enum {string}
-    */
-export enum ShowCoreRuntimeResponsePlatformVersionEnum {
-    V1 = 'v1',
-    V2 = 'v2'
 }

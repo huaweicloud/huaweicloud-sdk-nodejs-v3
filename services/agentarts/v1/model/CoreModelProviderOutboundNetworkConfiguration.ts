@@ -5,8 +5,7 @@ import { CoreGatewayVpcConfig } from './CoreGatewayVpcConfig';
 export class CoreModelProviderOutboundNetworkConfiguration {
     private 'network_mode'?: CoreModelProviderOutboundNetworkConfigurationNetworkModeEnum | string;
     private 'vpc_config'?: CoreGatewayVpcConfig;
-    public constructor(networkMode?: string) { 
-        this['network_mode'] = networkMode;
+    public constructor() { 
     }
     public withNetworkMode(networkMode: CoreModelProviderOutboundNetworkConfigurationNetworkModeEnum | string): CoreModelProviderOutboundNetworkConfiguration {
         this['network_mode'] = networkMode;

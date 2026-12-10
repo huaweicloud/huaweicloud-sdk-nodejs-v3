@@ -5,9 +5,8 @@ export class CoreGatewayApiKeyCredentialProvider {
     private 'credential_location'?: CoreGatewayApiKeyCredentialProviderCredentialLocationEnum | string;
     private 'credential_parameter_name'?: string;
     private 'credential_prefix'?: string;
-    public constructor(providerName?: string, credentialLocation?: string) { 
+    public constructor(providerName?: string) { 
         this['provider_name'] = providerName;
-        this['credential_location'] = credentialLocation;
     }
     public withProviderName(providerName: string): CoreGatewayApiKeyCredentialProvider {
         this['provider_name'] = providerName;

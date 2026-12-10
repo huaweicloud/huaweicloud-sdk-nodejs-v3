@@ -4,7 +4,7 @@ import { SdkResponse } from "@huaweicloud/huaweicloud-sdk-core/SdkResponse";
 
 export class BindGlobalEipsResponse extends SdkResponse {
     private 'request_id'?: string;
-    private 'global_eips'?: ListBindingGeip;
+    private 'global_eips'?: Array<ListBindingGeip>;
     public constructor() { 
         super();
     }
@@ -18,14 +18,14 @@ export class BindGlobalEipsResponse extends SdkResponse {
     public get requestId(): string | undefined {
         return this['request_id'];
     }
-    public withGlobalEips(globalEips: ListBindingGeip): BindGlobalEipsResponse {
+    public withGlobalEips(globalEips: Array<ListBindingGeip>): BindGlobalEipsResponse {
         this['global_eips'] = globalEips;
         return this;
     }
-    public set globalEips(globalEips: ListBindingGeip  | undefined) {
+    public set globalEips(globalEips: Array<ListBindingGeip>  | undefined) {
         this['global_eips'] = globalEips;
     }
-    public get globalEips(): ListBindingGeip | undefined {
+    public get globalEips(): Array<ListBindingGeip> | undefined {
         return this['global_eips'];
     }
 }

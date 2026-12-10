@@ -1,11 +1,11 @@
-import { CreateCoreAgentRequestBody } from './CreateCoreAgentRequestBody';
+import { CreateAgentRequestBody } from './CreateAgentRequestBody';
 
 
 export class CreateCoreAgentRequest {
-    public body?: CreateCoreAgentRequestBody;
+    public body?: CreateAgentRequestBody;
     public constructor() { 
     }
-    public withBody(body: CreateCoreAgentRequestBody): CreateCoreAgentRequest {
+    public withBody(body: CreateAgentRequestBody): CreateCoreAgentRequest {
         this['body'] = body;
         return this;
     }

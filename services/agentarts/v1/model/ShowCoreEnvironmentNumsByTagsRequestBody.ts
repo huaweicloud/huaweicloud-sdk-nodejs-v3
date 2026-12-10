@@ -1,12 +1,12 @@
-import { ManagedAgentFilterTagsRequestBody } from './ManagedAgentFilterTagsRequestBody';
-import { ManagedAgentTagForTMS } from './ManagedAgentTagForTMS';
-import { ManagedAgentTagValuesForTMS } from './ManagedAgentTagValuesForTMS';
+import { EnvironmentCountFilterTagsRequestBody } from './EnvironmentCountFilterTagsRequestBody';
+import { EnvironmentMatchForTMS } from './EnvironmentMatchForTMS';
+import { EnvironmentTagValuesForTMS } from './EnvironmentTagValuesForTMS';
 
 
 export class ShowCoreEnvironmentNumsByTagsRequestBody {
     private 'without_any_tag'?: boolean;
-    public tags?: Array<ManagedAgentTagValuesForTMS>;
-    public matches?: Array<ManagedAgentTagForTMS>;
+    public tags?: Array<EnvironmentTagValuesForTMS>;
+    public matches?: Array<EnvironmentMatchForTMS>;
     public constructor() { 
     }
     public withWithoutAnyTag(withoutAnyTag: boolean): ShowCoreEnvironmentNumsByTagsRequestBody {
@@ -19,11 +19,11 @@ export class ShowCoreEnvironmentNumsByTagsRequestBody {
     public get withoutAnyTag(): boolean | undefined {
         return this['without_any_tag'];
     }
-    public withTags(tags: Array<ManagedAgentTagValuesForTMS>): ShowCoreEnvironmentNumsByTagsRequestBody {
+    public withTags(tags: Array<EnvironmentTagValuesForTMS>): ShowCoreEnvironmentNumsByTagsRequestBody {
         this['tags'] = tags;
         return this;
     }
-    public withMatches(matches: Array<ManagedAgentTagForTMS>): ShowCoreEnvironmentNumsByTagsRequestBody {
+    public withMatches(matches: Array<EnvironmentMatchForTMS>): ShowCoreEnvironmentNumsByTagsRequestBody {
         this['matches'] = matches;
         return this;
     }

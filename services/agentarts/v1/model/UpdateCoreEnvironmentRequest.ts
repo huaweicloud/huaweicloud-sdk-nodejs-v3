@@ -1,9 +1,9 @@
-import { UpdateCoreEnvironmentRequestBody } from './UpdateCoreEnvironmentRequestBody';
+import { UpdateEnvironmentRequestBody } from './UpdateEnvironmentRequestBody';
 
 
 export class UpdateCoreEnvironmentRequest {
     private 'environment_id'?: string;
-    public body?: UpdateCoreEnvironmentRequestBody;
+    public body?: UpdateEnvironmentRequestBody;
     public constructor(environmentId?: string) { 
         this['environment_id'] = environmentId;
     }
@@ -17,7 +17,7 @@ export class UpdateCoreEnvironmentRequest {
     public get environmentId(): string | undefined {
         return this['environment_id'];
     }
-    public withBody(body: UpdateCoreEnvironmentRequestBody): UpdateCoreEnvironmentRequest {
+    public withBody(body: UpdateEnvironmentRequestBody): UpdateCoreEnvironmentRequest {
         this['body'] = body;
         return this;
     }

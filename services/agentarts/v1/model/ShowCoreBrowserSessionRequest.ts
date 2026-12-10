@@ -2,10 +2,10 @@
 
 export class ShowCoreBrowserSessionRequest {
     private 'browser_id'?: string;
-    private 'X-HW-AgentArts-Code-Interpreter-Session-Id'?: string;
-    public constructor(browserId?: string, xHWAgentArtsCodeInterpreterSessionId?: string) { 
+    private 'session_id'?: string;
+    public constructor(browserId?: string, sessionId?: string) { 
         this['browser_id'] = browserId;
-        this['X-HW-AgentArts-Code-Interpreter-Session-Id'] = xHWAgentArtsCodeInterpreterSessionId;
+        this['session_id'] = sessionId;
     }
     public withBrowserId(browserId: string): ShowCoreBrowserSessionRequest {
         this['browser_id'] = browserId;
@@ -17,14 +17,14 @@ export class ShowCoreBrowserSessionRequest {
     public get browserId(): string | undefined {
         return this['browser_id'];
     }
-    public withXHWAgentArtsCodeInterpreterSessionId(xHWAgentArtsCodeInterpreterSessionId: string): ShowCoreBrowserSessionRequest {
-        this['X-HW-AgentArts-Code-Interpreter-Session-Id'] = xHWAgentArtsCodeInterpreterSessionId;
+    public withSessionId(sessionId: string): ShowCoreBrowserSessionRequest {
+        this['session_id'] = sessionId;
         return this;
     }
-    public set xHWAgentArtsCodeInterpreterSessionId(xHWAgentArtsCodeInterpreterSessionId: string  | undefined) {
-        this['X-HW-AgentArts-Code-Interpreter-Session-Id'] = xHWAgentArtsCodeInterpreterSessionId;
+    public set sessionId(sessionId: string  | undefined) {
+        this['session_id'] = sessionId;
     }
-    public get xHWAgentArtsCodeInterpreterSessionId(): string | undefined {
-        return this['X-HW-AgentArts-Code-Interpreter-Session-Id'];
+    public get sessionId(): string | undefined {
+        return this['session_id'];
     }
 }

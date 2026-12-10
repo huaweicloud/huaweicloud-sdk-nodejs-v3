@@ -12,8 +12,6 @@ export class ListTrafficMirrorSessionsRequest {
     public priority?: string;
     public enabled?: string;
     public type?: string;
-    private 'created_at'?: string;
-    private 'updated_at'?: string;
     public limit?: number;
     public marker?: string;
     public constructor() { 
@@ -91,26 +89,6 @@ export class ListTrafficMirrorSessionsRequest {
     public withType(type: string): ListTrafficMirrorSessionsRequest {
         this['type'] = type;
         return this;
-    }
-    public withCreatedAt(createdAt: string): ListTrafficMirrorSessionsRequest {
-        this['created_at'] = createdAt;
-        return this;
-    }
-    public set createdAt(createdAt: string  | undefined) {
-        this['created_at'] = createdAt;
-    }
-    public get createdAt(): string | undefined {
-        return this['created_at'];
-    }
-    public withUpdatedAt(updatedAt: string): ListTrafficMirrorSessionsRequest {
-        this['updated_at'] = updatedAt;
-        return this;
-    }
-    public set updatedAt(updatedAt: string  | undefined) {
-        this['updated_at'] = updatedAt;
-    }
-    public get updatedAt(): string | undefined {
-        return this['updated_at'];
     }
     public withLimit(limit: number): ListTrafficMirrorSessionsRequest {
         this['limit'] = limit;

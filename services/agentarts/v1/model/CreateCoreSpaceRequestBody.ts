@@ -20,11 +20,9 @@ export class CreateCoreSpaceRequestBody {
     private 'network_access'?: CreateCoreSpaceNetworkRequestBody;
     private 'encryption_config'?: EncryptionConfig;
     private 'model_configuration'?: SpaceModelConfiguration;
-    public constructor(name?: string, apiKeyId?: string, messageTtlHours?: number, networkAccess?: CreateCoreSpaceNetworkRequestBody) { 
+    public constructor(name?: string, messageTtlHours?: number) { 
         this['name'] = name;
-        this['api_key_id'] = apiKeyId;
         this['message_ttl_hours'] = messageTtlHours;
-        this['network_access'] = networkAccess;
     }
     public withName(name: string): CreateCoreSpaceRequestBody {
         this['name'] = name;

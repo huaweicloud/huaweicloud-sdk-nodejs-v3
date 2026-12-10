@@ -1,8 +1,8 @@
+import { AgentModelConfigResp } from './AgentModelConfigResp';
+import { AgentResponseBodyLifecycleConfig } from './AgentResponseBodyLifecycleConfig';
+import { AgentSkill } from './AgentSkill';
 import { CoreAgentIdentityConfiguration } from './CoreAgentIdentityConfiguration';
-import { CoreAgentModelConfigResp } from './CoreAgentModelConfigResp';
 import { CoreAgentObservabilityConfiguration } from './CoreAgentObservabilityConfiguration';
-import { CoreAgentResponseBodyLifecycleConfig } from './CoreAgentResponseBodyLifecycleConfig';
-import { CoreAgentSkill } from './CoreAgentSkill';
 import { CoreAgentTagItem } from './CoreAgentTagItem';
 
 import { SdkResponse } from "@huaweicloud/huaweicloud-sdk-core/SdkResponse";
@@ -13,16 +13,15 @@ export class UpdateCoreAgentResponse extends SdkResponse {
     public description?: string;
     private 'environment_id'?: string;
     private 'agent_gateway_id'?: string;
-    public model?: Array<CoreAgentModelConfigResp>;
+    public model?: Array<AgentModelConfigResp>;
     private 'system_prompt'?: string;
     private 'allowed_tools'?: Array<string>;
-    public skills?: Array<CoreAgentSkill>;
+    public skills?: Array<AgentSkill>;
     private 'identity_configuration'?: CoreAgentIdentityConfiguration;
     private 'workload_identity_urn'?: string;
     private 'access_endpoint'?: string;
     private 'execution_agency_name'?: string;
-    private 'enable_restricted_credentials'?: boolean;
-    private 'lifecycle_config'?: CoreAgentResponseBodyLifecycleConfig;
+    private 'lifecycle_config'?: AgentResponseBodyLifecycleConfig;
     public observability?: CoreAgentObservabilityConfiguration;
     private 'latest_version'?: string;
     private 'created_by'?: string;
@@ -70,7 +69,7 @@ export class UpdateCoreAgentResponse extends SdkResponse {
     public get agentGatewayId(): string | undefined {
         return this['agent_gateway_id'];
     }
-    public withModel(model: Array<CoreAgentModelConfigResp>): UpdateCoreAgentResponse {
+    public withModel(model: Array<AgentModelConfigResp>): UpdateCoreAgentResponse {
         this['model'] = model;
         return this;
     }
@@ -94,7 +93,7 @@ export class UpdateCoreAgentResponse extends SdkResponse {
     public get allowedTools(): Array<string> | undefined {
         return this['allowed_tools'];
     }
-    public withSkills(skills: Array<CoreAgentSkill>): UpdateCoreAgentResponse {
+    public withSkills(skills: Array<AgentSkill>): UpdateCoreAgentResponse {
         this['skills'] = skills;
         return this;
     }
@@ -138,24 +137,14 @@ export class UpdateCoreAgentResponse extends SdkResponse {
     public get executionAgencyName(): string | undefined {
         return this['execution_agency_name'];
     }
-    public withEnableRestrictedCredentials(enableRestrictedCredentials: boolean): UpdateCoreAgentResponse {
-        this['enable_restricted_credentials'] = enableRestrictedCredentials;
-        return this;
-    }
-    public set enableRestrictedCredentials(enableRestrictedCredentials: boolean  | undefined) {
-        this['enable_restricted_credentials'] = enableRestrictedCredentials;
-    }
-    public get enableRestrictedCredentials(): boolean | undefined {
-        return this['enable_restricted_credentials'];
-    }
-    public withLifecycleConfig(lifecycleConfig: CoreAgentResponseBodyLifecycleConfig): UpdateCoreAgentResponse {
+    public withLifecycleConfig(lifecycleConfig: AgentResponseBodyLifecycleConfig): UpdateCoreAgentResponse {
         this['lifecycle_config'] = lifecycleConfig;
         return this;
     }
-    public set lifecycleConfig(lifecycleConfig: CoreAgentResponseBodyLifecycleConfig  | undefined) {
+    public set lifecycleConfig(lifecycleConfig: AgentResponseBodyLifecycleConfig  | undefined) {
         this['lifecycle_config'] = lifecycleConfig;
     }
-    public get lifecycleConfig(): CoreAgentResponseBodyLifecycleConfig | undefined {
+    public get lifecycleConfig(): AgentResponseBodyLifecycleConfig | undefined {
         return this['lifecycle_config'];
     }
     public withObservability(observability: CoreAgentObservabilityConfiguration): UpdateCoreAgentResponse {

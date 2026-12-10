@@ -1,11 +1,12 @@
 
 
 export class CoreGatewayTargetInferenceModelEntry {
-    public id?: string;
-    public constructor() { 
+    public model?: string;
+    public constructor(model?: string) { 
+        this['model'] = model;
     }
-    public withId(id: string): CoreGatewayTargetInferenceModelEntry {
-        this['id'] = id;
+    public withModel(model: string): CoreGatewayTargetInferenceModelEntry {
+        this['model'] = model;
         return this;
     }
 }

@@ -933,8 +933,6 @@ import { ListScriptTasksRequest } from './model/ListScriptTasksRequest';
 import { ListScriptTasksResponse } from './model/ListScriptTasksResponse';
 import { ListScriptsRequest } from './model/ListScriptsRequest';
 import { ListScriptsResponse } from './model/ListScriptsResponse';
-import { ListSecurityGroupsRequest } from './model/ListSecurityGroupsRequest';
-import { ListSecurityGroupsResponse } from './model/ListSecurityGroupsResponse';
 import { ListSecurityPolicyControlResourcesRequest } from './model/ListSecurityPolicyControlResourcesRequest';
 import { ListSecurityPolicyControlResourcesResponse } from './model/ListSecurityPolicyControlResourcesResponse';
 import { ListServersByHostIdRequest } from './model/ListServersByHostIdRequest';
@@ -956,8 +954,6 @@ import { ListSkillsRequest } from './model/ListSkillsRequest';
 import { ListSkillsResponse } from './model/ListSkillsResponse';
 import { ListSubnetBandwidthsRequest } from './model/ListSubnetBandwidthsRequest';
 import { ListSubnetBandwidthsResponse } from './model/ListSubnetBandwidthsResponse';
-import { ListSubnetsRequest } from './model/ListSubnetsRequest';
-import { ListSubnetsResponse } from './model/ListSubnetsResponse';
 import { ListSubscribeAiAssistantUsersRequest } from './model/ListSubscribeAiAssistantUsersRequest';
 import { ListSubscribeAiAssistantUsersResponse } from './model/ListSubscribeAiAssistantUsersResponse';
 import { ListTargetOfPolicyGroupRequest } from './model/ListTargetOfPolicyGroupRequest';
@@ -1001,8 +997,6 @@ import { ListUsersRequest } from './model/ListUsersRequest';
 import { ListUsersResponse } from './model/ListUsersResponse';
 import { ListVolumeProductInfoRequest } from './model/ListVolumeProductInfoRequest';
 import { ListVolumeProductInfoResponse } from './model/ListVolumeProductInfoResponse';
-import { ListVpcInfoRequest } from './model/ListVpcInfoRequest';
-import { ListVpcInfoResponse } from './model/ListVpcInfoResponse';
 import { ListWksEdgeSitesRequest } from './model/ListWksEdgeSitesRequest';
 import { ListWksEdgeSitesResponse } from './model/ListWksEdgeSitesResponse';
 import { ListWorkspacesRequest } from './model/ListWorkspacesRequest';
@@ -1333,9 +1327,7 @@ import { SimpleDesktopPoolInfo } from './model/SimpleDesktopPoolInfo';
 import { SimpleProduct } from './model/SimpleProduct';
 import { SimpleResource } from './model/SimpleResource';
 import { SimpleResourceNoUsed } from './model/SimpleResourceNoUsed';
-import { SimpleSecurityGroupsInfo } from './model/SimpleSecurityGroupsInfo';
 import { SimpleSiteInfo } from './model/SimpleSiteInfo';
-import { SingleSubnetInfo } from './model/SingleSubnetInfo';
 import { SiteConfigsRequest } from './model/SiteConfigsRequest';
 import { SiteConfigsResponse } from './model/SiteConfigsResponse';
 import { SiteInfo } from './model/SiteInfo';
@@ -1576,7 +1568,6 @@ import { VolumeInfo } from './model/VolumeInfo';
 import { VolumeProductInfo } from './model/VolumeProductInfo';
 import { Vpc } from './model/Vpc';
 import { VpcConfigInfo } from './model/VpcConfigInfo';
-import { VpcInfo } from './model/VpcInfo';
 import { Watermark } from './model/Watermark';
 import { WatermarkOptions } from './model/WatermarkOptions';
 import { WksEdgeSiteDetail } from './model/WksEdgeSiteDetail';
@@ -6315,24 +6306,6 @@ export class WorkspaceClient {
     }
 
     /**
-     * 该接口查询安全组列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @summary 查询安全组列表
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public listSecurityGroups(listSecurityGroupsRequest?: ListSecurityGroupsRequest): Promise<ListSecurityGroupsResponse> {
-        const options = ParamCreater().listSecurityGroups();
-
-         // @ts-ignore
-        options['responseHeaders'] = [''];
-
-        return this.hcClient.sendRequest(options);
-    }
-
-    /**
      * 查询云办公带宽列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -6350,44 +6323,6 @@ export class WorkspaceClient {
      */
     public listSubnetBandwidths(listSubnetBandwidthsRequest?: ListSubnetBandwidthsRequest): Promise<ListSubnetBandwidthsResponse> {
         const options = ParamCreater().listSubnetBandwidths(listSubnetBandwidthsRequest);
-
-         // @ts-ignore
-        options['responseHeaders'] = [''];
-
-        return this.hcClient.sendRequest(options);
-    }
-
-    /**
-     * 查询子网列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @summary 查询子网列表
-     * @param {string} [vpcId] 虚拟私有云ID。
-     * @param {string} [availabilityZoneId] 可用区id。
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public listSubnets(listSubnetsRequest?: ListSubnetsRequest): Promise<ListSubnetsResponse> {
-        const options = ParamCreater().listSubnets(listSubnetsRequest);
-
-         // @ts-ignore
-        options['responseHeaders'] = [''];
-
-        return this.hcClient.sendRequest(options);
-    }
-
-    /**
-     * 查询vpc。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @summary 查询vpc
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public listVpcInfo(listVpcInfoRequest?: ListVpcInfoRequest): Promise<ListVpcInfoResponse> {
-        const options = ParamCreater().listVpcInfo();
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -22223,27 +22158,6 @@ export const ParamCreater = function () {
         },
     
         /**
-         * 该接口查询安全组列表。
-         * 
-         * Please refer to HUAWEI cloud API Explorer for details.
-         */
-        listSecurityGroups() {
-            const options = {
-                method: "GET",
-                url: "/v2/{project_id}/security-groups",
-                contentType: "application/json",
-                queryParams: {},
-                pathParams: {},
-                headers: {}
-            };
-            const localVarHeaderParameter = {} as any;
-
-
-            options.headers = localVarHeaderParameter;
-            return options;
-        },
-    
-        /**
          * 查询云办公带宽列表。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -22318,71 +22232,6 @@ export const ParamCreater = function () {
             }
 
             options.queryParams = localVarQueryParameter;
-            options.headers = localVarHeaderParameter;
-            return options;
-        },
-    
-        /**
-         * 查询子网列表。
-         * 
-         * Please refer to HUAWEI cloud API Explorer for details.
-         */
-        listSubnets(listSubnetsRequest?: ListSubnetsRequest) {
-            const options = {
-                method: "GET",
-                url: "/v2/{project_id}/subnets",
-                contentType: "application/json",
-                queryParams: {},
-                pathParams: {},
-                headers: {}
-            };
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-            
-            let vpcId;
-            
-            let availabilityZoneId;
-
-            if (listSubnetsRequest !== null && listSubnetsRequest !== undefined) {
-                if (listSubnetsRequest instanceof ListSubnetsRequest) {
-                    vpcId = listSubnetsRequest.vpcId;
-                    availabilityZoneId = listSubnetsRequest.availabilityZoneId;
-                } else {
-                    vpcId = listSubnetsRequest['vpc_id'];
-                    availabilityZoneId = listSubnetsRequest['availability_zone_id'];
-                }
-            }
-
-        
-            if (vpcId !== null && vpcId !== undefined) {
-                localVarQueryParameter['vpc_id'] = vpcId;
-            }
-            if (availabilityZoneId !== null && availabilityZoneId !== undefined) {
-                localVarQueryParameter['availability_zone_id'] = availabilityZoneId;
-            }
-
-            options.queryParams = localVarQueryParameter;
-            options.headers = localVarHeaderParameter;
-            return options;
-        },
-    
-        /**
-         * 查询vpc。
-         * 
-         * Please refer to HUAWEI cloud API Explorer for details.
-         */
-        listVpcInfo() {
-            const options = {
-                method: "GET",
-                url: "/v2/{project_id}/vpcs",
-                contentType: "application/json",
-                queryParams: {},
-                pathParams: {},
-                headers: {}
-            };
-            const localVarHeaderParameter = {} as any;
-
-
             options.headers = localVarHeaderParameter;
             return options;
         },

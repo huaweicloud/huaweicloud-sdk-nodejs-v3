@@ -6,9 +6,7 @@ export class CoreGatewayTargetInferenceConfiguration {
     public endpoint?: string;
     public operations?: Array<CoreGatewayTargetInferenceOperationConfiguration>;
     private 'model_mapping'?: CoreGatewayTargetInferenceModelMapping;
-    public constructor(endpoint?: string, operations?: Array<CoreGatewayTargetInferenceOperationConfiguration>) { 
-        this['endpoint'] = endpoint;
-        this['operations'] = operations;
+    public constructor() { 
     }
     public withEndpoint(endpoint: string): CoreGatewayTargetInferenceConfiguration {
         this['endpoint'] = endpoint;

@@ -383,6 +383,8 @@ export * from './model/ListAutoScalingHistoryRequest';
 export * from './model/ListAutoScalingHistoryResponse';
 export * from './model/ListAutoScalingPolicyRequest';
 export * from './model/ListAutoScalingPolicyResponse';
+export * from './model/ListAvailableManagementIpCidrRequest';
+export * from './model/ListAvailableManagementIpCidrResponse';
 export * from './model/ListBackupTransfersRequest';
 export * from './model/ListBackupTransfersResponse';
 export * from './model/ListBackupsRequest';

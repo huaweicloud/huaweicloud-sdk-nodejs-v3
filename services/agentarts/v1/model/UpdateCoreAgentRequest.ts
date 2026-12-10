@@ -1,9 +1,9 @@
-import { UpdateCoreAgentRequestBody } from './UpdateCoreAgentRequestBody';
+import { UpdateAgentRequestBody } from './UpdateAgentRequestBody';
 
 
 export class UpdateCoreAgentRequest {
     private 'agent_id'?: string;
-    public body?: UpdateCoreAgentRequestBody;
+    public body?: UpdateAgentRequestBody;
     public constructor(agentId?: string) { 
         this['agent_id'] = agentId;
     }
@@ -17,7 +17,7 @@ export class UpdateCoreAgentRequest {
     public get agentId(): string | undefined {
         return this['agent_id'];
     }
-    public withBody(body: UpdateCoreAgentRequestBody): UpdateCoreAgentRequest {
+    public withBody(body: UpdateAgentRequestBody): UpdateCoreAgentRequest {
         this['body'] = body;
         return this;
     }

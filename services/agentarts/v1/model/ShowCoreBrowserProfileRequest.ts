@@ -1,18 +1,18 @@
 
 
 export class ShowCoreBrowserProfileRequest {
-    private 'X-Hw-Agentarts-Browser-Profile-Id'?: string;
-    public constructor(xHwAgentartsBrowserProfileId?: string) { 
-        this['X-Hw-Agentarts-Browser-Profile-Id'] = xHwAgentartsBrowserProfileId;
+    private 'profile_id'?: string;
+    public constructor(profileId?: string) { 
+        this['profile_id'] = profileId;
     }
-    public withXHwAgentartsBrowserProfileId(xHwAgentartsBrowserProfileId: string): ShowCoreBrowserProfileRequest {
-        this['X-Hw-Agentarts-Browser-Profile-Id'] = xHwAgentartsBrowserProfileId;
+    public withProfileId(profileId: string): ShowCoreBrowserProfileRequest {
+        this['profile_id'] = profileId;
         return this;
     }
-    public set xHwAgentartsBrowserProfileId(xHwAgentartsBrowserProfileId: string  | undefined) {
-        this['X-Hw-Agentarts-Browser-Profile-Id'] = xHwAgentartsBrowserProfileId;
+    public set profileId(profileId: string  | undefined) {
+        this['profile_id'] = profileId;
     }
-    public get xHwAgentartsBrowserProfileId(): string | undefined {
-        return this['X-Hw-Agentarts-Browser-Profile-Id'];
+    public get profileId(): string | undefined {
+        return this['profile_id'];
     }
 }

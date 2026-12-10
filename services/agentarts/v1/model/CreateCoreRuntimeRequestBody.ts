@@ -1,28 +1,25 @@
 import { CoreRunArtifactSource } from './CoreRunArtifactSource';
 import { CoreRunEnvironmentVariable } from './CoreRunEnvironmentVariable';
 import { CoreRunIdentityCreateReqBody } from './CoreRunIdentityCreateReqBody';
+import { CoreRunInvokeConfig } from './CoreRunInvokeConfig';
 import { CoreRunLifecycleConfig } from './CoreRunLifecycleConfig';
 import { CoreRunObservability } from './CoreRunObservability';
 import { CoreRunOutboundNetwork } from './CoreRunOutboundNetwork';
 import { CoreRunStorageConfig } from './CoreRunStorageConfig';
 import { CoreRunTagItem } from './CoreRunTagItem';
 import { CoreRuntimeSpecsReq } from './CoreRuntimeSpecsReq';
-import { CreateCoreRuntimeRequestBodyInvokeConfig } from './CreateCoreRuntimeRequestBodyInvokeConfig';
 
 
 export class CreateCoreRuntimeRequestBody {
     public name?: string;
-    private 'platform_version'?: CreateCoreRuntimeRequestBodyPlatformVersionEnum | string;
-    private 'enable_snapshot'?: boolean;
     public description?: string;
     private 'artifact_source'?: CoreRunArtifactSource;
     private 'environment_variables'?: Array<CoreRunEnvironmentVariable>;
     private 'identity_configuration'?: CoreRunIdentityCreateReqBody;
     private 'execution_agency_name'?: string;
-    private 'enable_restricted_credentials'?: boolean;
     private 'network_config'?: CoreRunOutboundNetwork;
     private 'agent_gateway_id'?: string;
-    private 'invoke_config'?: CreateCoreRuntimeRequestBodyInvokeConfig;
+    private 'invoke_config'?: CoreRunInvokeConfig;
     public observability?: CoreRunObservability;
     private 'storage_config'?: CoreRunStorageConfig;
     public tags?: Array<CoreRunTagItem>;
@@ -37,26 +34,6 @@ export class CreateCoreRuntimeRequestBody {
     public withName(name: string): CreateCoreRuntimeRequestBody {
         this['name'] = name;
         return this;
-    }
-    public withPlatformVersion(platformVersion: CreateCoreRuntimeRequestBodyPlatformVersionEnum | string): CreateCoreRuntimeRequestBody {
-        this['platform_version'] = platformVersion;
-        return this;
-    }
-    public set platformVersion(platformVersion: CreateCoreRuntimeRequestBodyPlatformVersionEnum | string  | undefined) {
-        this['platform_version'] = platformVersion;
-    }
-    public get platformVersion(): CreateCoreRuntimeRequestBodyPlatformVersionEnum | string | undefined {
-        return this['platform_version'];
-    }
-    public withEnableSnapshot(enableSnapshot: boolean): CreateCoreRuntimeRequestBody {
-        this['enable_snapshot'] = enableSnapshot;
-        return this;
-    }
-    public set enableSnapshot(enableSnapshot: boolean  | undefined) {
-        this['enable_snapshot'] = enableSnapshot;
-    }
-    public get enableSnapshot(): boolean | undefined {
-        return this['enable_snapshot'];
     }
     public withDescription(description: string): CreateCoreRuntimeRequestBody {
         this['description'] = description;
@@ -102,16 +79,6 @@ export class CreateCoreRuntimeRequestBody {
     public get executionAgencyName(): string | undefined {
         return this['execution_agency_name'];
     }
-    public withEnableRestrictedCredentials(enableRestrictedCredentials: boolean): CreateCoreRuntimeRequestBody {
-        this['enable_restricted_credentials'] = enableRestrictedCredentials;
-        return this;
-    }
-    public set enableRestrictedCredentials(enableRestrictedCredentials: boolean  | undefined) {
-        this['enable_restricted_credentials'] = enableRestrictedCredentials;
-    }
-    public get enableRestrictedCredentials(): boolean | undefined {
-        return this['enable_restricted_credentials'];
-    }
     public withNetworkConfig(networkConfig: CoreRunOutboundNetwork): CreateCoreRuntimeRequestBody {
         this['network_config'] = networkConfig;
         return this;
@@ -132,14 +99,14 @@ export class CreateCoreRuntimeRequestBody {
     public get agentGatewayId(): string | undefined {
         return this['agent_gateway_id'];
     }
-    public withInvokeConfig(invokeConfig: CreateCoreRuntimeRequestBodyInvokeConfig): CreateCoreRuntimeRequestBody {
+    public withInvokeConfig(invokeConfig: CoreRunInvokeConfig): CreateCoreRuntimeRequestBody {
         this['invoke_config'] = invokeConfig;
         return this;
     }
-    public set invokeConfig(invokeConfig: CreateCoreRuntimeRequestBodyInvokeConfig  | undefined) {
+    public set invokeConfig(invokeConfig: CoreRunInvokeConfig  | undefined) {
         this['invoke_config'] = invokeConfig;
     }
-    public get invokeConfig(): CreateCoreRuntimeRequestBodyInvokeConfig | undefined {
+    public get invokeConfig(): CoreRunInvokeConfig | undefined {
         return this['invoke_config'];
     }
     public withObservability(observability: CoreRunObservability): CreateCoreRuntimeRequestBody {
@@ -180,14 +147,6 @@ export class CreateCoreRuntimeRequestBody {
     }
 }
 
-/**
-    * @export
-    * @enum {string}
-    */
-export enum CreateCoreRuntimeRequestBodyPlatformVersionEnum {
-    V1 = 'v1',
-    V2 = 'v2'
-}
 /**
     * @export
     * @enum {string}

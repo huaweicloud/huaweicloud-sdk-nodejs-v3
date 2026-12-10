@@ -5,9 +5,15 @@ import { SdkResponse } from "@huaweicloud/huaweicloud-sdk-core/SdkResponse";
 import { AddOpsEvaluationTaskCustomLabelValuesRequestBody } from './model/AddOpsEvaluationTaskCustomLabelValuesRequestBody';
 import { AddOpsEvaluationTaskCustomLabelsRequestBody } from './model/AddOpsEvaluationTaskCustomLabelsRequestBody';
 import { AgentInfo } from './model/AgentInfo';
+import { AgentItem } from './model/AgentItem';
 import { AgentLogContent } from './model/AgentLogContent';
+import { AgentModelConfig } from './model/AgentModelConfig';
+import { AgentModelConfigResp } from './model/AgentModelConfigResp';
+import { AgentResponseBodyLifecycleConfig } from './model/AgentResponseBodyLifecycleConfig';
+import { AgentSkill } from './model/AgentSkill';
 import { AgentSpanMetricInfo } from './model/AgentSpanMetricInfo';
 import { AgentSpanMetricValueInfo } from './model/AgentSpanMetricValueInfo';
+import { AgentVersionItem } from './model/AgentVersionItem';
 import { BaseQuotaInfo } from './model/BaseQuotaInfo';
 import { BatchAddOpsEvaluationTaskCustomLabelValuesRequest } from './model/BatchAddOpsEvaluationTaskCustomLabelValuesRequest';
 import { BatchAddOpsEvaluationTaskCustomLabelValuesRequestBody } from './model/BatchAddOpsEvaluationTaskCustomLabelValuesRequestBody';
@@ -151,23 +157,9 @@ import { CoreAgentIdentityConfigurationAuthorizerConfigurationCustomJwtAuthorizi
 import { CoreAgentIdentityConfigurationAuthorizerConfigurationCustomJwtCustomClaims } from './model/CoreAgentIdentityConfigurationAuthorizerConfigurationCustomJwtCustomClaims';
 import { CoreAgentIdentityConfigurationAuthorizerConfigurationKeyAuth } from './model/CoreAgentIdentityConfigurationAuthorizerConfigurationKeyAuth';
 import { CoreAgentIdentityConfigurationAuthorizerConfigurationKeyAuthApiKeys } from './model/CoreAgentIdentityConfigurationAuthorizerConfigurationKeyAuthApiKeys';
-import { CoreAgentItem } from './model/CoreAgentItem';
-import { CoreAgentModelConfig } from './model/CoreAgentModelConfig';
-import { CoreAgentModelConfigResp } from './model/CoreAgentModelConfigResp';
 import { CoreAgentObservabilityConfiguration } from './model/CoreAgentObservabilityConfiguration';
 import { CoreAgentObservabilityConfigurationLogs } from './model/CoreAgentObservabilityConfigurationLogs';
-import { CoreAgentResponseBodyLifecycleConfig } from './model/CoreAgentResponseBodyLifecycleConfig';
-import { CoreAgentSkill } from './model/CoreAgentSkill';
 import { CoreAgentTagItem } from './model/CoreAgentTagItem';
-import { CoreAgentVersionItem } from './model/CoreAgentVersionItem';
-import { CoreEnvironmentAgentBinding } from './model/CoreEnvironmentAgentBinding';
-import { CoreEnvironmentNetworkConfig } from './model/CoreEnvironmentNetworkConfig';
-import { CoreEnvironmentNetworkConfigVpcConfig } from './model/CoreEnvironmentNetworkConfigVpcConfig';
-import { CoreEnvironmentStorageConfig } from './model/CoreEnvironmentStorageConfig';
-import { CoreEnvironmentStorageConfigObsBucket } from './model/CoreEnvironmentStorageConfigObsBucket';
-import { CoreEnvironmentStorageConfigSessionStorage } from './model/CoreEnvironmentStorageConfigSessionStorage';
-import { CoreEnvironmentStorageConfigSfsTurbo } from './model/CoreEnvironmentStorageConfigSfsTurbo';
-import { CoreEnvironmentSummary } from './model/CoreEnvironmentSummary';
 import { CoreGatewayApiKeyConfiguration } from './model/CoreGatewayApiKeyConfiguration';
 import { CoreGatewayApiKeyCredentialProvider } from './model/CoreGatewayApiKeyCredentialProvider';
 import { CoreGatewayAuthorizerConfiguration } from './model/CoreGatewayAuthorizerConfiguration';
@@ -314,9 +306,9 @@ import { CoreToolsTracingObservabilityConfig } from './model/CoreToolsTracingObs
 import { CoreToolsVpcConfig } from './model/CoreToolsVpcConfig';
 import { CoreToolsWorkloadIdentity } from './model/CoreToolsWorkloadIdentity';
 import { CoreToolsWorkloadIdentityUrn } from './model/CoreToolsWorkloadIdentityUrn';
+import { CreateAgentRequestBody } from './model/CreateAgentRequestBody';
+import { CreateAgentRequestBodyLifecycleConfig } from './model/CreateAgentRequestBodyLifecycleConfig';
 import { CreateCoreAgentRequest } from './model/CreateCoreAgentRequest';
-import { CreateCoreAgentRequestBody } from './model/CreateCoreAgentRequestBody';
-import { CreateCoreAgentRequestBodyLifecycleConfig } from './model/CreateCoreAgentRequestBodyLifecycleConfig';
 import { CreateCoreAgentResponse } from './model/CreateCoreAgentResponse';
 import { CreateCoreBrowserProfileRequest } from './model/CreateCoreBrowserProfileRequest';
 import { CreateCoreBrowserProfileRequestBody } from './model/CreateCoreBrowserProfileRequestBody';
@@ -326,10 +318,8 @@ import { CreateCoreBrowserRequestBody } from './model/CreateCoreBrowserRequestBo
 import { CreateCoreBrowserResponse } from './model/CreateCoreBrowserResponse';
 import { CreateCoreCodeInterpreterRequest } from './model/CreateCoreCodeInterpreterRequest';
 import { CreateCoreCodeInterpreterRequestBody } from './model/CreateCoreCodeInterpreterRequestBody';
-import { CreateCoreCodeInterpreterRequestBodyRootCaCertificates } from './model/CreateCoreCodeInterpreterRequestBodyRootCaCertificates';
 import { CreateCoreCodeInterpreterResponse } from './model/CreateCoreCodeInterpreterResponse';
 import { CreateCoreEnvironmentRequest } from './model/CreateCoreEnvironmentRequest';
-import { CreateCoreEnvironmentRequestBody } from './model/CreateCoreEnvironmentRequestBody';
 import { CreateCoreEnvironmentResponse } from './model/CreateCoreEnvironmentResponse';
 import { CreateCoreGatewayRequest } from './model/CreateCoreGatewayRequest';
 import { CreateCoreGatewayRequestBody } from './model/CreateCoreGatewayRequestBody';
@@ -348,7 +338,6 @@ import { CreateCoreRuntimeEndpointRequestBody } from './model/CreateCoreRuntimeE
 import { CreateCoreRuntimeEndpointResponse } from './model/CreateCoreRuntimeEndpointResponse';
 import { CreateCoreRuntimeRequest } from './model/CreateCoreRuntimeRequest';
 import { CreateCoreRuntimeRequestBody } from './model/CreateCoreRuntimeRequestBody';
-import { CreateCoreRuntimeRequestBodyInvokeConfig } from './model/CreateCoreRuntimeRequestBodyInvokeConfig';
 import { CreateCoreRuntimeResponse } from './model/CreateCoreRuntimeResponse';
 import { CreateCoreSpaceApiKeyRequest } from './model/CreateCoreSpaceApiKeyRequest';
 import { CreateCoreSpaceApiKeyResponse } from './model/CreateCoreSpaceApiKeyResponse';
@@ -374,6 +363,7 @@ import { CreateCustomModelProviderRequest } from './model/CreateCustomModelProvi
 import { CreateCustomModelProviderRequestBody } from './model/CreateCustomModelProviderRequestBody';
 import { CreateCustomModelProviderResponse } from './model/CreateCustomModelProviderResponse';
 import { CreateCustomModelProviderResponseBody } from './model/CreateCustomModelProviderResponseBody';
+import { CreateEnvironmentRequestBody } from './model/CreateEnvironmentRequestBody';
 import { CreateIngressRequestBody } from './model/CreateIngressRequestBody';
 import { CreateJobResponseBody } from './model/CreateJobResponseBody';
 import { CreateModelProxyRequest } from './model/CreateModelProxyRequest';
@@ -478,7 +468,19 @@ import { DeleteOpsModelTuningTaskResponse } from './model/DeleteOpsModelTuningTa
 import { DeleteOpsSynthesisTaskRequest } from './model/DeleteOpsSynthesisTaskRequest';
 import { DeleteOpsSynthesisTaskResponse } from './model/DeleteOpsSynthesisTaskResponse';
 import { EncryptionConfig } from './model/EncryptionConfig';
+import { EnvironmentAgentBinding } from './model/EnvironmentAgentBinding';
+import { EnvironmentCountFilterTagsRequestBody } from './model/EnvironmentCountFilterTagsRequestBody';
+import { EnvironmentFilterTagsRequestBody } from './model/EnvironmentFilterTagsRequestBody';
+import { EnvironmentMatchForTMS } from './model/EnvironmentMatchForTMS';
+import { EnvironmentNetworkConfig } from './model/EnvironmentNetworkConfig';
+import { EnvironmentNetworkConfigVpcConfig } from './model/EnvironmentNetworkConfigVpcConfig';
+import { EnvironmentStorageConfig } from './model/EnvironmentStorageConfig';
+import { EnvironmentStorageConfigObsBucket } from './model/EnvironmentStorageConfigObsBucket';
+import { EnvironmentStorageConfigSessionStorage } from './model/EnvironmentStorageConfigSessionStorage';
+import { EnvironmentStorageConfigSfsTurbo } from './model/EnvironmentStorageConfigSfsTurbo';
+import { EnvironmentSummary } from './model/EnvironmentSummary';
 import { EnvironmentTagForPostTMS } from './model/EnvironmentTagForPostTMS';
+import { EnvironmentTagValuesForTMS } from './model/EnvironmentTagValuesForTMS';
 import { EvaluationOpsCreatedBy } from './model/EvaluationOpsCreatedBy';
 import { EvaluationOpsCurrentVersion } from './model/EvaluationOpsCurrentVersion';
 import { EvaluationOpsFilterOption } from './model/EvaluationOpsFilterOption';
@@ -520,6 +522,7 @@ import { ImportOpsResultsRequest } from './model/ImportOpsResultsRequest';
 import { ImportOpsResultsRequestBody } from './model/ImportOpsResultsRequestBody';
 import { ImportOpsResultsRequestBodySchemaMapping } from './model/ImportOpsResultsRequestBodySchemaMapping';
 import { ImportOpsResultsResponse } from './model/ImportOpsResultsResponse';
+import { IngressVpcConfig } from './model/IngressVpcConfig';
 import { InlineResponse204Data } from './model/InlineResponse204Data';
 import { InvokeOpsFineGrainedEvaluationRequest } from './model/InvokeOpsFineGrainedEvaluationRequest';
 import { InvokeOpsFineGrainedEvaluationRequestBody } from './model/InvokeOpsFineGrainedEvaluationRequestBody';
@@ -787,11 +790,13 @@ import { ListOpsTraceResponse } from './model/ListOpsTraceResponse';
 import { ListRuntimeEndpointsByTagsRequestBody } from './model/ListRuntimeEndpointsByTagsRequestBody';
 import { ListRuntimesByTagsRequestBody } from './model/ListRuntimesByTagsRequestBody';
 import { LtsLogStream } from './model/LtsLogStream';
+import { ManagedAgentCountFilterTagsRequestBody } from './model/ManagedAgentCountFilterTagsRequestBody';
 import { ManagedAgentCountTagsResponseBody } from './model/ManagedAgentCountTagsResponseBody';
 import { ManagedAgentFilterTagsRequestBody } from './model/ManagedAgentFilterTagsRequestBody';
 import { ManagedAgentFilterTagsResponseBody } from './model/ManagedAgentFilterTagsResponseBody';
 import { ManagedAgentListAllTagsResponseBody } from './model/ManagedAgentListAllTagsResponseBody';
 import { ManagedAgentListResourceTagsResponseBody } from './model/ManagedAgentListResourceTagsResponseBody';
+import { ManagedAgentMatchForTMS } from './model/ManagedAgentMatchForTMS';
 import { ManagedAgentResourceInstanceForTMS } from './model/ManagedAgentResourceInstanceForTMS';
 import { ManagedAgentTagForPostTMS } from './model/ManagedAgentTagForPostTMS';
 import { ManagedAgentTagForTMS } from './model/ManagedAgentTagForTMS';
@@ -932,6 +937,7 @@ import { ResetCoreSpaceApiKeyRequest } from './model/ResetCoreSpaceApiKeyRequest
 import { ResetCoreSpaceApiKeyResponse } from './model/ResetCoreSpaceApiKeyResponse';
 import { ResumeOpsAnalysisTaskRequest } from './model/ResumeOpsAnalysisTaskRequest';
 import { ResumeOpsAnalysisTaskResponse } from './model/ResumeOpsAnalysisTaskResponse';
+import { RootCaCertificate } from './model/RootCaCertificate';
 import { RowList } from './model/RowList';
 import { RuntimeConfig } from './model/RuntimeConfig';
 import { SearchCoreSpaceMemoriesRequest } from './model/SearchCoreSpaceMemoriesRequest';
@@ -1140,9 +1146,9 @@ import { TagOpsTraceLabelRequest } from './model/TagOpsTraceLabelRequest';
 import { TagOpsTraceLabelRequestBody } from './model/TagOpsTraceLabelRequestBody';
 import { TagOpsTraceLabelResponse } from './model/TagOpsTraceLabelResponse';
 import { ToolSessionBasic } from './model/ToolSessionBasic';
+import { UpdateAgentRequestBody } from './model/UpdateAgentRequestBody';
+import { UpdateAgentRequestBodyLifecycleConfig } from './model/UpdateAgentRequestBodyLifecycleConfig';
 import { UpdateCoreAgentRequest } from './model/UpdateCoreAgentRequest';
-import { UpdateCoreAgentRequestBody } from './model/UpdateCoreAgentRequestBody';
-import { UpdateCoreAgentRequestBodyLifecycleConfig } from './model/UpdateCoreAgentRequestBodyLifecycleConfig';
 import { UpdateCoreAgentResponse } from './model/UpdateCoreAgentResponse';
 import { UpdateCoreBrowserRequest } from './model/UpdateCoreBrowserRequest';
 import { UpdateCoreBrowserRequestBody } from './model/UpdateCoreBrowserRequestBody';
@@ -1151,7 +1157,6 @@ import { UpdateCoreCodeInterpreterRequest } from './model/UpdateCoreCodeInterpre
 import { UpdateCoreCodeInterpreterRequestBody } from './model/UpdateCoreCodeInterpreterRequestBody';
 import { UpdateCoreCodeInterpreterResponse } from './model/UpdateCoreCodeInterpreterResponse';
 import { UpdateCoreEnvironmentRequest } from './model/UpdateCoreEnvironmentRequest';
-import { UpdateCoreEnvironmentRequestBody } from './model/UpdateCoreEnvironmentRequestBody';
 import { UpdateCoreEnvironmentResponse } from './model/UpdateCoreEnvironmentResponse';
 import { UpdateCoreGatewayRequest } from './model/UpdateCoreGatewayRequest';
 import { UpdateCoreGatewayRequestBody } from './model/UpdateCoreGatewayRequestBody';
@@ -1184,6 +1189,7 @@ import { UpdateCustomModelProviderModelResponse } from './model/UpdateCustomMode
 import { UpdateCustomModelProviderRequest } from './model/UpdateCustomModelProviderRequest';
 import { UpdateCustomModelProviderRequestBody } from './model/UpdateCustomModelProviderRequestBody';
 import { UpdateCustomModelProviderResponse } from './model/UpdateCustomModelProviderResponse';
+import { UpdateEnvironmentRequestBody } from './model/UpdateEnvironmentRequestBody';
 import { UpdateIngressRequestBody } from './model/UpdateIngressRequestBody';
 import { UpdateModelProxyRequest } from './model/UpdateModelProxyRequest';
 import { UpdateModelProxyRequestBody } from './model/UpdateModelProxyRequestBody';
@@ -1242,7 +1248,7 @@ export class AgentArtsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量添加浏览器配置标签
-     * @param {string} xHwAgentartsBrowserProfileId **参数解释：** 浏览器 Profile 的唯一标识符。由控制面创建并返回。 **约束限制：** 长度范围：1到128个字符。 **取值范围：** 长度1到128个字符。 **默认取值：** 不涉及。
+     * @param {string} profileId **参数解释：** 浏览器配置ID，可通过查询浏览器配置列表接口获取。 **约束限制：** 必须为有效的UUID格式。 **取值范围：** 符合UUID正则^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$的36位字符串。 **默认取值：** 不涉及。
      * @param {BatchCreateCoreBrowserProfileTagsRequestBody} batchCreateCoreBrowserProfileTagsRequestBody 该API用于批量添加浏览器配置标签的请求体。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1452,7 +1458,7 @@ export class AgentArtsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量删除浏览器配置标签
-     * @param {string} xHwAgentartsBrowserProfileId **参数解释：** 浏览器 Profile 的唯一标识符。由控制面创建并返回。 **约束限制：** 长度范围：1到128个字符。 **取值范围：** 长度1到128个字符。 **默认取值：** 不涉及。
+     * @param {string} profileId **参数解释：** 浏览器配置ID，可通过查询浏览器配置列表接口获取。 **约束限制：** 必须为有效的UUID格式。 **取值范围：** 符合UUID正则^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$的36位字符串。 **默认取值：** 不涉及。
      * @param {BatchDeleteCoreBrowserProfileTagsRequestBody} batchDeleteCoreBrowserProfileTagsRequestBody 该API用于批量删除浏览器配置标签的请求体。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1690,7 +1696,7 @@ export class AgentArtsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建智能体
-     * @param {CreateCoreAgentRequestBody} createCoreAgentRequestBody 
+     * @param {CreateAgentRequestBody} createAgentRequestBody 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1776,7 +1782,7 @@ export class AgentArtsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建环境
-     * @param {CreateCoreEnvironmentRequestBody} createCoreEnvironmentRequestBody 
+     * @param {CreateEnvironmentRequestBody} createEnvironmentRequestBody 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2124,7 +2130,7 @@ export class AgentArtsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 删除浏览器配置
-     * @param {string} xHwAgentartsBrowserProfileId **参数解释：** 浏览器 Profile 的唯一标识符。由控制面创建并返回。 **约束限制：** 长度范围：1到128个字符。 **取值范围：** 长度1到128个字符。 **默认取值：** 不涉及。
+     * @param {string} profileId **参数解释：** 浏览器配置ID，可通过查询浏览器配置列表接口获取。 **约束限制：** 必须为有效的UUID格式。 **取值范围：** 符合UUID正则^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$的36位字符串。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2667,7 +2673,7 @@ export class AgentArtsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询浏览器配置标签列表
-     * @param {string} xHwAgentartsBrowserProfileId **参数解释：** 浏览器 Profile 的唯一标识符。由控制面创建并返回。 **约束限制：** 长度范围：1到128个字符。 **取值范围：** 长度1到128个字符。 **默认取值：** 不涉及。
+     * @param {string} profileId **参数解释：** 浏览器配置ID，可通过查询浏览器配置列表接口获取。 **约束限制：** 必须为有效的UUID格式。 **取值范围：** 符合UUID正则^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$的36位字符串。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -3800,7 +3806,7 @@ export class AgentArtsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询浏览器配置详情
-     * @param {string} xHwAgentartsBrowserProfileId **参数解释：** 浏览器 Profile 的唯一标识符。由控制面创建并返回。 **约束限制：** 长度范围：1到128个字符。 **取值范围：** 长度1到128个字符。 **默认取值：** 不涉及。
+     * @param {string} profileId **参数解释：** 浏览器配置ID，可通过查询浏览器配置列表接口获取。 **约束限制：** 必须为有效的UUID格式。 **取值范围：** 符合UUID正则^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$的36位字符串。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -3839,7 +3845,7 @@ export class AgentArtsClient {
      *
      * @summary 查询浏览器会话详情
      * @param {string} browserId **参数解释：** 浏览器标识符，用于路由和 WebSocket 路径。 **取值范围：** 不涉及。
-     * @param {string} xHWAgentArtsCodeInterpreterSessionId **参数解释：** 使用的代码解释器会话的唯一标识符。从StartCodeInterpreterSession接口返回获得。 **约束限制：** session_id不可为空，格式不合法返回400错误，会话不存在或已过期返回404错误。 **取值范围：** 由StartCodeInterpreterSession接口返回的session_id，由字母、数字、中划线、下划线组成，长度1-128字符。 **默认取值：** 不涉及。
+     * @param {string} sessionId **参数解释：** 会话ID，可通过查询浏览器会话列表接口获取。 **约束限制：** 符合正则：^[a-zA-Z0-9_-]+$ , 长度1~128 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -4259,7 +4265,7 @@ export class AgentArtsClient {
      *
      * @summary 终止浏览器会话
      * @param {string} browserId **参数解释：** 浏览器标识符，用于路由和 WebSocket 路径。 **取值范围：** 不涉及。
-     * @param {string} xHWAgentArtsCodeInterpreterSessionId **参数解释：** 使用的代码解释器会话的唯一标识符。从StartCodeInterpreterSession接口返回获得。 **约束限制：** session_id不可为空，格式不合法返回400错误，会话不存在或已过期返回404错误。 **取值范围：** 由StartCodeInterpreterSession接口返回的session_id，由字母、数字、中划线、下划线组成，长度1-128字符。 **默认取值：** 不涉及。
+     * @param {string} sessionId **参数解释：** 会话ID，可通过查询浏览器会话列表接口获取。 **约束限制：** 符合正则：^[a-zA-Z0-9_-]+$ , 长度1~128 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -4307,7 +4313,7 @@ export class AgentArtsClient {
      *
      * @summary 更新智能体
      * @param {string} agentId **参数解释**： 智能体ID，用于唯一标识一个智能体实例。获取方式：通过创建智能体接口返回的agent_id字段获取，或通过查询智能体列表接口获取，具体参见[查询智能体列表](ListCoreAgents.xml)。 **约束限制**： 不涉及。 **取值范围**： 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），例如0451ff49-3c47-4049-851c-51c23fe7fe69。 **默认取值**： 不涉及。
-     * @param {UpdateCoreAgentRequestBody} updateCoreAgentRequestBody 
+     * @param {UpdateAgentRequestBody} updateAgentRequestBody 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -4372,7 +4378,7 @@ export class AgentArtsClient {
      *
      * @summary 更新环境
      * @param {string} environmentId **参数解释**： 环境ID，用于唯一标识一个环境实例。获取方式：通过创建环境接口返回的environment_id字段获取，或通过查询环境列表接口获取，具体参见[查询环境列表](ListCoreEnvironments.xml)。 **约束限制**： 不涉及。 **取值范围**： 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），例如0451ff49-3c47-4049-851c-51c23fe7fe69。 **默认取值**： 不涉及。
-     * @param {UpdateCoreEnvironmentRequestBody} updateCoreEnvironmentRequestBody 
+     * @param {UpdateEnvironmentRequestBody} updateEnvironmentRequestBody 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -8102,28 +8108,29 @@ export const ParamCreater = function () {
 
             let body: any;
             
-            let xHwAgentartsBrowserProfileId;
+            let profileId;
 
             if (batchCreateCoreBrowserProfileTagsRequest !== null && batchCreateCoreBrowserProfileTagsRequest !== undefined) {
                 if (batchCreateCoreBrowserProfileTagsRequest instanceof BatchCreateCoreBrowserProfileTagsRequest) {
-                    xHwAgentartsBrowserProfileId = batchCreateCoreBrowserProfileTagsRequest.xHwAgentartsBrowserProfileId;
+                    profileId = batchCreateCoreBrowserProfileTagsRequest.profileId;
                     body = batchCreateCoreBrowserProfileTagsRequest.body
                 } else {
-                    xHwAgentartsBrowserProfileId = batchCreateCoreBrowserProfileTagsRequest['X-Hw-Agentarts-Browser-Profile-Id'];
+                    profileId = batchCreateCoreBrowserProfileTagsRequest['profile_id'];
                     body = batchCreateCoreBrowserProfileTagsRequest['body'];
                 }
             }
 
         
+            if (profileId === null || profileId === undefined) {
+            throw new RequiredError('profileId','Required parameter profileId was null or undefined when calling batchCreateCoreBrowserProfileTags.');
+            }
             if (body === null || body === undefined) {
                 throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
-            }
-            if (xHwAgentartsBrowserProfileId !== undefined && xHwAgentartsBrowserProfileId !== null) {
-                localVarHeaderParameter['X-Hw-Agentarts-Browser-Profile-Id'] = String(xHwAgentartsBrowserProfileId);
             }
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
             options.data = body !== undefined ? body : {};
+            options.pathParams = { 'profile_id': profileId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -8571,28 +8578,29 @@ export const ParamCreater = function () {
 
             let body: any;
             
-            let xHwAgentartsBrowserProfileId;
+            let profileId;
 
             if (batchDeleteCoreBrowserProfileTagsRequest !== null && batchDeleteCoreBrowserProfileTagsRequest !== undefined) {
                 if (batchDeleteCoreBrowserProfileTagsRequest instanceof BatchDeleteCoreBrowserProfileTagsRequest) {
-                    xHwAgentartsBrowserProfileId = batchDeleteCoreBrowserProfileTagsRequest.xHwAgentartsBrowserProfileId;
+                    profileId = batchDeleteCoreBrowserProfileTagsRequest.profileId;
                     body = batchDeleteCoreBrowserProfileTagsRequest.body
                 } else {
-                    xHwAgentartsBrowserProfileId = batchDeleteCoreBrowserProfileTagsRequest['X-Hw-Agentarts-Browser-Profile-Id'];
+                    profileId = batchDeleteCoreBrowserProfileTagsRequest['profile_id'];
                     body = batchDeleteCoreBrowserProfileTagsRequest['body'];
                 }
             }
 
         
+            if (profileId === null || profileId === undefined) {
+            throw new RequiredError('profileId','Required parameter profileId was null or undefined when calling batchDeleteCoreBrowserProfileTags.');
+            }
             if (body === null || body === undefined) {
                 throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
-            }
-            if (xHwAgentartsBrowserProfileId !== undefined && xHwAgentartsBrowserProfileId !== null) {
-                localVarHeaderParameter['X-Hw-Agentarts-Browser-Profile-Id'] = String(xHwAgentartsBrowserProfileId);
             }
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
             options.data = body !== undefined ? body : {};
+            options.pathParams = { 'profile_id': profileId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -9949,21 +9957,22 @@ export const ParamCreater = function () {
             const localVarHeaderParameter = {} as any;
 
             
-            let xHwAgentartsBrowserProfileId;
+            let profileId;
 
             if (deleteCoreBrowserProfileRequest !== null && deleteCoreBrowserProfileRequest !== undefined) {
                 if (deleteCoreBrowserProfileRequest instanceof DeleteCoreBrowserProfileRequest) {
-                    xHwAgentartsBrowserProfileId = deleteCoreBrowserProfileRequest.xHwAgentartsBrowserProfileId;
+                    profileId = deleteCoreBrowserProfileRequest.profileId;
                 } else {
-                    xHwAgentartsBrowserProfileId = deleteCoreBrowserProfileRequest['X-Hw-Agentarts-Browser-Profile-Id'];
+                    profileId = deleteCoreBrowserProfileRequest['profile_id'];
                 }
             }
 
         
-            if (xHwAgentartsBrowserProfileId !== undefined && xHwAgentartsBrowserProfileId !== null) {
-                localVarHeaderParameter['X-Hw-Agentarts-Browser-Profile-Id'] = String(xHwAgentartsBrowserProfileId);
+            if (profileId === null || profileId === undefined) {
+            throw new RequiredError('profileId','Required parameter profileId was null or undefined when calling deleteCoreBrowserProfile.');
             }
 
+            options.pathParams = { 'profile_id': profileId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -11122,21 +11131,22 @@ export const ParamCreater = function () {
             const localVarHeaderParameter = {} as any;
 
             
-            let xHwAgentartsBrowserProfileId;
+            let profileId;
 
             if (listCoreBrowserProfileTagsRequest !== null && listCoreBrowserProfileTagsRequest !== undefined) {
                 if (listCoreBrowserProfileTagsRequest instanceof ListCoreBrowserProfileTagsRequest) {
-                    xHwAgentartsBrowserProfileId = listCoreBrowserProfileTagsRequest.xHwAgentartsBrowserProfileId;
+                    profileId = listCoreBrowserProfileTagsRequest.profileId;
                 } else {
-                    xHwAgentartsBrowserProfileId = listCoreBrowserProfileTagsRequest['X-Hw-Agentarts-Browser-Profile-Id'];
+                    profileId = listCoreBrowserProfileTagsRequest['profile_id'];
                 }
             }
 
         
-            if (xHwAgentartsBrowserProfileId !== undefined && xHwAgentartsBrowserProfileId !== null) {
-                localVarHeaderParameter['X-Hw-Agentarts-Browser-Profile-Id'] = String(xHwAgentartsBrowserProfileId);
+            if (profileId === null || profileId === undefined) {
+            throw new RequiredError('profileId','Required parameter profileId was null or undefined when calling listCoreBrowserProfileTags.');
             }
 
+            options.pathParams = { 'profile_id': profileId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -13976,21 +13986,22 @@ export const ParamCreater = function () {
             const localVarHeaderParameter = {} as any;
 
             
-            let xHwAgentartsBrowserProfileId;
+            let profileId;
 
             if (showCoreBrowserProfileRequest !== null && showCoreBrowserProfileRequest !== undefined) {
                 if (showCoreBrowserProfileRequest instanceof ShowCoreBrowserProfileRequest) {
-                    xHwAgentartsBrowserProfileId = showCoreBrowserProfileRequest.xHwAgentartsBrowserProfileId;
+                    profileId = showCoreBrowserProfileRequest.profileId;
                 } else {
-                    xHwAgentartsBrowserProfileId = showCoreBrowserProfileRequest['X-Hw-Agentarts-Browser-Profile-Id'];
+                    profileId = showCoreBrowserProfileRequest['profile_id'];
                 }
             }
 
         
-            if (xHwAgentartsBrowserProfileId !== undefined && xHwAgentartsBrowserProfileId !== null) {
-                localVarHeaderParameter['X-Hw-Agentarts-Browser-Profile-Id'] = String(xHwAgentartsBrowserProfileId);
+            if (profileId === null || profileId === undefined) {
+            throw new RequiredError('profileId','Required parameter profileId was null or undefined when calling showCoreBrowserProfile.');
             }
 
+            options.pathParams = { 'profile_id': profileId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -14052,15 +14063,15 @@ export const ParamCreater = function () {
             
             let browserId;
             
-            let xHWAgentArtsCodeInterpreterSessionId;
+            let sessionId;
 
             if (showCoreBrowserSessionRequest !== null && showCoreBrowserSessionRequest !== undefined) {
                 if (showCoreBrowserSessionRequest instanceof ShowCoreBrowserSessionRequest) {
                     browserId = showCoreBrowserSessionRequest.browserId;
-                    xHWAgentArtsCodeInterpreterSessionId = showCoreBrowserSessionRequest.xHWAgentArtsCodeInterpreterSessionId;
+                    sessionId = showCoreBrowserSessionRequest.sessionId;
                 } else {
                     browserId = showCoreBrowserSessionRequest['browser_id'];
-                    xHWAgentArtsCodeInterpreterSessionId = showCoreBrowserSessionRequest['X-HW-AgentArts-Code-Interpreter-Session-Id'];
+                    sessionId = showCoreBrowserSessionRequest['session_id'];
                 }
             }
 
@@ -14068,11 +14079,11 @@ export const ParamCreater = function () {
             if (browserId === null || browserId === undefined) {
             throw new RequiredError('browserId','Required parameter browserId was null or undefined when calling showCoreBrowserSession.');
             }
-            if (xHWAgentArtsCodeInterpreterSessionId !== undefined && xHWAgentArtsCodeInterpreterSessionId !== null) {
-                localVarHeaderParameter['X-HW-AgentArts-Code-Interpreter-Session-Id'] = String(xHWAgentArtsCodeInterpreterSessionId);
+            if (sessionId === null || sessionId === undefined) {
+            throw new RequiredError('sessionId','Required parameter sessionId was null or undefined when calling showCoreBrowserSession.');
             }
 
-            options.pathParams = { 'browser_id': browserId, };
+            options.pathParams = { 'browser_id': browserId,'session_id': sessionId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -14901,15 +14912,15 @@ export const ParamCreater = function () {
             
             let browserId;
             
-            let xHWAgentArtsCodeInterpreterSessionId;
+            let sessionId;
 
             if (stopCoreBrowserSessionRequest !== null && stopCoreBrowserSessionRequest !== undefined) {
                 if (stopCoreBrowserSessionRequest instanceof StopCoreBrowserSessionRequest) {
                     browserId = stopCoreBrowserSessionRequest.browserId;
-                    xHWAgentArtsCodeInterpreterSessionId = stopCoreBrowserSessionRequest.xHWAgentArtsCodeInterpreterSessionId;
+                    sessionId = stopCoreBrowserSessionRequest.sessionId;
                 } else {
                     browserId = stopCoreBrowserSessionRequest['browser_id'];
-                    xHWAgentArtsCodeInterpreterSessionId = stopCoreBrowserSessionRequest['X-HW-AgentArts-Code-Interpreter-Session-Id'];
+                    sessionId = stopCoreBrowserSessionRequest['session_id'];
                 }
             }
 
@@ -14917,11 +14928,11 @@ export const ParamCreater = function () {
             if (browserId === null || browserId === undefined) {
             throw new RequiredError('browserId','Required parameter browserId was null or undefined when calling stopCoreBrowserSession.');
             }
-            if (xHWAgentArtsCodeInterpreterSessionId !== undefined && xHWAgentArtsCodeInterpreterSessionId !== null) {
-                localVarHeaderParameter['X-HW-AgentArts-Code-Interpreter-Session-Id'] = String(xHWAgentArtsCodeInterpreterSessionId);
+            if (sessionId === null || sessionId === undefined) {
+            throw new RequiredError('sessionId','Required parameter sessionId was null or undefined when calling stopCoreBrowserSession.');
             }
 
-            options.pathParams = { 'browser_id': browserId, };
+            options.pathParams = { 'browser_id': browserId,'session_id': sessionId, };
             options.headers = localVarHeaderParameter;
             return options;
         },

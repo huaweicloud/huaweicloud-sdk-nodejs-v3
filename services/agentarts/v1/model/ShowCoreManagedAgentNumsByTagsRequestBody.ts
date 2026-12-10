@@ -1,12 +1,12 @@
-import { ManagedAgentFilterTagsRequestBody } from './ManagedAgentFilterTagsRequestBody';
-import { ManagedAgentTagForTMS } from './ManagedAgentTagForTMS';
+import { ManagedAgentCountFilterTagsRequestBody } from './ManagedAgentCountFilterTagsRequestBody';
+import { ManagedAgentMatchForTMS } from './ManagedAgentMatchForTMS';
 import { ManagedAgentTagValuesForTMS } from './ManagedAgentTagValuesForTMS';
 
 
 export class ShowCoreManagedAgentNumsByTagsRequestBody {
     private 'without_any_tag'?: boolean;
     public tags?: Array<ManagedAgentTagValuesForTMS>;
-    public matches?: Array<ManagedAgentTagForTMS>;
+    public matches?: Array<ManagedAgentMatchForTMS>;
     public constructor() { 
     }
     public withWithoutAnyTag(withoutAnyTag: boolean): ShowCoreManagedAgentNumsByTagsRequestBody {
@@ -23,7 +23,7 @@ export class ShowCoreManagedAgentNumsByTagsRequestBody {
         this['tags'] = tags;
         return this;
     }
-    public withMatches(matches: Array<ManagedAgentTagForTMS>): ShowCoreManagedAgentNumsByTagsRequestBody {
+    public withMatches(matches: Array<ManagedAgentMatchForTMS>): ShowCoreManagedAgentNumsByTagsRequestBody {
         this['matches'] = matches;
         return this;
     }

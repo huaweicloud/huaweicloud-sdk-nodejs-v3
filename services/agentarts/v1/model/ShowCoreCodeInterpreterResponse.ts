@@ -3,6 +3,7 @@ import { CoreToolsObservability } from './CoreToolsObservability';
 import { CoreToolsOutboundNetwork } from './CoreToolsOutboundNetwork';
 import { CoreToolsTag } from './CoreToolsTag';
 import { CoreToolsWorkloadIdentity } from './CoreToolsWorkloadIdentity';
+import { RootCaCertificate } from './RootCaCertificate';
 
 import { SdkResponse } from "@huaweicloud/huaweicloud-sdk-core/SdkResponse";
 
@@ -23,7 +24,7 @@ export class ShowCoreCodeInterpreterResponse extends SdkResponse {
     private 'auth_type'?: ShowCoreCodeInterpreterResponseAuthTypeEnum | string;
     private 'api_key_name'?: string;
     private 'network_config'?: CoreToolsOutboundNetwork;
-    private 'root_ca_certificates'?: Array<object>;
+    private 'root_ca_certificates'?: Array<RootCaCertificate>;
     public constructor() { 
         super();
     }
@@ -151,14 +152,14 @@ export class ShowCoreCodeInterpreterResponse extends SdkResponse {
     public get networkConfig(): CoreToolsOutboundNetwork | undefined {
         return this['network_config'];
     }
-    public withRootCaCertificates(rootCaCertificates: Array<object>): ShowCoreCodeInterpreterResponse {
+    public withRootCaCertificates(rootCaCertificates: Array<RootCaCertificate>): ShowCoreCodeInterpreterResponse {
         this['root_ca_certificates'] = rootCaCertificates;
         return this;
     }
-    public set rootCaCertificates(rootCaCertificates: Array<object>  | undefined) {
+    public set rootCaCertificates(rootCaCertificates: Array<RootCaCertificate>  | undefined) {
         this['root_ca_certificates'] = rootCaCertificates;
     }
-    public get rootCaCertificates(): Array<object> | undefined {
+    public get rootCaCertificates(): Array<RootCaCertificate> | undefined {
         return this['root_ca_certificates'];
     }
 }

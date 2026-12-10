@@ -393,6 +393,7 @@ import { ExecuteOptions } from './model/ExecuteOptions';
 import { ExecutionAction } from './model/ExecutionAction';
 import { ExecutionActionPolicy } from './model/ExecutionActionPolicy';
 import { ExecutionBrief } from './model/ExecutionBrief';
+import { Extend } from './model/Extend';
 import { FileInfo } from './model/FileInfo';
 import { FileResponse } from './model/FileResponse';
 import { Filter } from './model/Filter';
@@ -1133,6 +1134,8 @@ import { ShowWorkspaceQuotasRequest } from './model/ShowWorkspaceQuotasRequest';
 import { ShowWorkspaceQuotasResponse } from './model/ShowWorkspaceQuotasResponse';
 import { ShowWorkspaceRequest } from './model/ShowWorkspaceRequest';
 import { ShowWorkspaceResponse } from './model/ShowWorkspaceResponse';
+import { ShowWorkspaceUserRolesDetailRequest } from './model/ShowWorkspaceUserRolesDetailRequest';
+import { ShowWorkspaceUserRolesDetailResponse } from './model/ShowWorkspaceUserRolesDetailResponse';
 import { SkuInfo } from './model/SkuInfo';
 import { SloInfo } from './model/SloInfo';
 import { SloObjectives } from './model/SloObjectives';
@@ -6201,6 +6204,24 @@ export class ModelArtsClient {
      */
     public showWorkspaceQuotas(showWorkspaceQuotasRequest?: ShowWorkspaceQuotasRequest): Promise<ShowWorkspaceQuotasResponse> {
         const options = ParamCreater().showWorkspaceQuotas(showWorkspaceQuotasRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 查询用户角色信息接口用于获取指定用户在系统中的角色信息。该接口适用于以下场景：当需要了解用户在系统中的权限和角色时，管理员或系统可以通过此接口查询用户的角色信息。使用该接口的前提条件是用户已存在且系统中已定义了角色信息。查询操作完成后，接口将返回用户的角色列表；若用户不存在或系统中未定义角色信息，接口将返回相应的错误信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询用户角色信息
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public showWorkspaceUserRolesDetail(showWorkspaceUserRolesDetailRequest?: ShowWorkspaceUserRolesDetailRequest): Promise<ShowWorkspaceUserRolesDetailResponse> {
+        const options = ParamCreater().showWorkspaceUserRolesDetail();
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -19321,6 +19342,27 @@ export const ParamCreater = function () {
             }
 
             options.pathParams = { 'workspace_id': workspaceId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 查询用户角色信息接口用于获取指定用户在系统中的角色信息。该接口适用于以下场景：当需要了解用户在系统中的权限和角色时，管理员或系统可以通过此接口查询用户的角色信息。使用该接口的前提条件是用户已存在且系统中已定义了角色信息。查询操作完成后，接口将返回用户的角色列表；若用户不存在或系统中未定义角色信息，接口将返回相应的错误信息。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        showWorkspaceUserRolesDetail() {
+            const options = {
+                method: "GET",
+                url: "/v1/{project_id}/workspaces/users/roles",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+
             options.headers = localVarHeaderParameter;
             return options;
         },

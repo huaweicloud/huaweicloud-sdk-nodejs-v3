@@ -1,3 +1,4 @@
+import { Extend } from './Extend';
 
 
 export class FtMetric {
@@ -10,7 +11,9 @@ export class FtMetric {
     private 'group_by'?: Array<string>;
     private 'x_axis'?: string;
     public tags?: Array<string>;
+    public tabs?: Array<string>;
     public unit?: string;
+    public i18n?: Array<Extend>;
     public data?: object;
     public constructor(nameCn?: string, nameEn?: string, desEn?: string, desCn?: string, data?: object) { 
         this['name_cn'] = nameCn;
@@ -91,8 +94,16 @@ export class FtMetric {
         this['tags'] = tags;
         return this;
     }
+    public withTabs(tabs: Array<string>): FtMetric {
+        this['tabs'] = tabs;
+        return this;
+    }
     public withUnit(unit: string): FtMetric {
         this['unit'] = unit;
+        return this;
+    }
+    public withI18n(i18n: Array<Extend>): FtMetric {
+        this['i18n'] = i18n;
         return this;
     }
     public withData(data: object): FtMetric {

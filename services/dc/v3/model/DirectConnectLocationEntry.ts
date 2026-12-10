@@ -18,6 +18,9 @@ export class DirectConnectLocationEntry {
     private 'created_time'?: Date;
     private 'updated_time'?: Date;
     private 'available_port_speeds'?: Array<string>;
+    private 'location_type'?: string;
+    public city?: string;
+    private 'support_region_type'?: string;
     public constructor() { 
     }
     public withId(id: string): DirectConnectLocationEntry {
@@ -117,5 +120,29 @@ export class DirectConnectLocationEntry {
     }
     public get availablePortSpeeds(): Array<string> | undefined {
         return this['available_port_speeds'];
+    }
+    public withLocationType(locationType: string): DirectConnectLocationEntry {
+        this['location_type'] = locationType;
+        return this;
+    }
+    public set locationType(locationType: string  | undefined) {
+        this['location_type'] = locationType;
+    }
+    public get locationType(): string | undefined {
+        return this['location_type'];
+    }
+    public withCity(city: string): DirectConnectLocationEntry {
+        this['city'] = city;
+        return this;
+    }
+    public withSupportRegionType(supportRegionType: string): DirectConnectLocationEntry {
+        this['support_region_type'] = supportRegionType;
+        return this;
+    }
+    public set supportRegionType(supportRegionType: string  | undefined) {
+        this['support_region_type'] = supportRegionType;
+    }
+    public get supportRegionType(): string | undefined {
+        return this['support_region_type'];
     }
 }

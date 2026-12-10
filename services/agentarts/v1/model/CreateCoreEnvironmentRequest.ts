@@ -1,11 +1,11 @@
-import { CreateCoreEnvironmentRequestBody } from './CreateCoreEnvironmentRequestBody';
+import { CreateEnvironmentRequestBody } from './CreateEnvironmentRequestBody';
 
 
 export class CreateCoreEnvironmentRequest {
-    public body?: CreateCoreEnvironmentRequestBody;
+    public body?: CreateEnvironmentRequestBody;
     public constructor() { 
     }
-    public withBody(body: CreateCoreEnvironmentRequestBody): CreateCoreEnvironmentRequest {
+    public withBody(body: CreateEnvironmentRequestBody): CreateCoreEnvironmentRequest {
         this['body'] = body;
         return this;
     }

@@ -1268,8 +1268,6 @@ export class VpcClient {
      * @param {string} [id] 使用ID过滤查询或排序
      * @param {string} [name] 使用name过滤或排序
      * @param {string} [description] 使用description过滤查询
-     * @param {string} [createdAt] 使用创建时间戳排序
-     * @param {string} [updatedAt] 使用更新时间戳排序
      * @param {number} [limit] 功能说明：每页返回的个数 取值范围：0-2000
      * @param {string} [marker] 分页查询起始的资源ID，为空时查询第一页
      * @param {*} [options] Override http request option.
@@ -1301,8 +1299,6 @@ export class VpcClient {
      * @param {string} [priority] 使用镜像会话优先级过滤
      * @param {string} [enabled] 使用enabled过滤
      * @param {string} [type] 使用镜像源类型过滤
-     * @param {string} [createdAt] 使用创建时间戳排序
-     * @param {string} [updatedAt] 使用更新时间戳排序
      * @param {number} [limit] 功能说明：每页返回的个数 取值范围：0-2000
      * @param {string} [marker] 分页查询起始的资源ID，为空时查询第一页
      * @param {*} [options] Override http request option.
@@ -4882,10 +4878,6 @@ export const ParamCreater = function () {
             
             let description;
             
-            let createdAt;
-            
-            let updatedAt;
-            
             let limit;
             
             let marker;
@@ -4895,16 +4887,12 @@ export const ParamCreater = function () {
                     id = listTrafficMirrorFiltersRequest.id;
                     name = listTrafficMirrorFiltersRequest.name;
                     description = listTrafficMirrorFiltersRequest.description;
-                    createdAt = listTrafficMirrorFiltersRequest.createdAt;
-                    updatedAt = listTrafficMirrorFiltersRequest.updatedAt;
                     limit = listTrafficMirrorFiltersRequest.limit;
                     marker = listTrafficMirrorFiltersRequest.marker;
                 } else {
                     id = listTrafficMirrorFiltersRequest['id'];
                     name = listTrafficMirrorFiltersRequest['name'];
                     description = listTrafficMirrorFiltersRequest['description'];
-                    createdAt = listTrafficMirrorFiltersRequest['created_at'];
-                    updatedAt = listTrafficMirrorFiltersRequest['updated_at'];
                     limit = listTrafficMirrorFiltersRequest['limit'];
                     marker = listTrafficMirrorFiltersRequest['marker'];
                 }
@@ -4919,12 +4907,6 @@ export const ParamCreater = function () {
             }
             if (description !== null && description !== undefined) {
                 localVarQueryParameter['description'] = description;
-            }
-            if (createdAt !== null && createdAt !== undefined) {
-                localVarQueryParameter['created_at'] = createdAt;
-            }
-            if (updatedAt !== null && updatedAt !== undefined) {
-                localVarQueryParameter['updated_at'] = updatedAt;
             }
             if (limit !== null && limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
@@ -4977,10 +4959,6 @@ export const ParamCreater = function () {
             
             let type;
             
-            let createdAt;
-            
-            let updatedAt;
-            
             let limit;
             
             let marker;
@@ -4998,8 +4976,6 @@ export const ParamCreater = function () {
                     priority = listTrafficMirrorSessionsRequest.priority;
                     enabled = listTrafficMirrorSessionsRequest.enabled;
                     type = listTrafficMirrorSessionsRequest.type;
-                    createdAt = listTrafficMirrorSessionsRequest.createdAt;
-                    updatedAt = listTrafficMirrorSessionsRequest.updatedAt;
                     limit = listTrafficMirrorSessionsRequest.limit;
                     marker = listTrafficMirrorSessionsRequest.marker;
                 } else {
@@ -5014,8 +4990,6 @@ export const ParamCreater = function () {
                     priority = listTrafficMirrorSessionsRequest['priority'];
                     enabled = listTrafficMirrorSessionsRequest['enabled'];
                     type = listTrafficMirrorSessionsRequest['type'];
-                    createdAt = listTrafficMirrorSessionsRequest['created_at'];
-                    updatedAt = listTrafficMirrorSessionsRequest['updated_at'];
                     limit = listTrafficMirrorSessionsRequest['limit'];
                     marker = listTrafficMirrorSessionsRequest['marker'];
                 }
@@ -5054,12 +5028,6 @@ export const ParamCreater = function () {
             }
             if (type !== null && type !== undefined) {
                 localVarQueryParameter['type'] = type;
-            }
-            if (createdAt !== null && createdAt !== undefined) {
-                localVarQueryParameter['created_at'] = createdAt;
-            }
-            if (updatedAt !== null && updatedAt !== undefined) {
-                localVarQueryParameter['updated_at'] = updatedAt;
             }
             if (limit !== null && limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
