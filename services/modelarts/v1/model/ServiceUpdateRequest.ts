@@ -16,7 +16,6 @@ export class ServiceUpdateRequest {
     private 'upgrade_config'?: UpgradeConfig;
     private 'lts_strategy'?: string;
     private 'log_configs'?: Array<LtsConfigurationV2>;
-    public tags?: string;
     private 'workspace_id'?: string;
     public schedule?: Array<ScheduleConfig>;
     private 'custom_metrics_path'?: string;
@@ -98,10 +97,6 @@ export class ServiceUpdateRequest {
     }
     public get logConfigs(): Array<LtsConfigurationV2> | undefined {
         return this['log_configs'];
-    }
-    public withTags(tags: string): ServiceUpdateRequest {
-        this['tags'] = tags;
-        return this;
     }
     public withWorkspaceId(workspaceId: string): ServiceUpdateRequest {
         this['workspace_id'] = workspaceId;

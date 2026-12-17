@@ -1,5 +1,6 @@
 import { CreatingStep } from './CreatingStep';
 import { DataVolumeItem } from './DataVolumeItem';
+import { IdleAutoRecovery } from './IdleAutoRecovery';
 import { NodeNetwork } from './NodeNetwork';
 import { Os } from './Os';
 import { PoolNodeAz } from './PoolNodeAz';
@@ -26,6 +27,8 @@ export class PoolResource {
     public dataVolumes?: Array<DataVolumeItem>;
     public volumeGroupConfigs?: Array<VolumeGroupConfig>;
     public os?: Os;
+    public autoRecovery?: IdleAutoRecovery;
+    public variant?: string;
     public constructor(flavor?: string, count?: number, maxCount?: number) { 
         this['flavor'] = flavor;
         this['count'] = count;
@@ -89,6 +92,14 @@ export class PoolResource {
     }
     public withOs(os: Os): PoolResource {
         this['os'] = os;
+        return this;
+    }
+    public withAutoRecovery(autoRecovery: IdleAutoRecovery): PoolResource {
+        this['autoRecovery'] = autoRecovery;
+        return this;
+    }
+    public withVariant(variant: string): PoolResource {
+        this['variant'] = variant;
         return this;
     }
 }

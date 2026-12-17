@@ -15,6 +15,7 @@ export class Workload {
     public status?: string;
     public userName?: string;
     public resourceRequirement?: WorkloadResourceRequirement;
+    public resourceRequirementList?: Array<WorkloadResourceRequirement>;
     public priority?: string;
     public runningDuration?: number;
     public pendingDuration?: number;
@@ -76,6 +77,10 @@ export class Workload {
     }
     public withResourceRequirement(resourceRequirement: WorkloadResourceRequirement): Workload {
         this['resourceRequirement'] = resourceRequirement;
+        return this;
+    }
+    public withResourceRequirementList(resourceRequirementList: Array<WorkloadResourceRequirement>): Workload {
+        this['resourceRequirementList'] = resourceRequirementList;
         return this;
     }
     public withPriority(priority: string): Workload {

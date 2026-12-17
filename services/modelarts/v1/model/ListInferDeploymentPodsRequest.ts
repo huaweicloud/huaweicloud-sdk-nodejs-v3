@@ -1,8 +1,8 @@
 
 
 export class ListInferDeploymentPodsRequest {
-    public id?: string;
-    private 'deployment_name'?: string;
+    private 'service_id'?: string;
+    private 'deployment_id'?: string;
     public name?: string;
     public status?: Array<string>;
     public limit?: number;
@@ -12,24 +12,31 @@ export class ListInferDeploymentPodsRequest {
     private 'pod_node_ip'?: string;
     private 'pod_node_name'?: string;
     private 'pod_role_name'?: string;
-    public constructor(id?: string, deploymentName?: string, name?: string) { 
-        this['id'] = id;
-        this['deployment_name'] = deploymentName;
+    private 'pod_ip'?: string;
+    public constructor(serviceId?: string, deploymentId?: string, name?: string) { 
+        this['service_id'] = serviceId;
+        this['deployment_id'] = deploymentId;
         this['name'] = name;
     }
-    public withId(id: string): ListInferDeploymentPodsRequest {
-        this['id'] = id;
+    public withServiceId(serviceId: string): ListInferDeploymentPodsRequest {
+        this['service_id'] = serviceId;
         return this;
     }
-    public withDeploymentName(deploymentName: string): ListInferDeploymentPodsRequest {
-        this['deployment_name'] = deploymentName;
+    public set serviceId(serviceId: string  | undefined) {
+        this['service_id'] = serviceId;
+    }
+    public get serviceId(): string | undefined {
+        return this['service_id'];
+    }
+    public withDeploymentId(deploymentId: string): ListInferDeploymentPodsRequest {
+        this['deployment_id'] = deploymentId;
         return this;
     }
-    public set deploymentName(deploymentName: string  | undefined) {
-        this['deployment_name'] = deploymentName;
+    public set deploymentId(deploymentId: string  | undefined) {
+        this['deployment_id'] = deploymentId;
     }
-    public get deploymentName(): string | undefined {
-        return this['deployment_name'];
+    public get deploymentId(): string | undefined {
+        return this['deployment_id'];
     }
     public withName(name: string): ListInferDeploymentPodsRequest {
         this['name'] = name;
@@ -96,5 +103,15 @@ export class ListInferDeploymentPodsRequest {
     }
     public get podRoleName(): string | undefined {
         return this['pod_role_name'];
+    }
+    public withPodIp(podIp: string): ListInferDeploymentPodsRequest {
+        this['pod_ip'] = podIp;
+        return this;
+    }
+    public set podIp(podIp: string  | undefined) {
+        this['pod_ip'] = podIp;
+    }
+    public get podIp(): string | undefined {
+        return this['pod_ip'];
     }
 }

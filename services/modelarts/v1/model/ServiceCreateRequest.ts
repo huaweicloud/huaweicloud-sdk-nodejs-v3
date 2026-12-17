@@ -24,13 +24,12 @@ export class ServiceCreateRequest {
     private 'deploy_timeout_minutes'?: number;
     private 'task_type'?: string;
     private 'workload_type'?: string;
-    public constructor(name?: string, type?: string, deployType?: string, groupConfigs?: Array<GroupConfig>, runtimeConfig?: RuntimeConfigCreateRequest, customMetricsPath?: string) { 
+    public constructor(name?: string, type?: string, deployType?: string, groupConfigs?: Array<GroupConfig>, runtimeConfig?: RuntimeConfigCreateRequest) { 
         this['name'] = name;
         this['type'] = type;
         this['deploy_type'] = deployType;
         this['group_configs'] = groupConfigs;
         this['runtime_config'] = runtimeConfig;
-        this['custom_metrics_path'] = customMetricsPath;
     }
     public withName(name: string): ServiceCreateRequest {
         this['name'] = name;

@@ -2,10 +2,12 @@
 
 export class EndpointsRes {
     private 'dev_service'?: string;
+    private 'key_pair_names'?: Array<string>;
     public service?: EndpointsResServiceEnum | string;
     public uri?: string;
-    private 'key_pair_names'?: Array<string>;
+    public version?: string;
     public extensions?: { [key: string]: string; };
+    private 'allowed_access_ips'?: Array<string>;
     public constructor() { 
     }
     public withDevService(devService: string): EndpointsRes {
@@ -18,14 +20,6 @@ export class EndpointsRes {
     public get devService(): string | undefined {
         return this['dev_service'];
     }
-    public withService(service: EndpointsResServiceEnum | string): EndpointsRes {
-        this['service'] = service;
-        return this;
-    }
-    public withUri(uri: string): EndpointsRes {
-        this['uri'] = uri;
-        return this;
-    }
     public withKeyPairNames(keyPairNames: Array<string>): EndpointsRes {
         this['key_pair_names'] = keyPairNames;
         return this;
@@ -36,9 +30,31 @@ export class EndpointsRes {
     public get keyPairNames(): Array<string> | undefined {
         return this['key_pair_names'];
     }
+    public withService(service: EndpointsResServiceEnum | string): EndpointsRes {
+        this['service'] = service;
+        return this;
+    }
+    public withUri(uri: string): EndpointsRes {
+        this['uri'] = uri;
+        return this;
+    }
+    public withVersion(version: string): EndpointsRes {
+        this['version'] = version;
+        return this;
+    }
     public withExtensions(extensions: { [key: string]: string; }): EndpointsRes {
         this['extensions'] = extensions;
         return this;
+    }
+    public withAllowedAccessIps(allowedAccessIps: Array<string>): EndpointsRes {
+        this['allowed_access_ips'] = allowedAccessIps;
+        return this;
+    }
+    public set allowedAccessIps(allowedAccessIps: Array<string>  | undefined) {
+        this['allowed_access_ips'] = allowedAccessIps;
+    }
+    public get allowedAccessIps(): Array<string> | undefined {
+        return this['allowed_access_ips'];
     }
 }
 
@@ -48,5 +64,6 @@ export class EndpointsRes {
     */
 export enum EndpointsResServiceEnum {
     NOTEBOOK = 'NOTEBOOK',
-    SSH = 'SSH'
+    SSH = 'SSH',
+    CODE_SERVER = 'CODE_SERVER'
 }

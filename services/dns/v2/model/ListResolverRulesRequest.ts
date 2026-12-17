@@ -8,6 +8,7 @@ export class ListResolverRulesRequest {
     public limit?: number;
     public offset?: number;
     public marker?: string;
+    private 'shared_status'?: string;
     public constructor() { 
     }
     public withDomainName(domainName: string): ListResolverRulesRequest {
@@ -49,5 +50,15 @@ export class ListResolverRulesRequest {
     public withMarker(marker: string): ListResolverRulesRequest {
         this['marker'] = marker;
         return this;
+    }
+    public withSharedStatus(sharedStatus: string): ListResolverRulesRequest {
+        this['shared_status'] = sharedStatus;
+        return this;
+    }
+    public set sharedStatus(sharedStatus: string  | undefined) {
+        this['shared_status'] = sharedStatus;
+    }
+    public get sharedStatus(): string | undefined {
+        return this['shared_status'];
     }
 }

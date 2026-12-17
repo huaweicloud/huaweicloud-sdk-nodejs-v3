@@ -755,6 +755,7 @@ export class SwrClient {
      * @summary 生成临时登录指令
      * @param {'application/json;charset=utf-8' | 'application/json'} contentType 消息体的类型（格式），下方类型可任选其一使用： application/json;charset&#x3D;utf-8 application/json
      * @param {string} [projectname] 项目名称，缺省值默认为区域名称，例如：cn-north-1。 
+     * @param {number} [durationSeconds] 临时登录凭证的有效期，单位为秒。取值范围为900~86400，即15分钟~24小时。传入该参数时，按指定时长重新生成临时登录凭证，不复用已有凭证；不传该参数时，优先复用未过期的临时登录凭证，否则按默认有效期86400秒（24小时）生成。 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -4913,20 +4914,27 @@ export const ParamCreater = function () {
             let contentType;
             
             let projectname;
+            
+            let durationSeconds;
 
             if (createSecretRequest !== null && createSecretRequest !== undefined) {
                 if (createSecretRequest instanceof CreateSecretRequest) {
                     contentType = createSecretRequest.contentType;
                     projectname = createSecretRequest.projectname;
+                    durationSeconds = createSecretRequest.durationSeconds;
                 } else {
                     contentType = createSecretRequest['Content-Type'];
                     projectname = createSecretRequest['projectname'];
+                    durationSeconds = createSecretRequest['duration_seconds'];
                 }
             }
 
         
             if (projectname !== null && projectname !== undefined) {
                 localVarQueryParameter['projectname'] = projectname;
+            }
+            if (durationSeconds !== null && durationSeconds !== undefined) {
+                localVarQueryParameter['duration_seconds'] = durationSeconds;
             }
             if (contentType !== undefined && contentType !== null) {
                 localVarHeaderParameter['Content-Type'] = String(contentType);

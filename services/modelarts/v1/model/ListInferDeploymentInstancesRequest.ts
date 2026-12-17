@@ -1,23 +1,35 @@
 
 
 export class ListInferDeploymentInstancesRequest {
-    public id?: string;
-    public name?: string;
+    private 'service_id'?: string;
+    private 'deployment_id'?: string;
     public status?: Array<string>;
     public limit?: number;
     public offset?: string;
     private 'instance_name'?: string;
-    public constructor(id?: string, name?: string) { 
-        this['id'] = id;
-        this['name'] = name;
+    public constructor(serviceId?: string, deploymentId?: string) { 
+        this['service_id'] = serviceId;
+        this['deployment_id'] = deploymentId;
     }
-    public withId(id: string): ListInferDeploymentInstancesRequest {
-        this['id'] = id;
+    public withServiceId(serviceId: string): ListInferDeploymentInstancesRequest {
+        this['service_id'] = serviceId;
         return this;
     }
-    public withName(name: string): ListInferDeploymentInstancesRequest {
-        this['name'] = name;
+    public set serviceId(serviceId: string  | undefined) {
+        this['service_id'] = serviceId;
+    }
+    public get serviceId(): string | undefined {
+        return this['service_id'];
+    }
+    public withDeploymentId(deploymentId: string): ListInferDeploymentInstancesRequest {
+        this['deployment_id'] = deploymentId;
         return this;
+    }
+    public set deploymentId(deploymentId: string  | undefined) {
+        this['deployment_id'] = deploymentId;
+    }
+    public get deploymentId(): string | undefined {
+        return this['deployment_id'];
     }
     public withStatus(status: Array<string>): ListInferDeploymentInstancesRequest {
         this['status'] = status;

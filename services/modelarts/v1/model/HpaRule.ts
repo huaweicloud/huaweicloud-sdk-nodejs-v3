@@ -9,6 +9,8 @@ export class HpaRule {
     private 'target_replicas'?: number;
     public disable?: string;
     public status?: string;
+    private 'metric_type'?: string;
+    private 'metric_value'?: number;
     public constructor(name?: string) { 
         this['name'] = name;
     }
@@ -55,5 +57,25 @@ export class HpaRule {
     public withStatus(status: string): HpaRule {
         this['status'] = status;
         return this;
+    }
+    public withMetricType(metricType: string): HpaRule {
+        this['metric_type'] = metricType;
+        return this;
+    }
+    public set metricType(metricType: string  | undefined) {
+        this['metric_type'] = metricType;
+    }
+    public get metricType(): string | undefined {
+        return this['metric_type'];
+    }
+    public withMetricValue(metricValue: number): HpaRule {
+        this['metric_value'] = metricValue;
+        return this;
+    }
+    public set metricValue(metricValue: number  | undefined) {
+        this['metric_value'] = metricValue;
+    }
+    public get metricValue(): number | undefined {
+        return this['metric_value'];
     }
 }

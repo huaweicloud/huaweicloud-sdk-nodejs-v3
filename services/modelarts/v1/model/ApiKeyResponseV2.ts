@@ -5,13 +5,13 @@ export class ApiKeyResponseV2 {
     private 'key_id'?: string;
     public name?: string;
     public description?: string;
-    private 'create_time'?: string;
+    private 'create_time'?: number;
     public scope?: string;
     private 'domain_id'?: string;
     private 'project_id'?: string;
     public services?: Array<ServiceIdName>;
     private 'workspace_id'?: string;
-    public constructor(keyId?: string, name?: string, description?: string, createTime?: string, scope?: string, domainId?: string, projectId?: string, services?: Array<ServiceIdName>, workspaceId?: string) { 
+    public constructor(keyId?: string, name?: string, description?: string, createTime?: number, scope?: string, domainId?: string, projectId?: string, services?: Array<ServiceIdName>, workspaceId?: string) { 
         this['key_id'] = keyId;
         this['name'] = name;
         this['description'] = description;
@@ -40,14 +40,14 @@ export class ApiKeyResponseV2 {
         this['description'] = description;
         return this;
     }
-    public withCreateTime(createTime: string): ApiKeyResponseV2 {
+    public withCreateTime(createTime: number): ApiKeyResponseV2 {
         this['create_time'] = createTime;
         return this;
     }
-    public set createTime(createTime: string  | undefined) {
+    public set createTime(createTime: number  | undefined) {
         this['create_time'] = createTime;
     }
-    public get createTime(): string | undefined {
+    public get createTime(): number | undefined {
         return this['create_time'];
     }
     public withScope(scope: string): ApiKeyResponseV2 {

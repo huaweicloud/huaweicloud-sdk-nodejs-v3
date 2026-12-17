@@ -1,5 +1,5 @@
-import { Router } from './Router';
-import { Tag } from './Tag';
+import { RouterReq } from './RouterReq';
+import { TagReq } from './TagReq';
 
 
 export class CreatePrivateZoneReq {
@@ -8,11 +8,11 @@ export class CreatePrivateZoneReq {
     private 'zone_type'?: string;
     public email?: string;
     public ttl?: number;
-    public router?: Router;
+    public router?: RouterReq;
     private 'proxy_pattern'?: string;
-    public tags?: Array<Tag>;
+    public tags?: Array<TagReq>;
     private 'enterprise_project_id'?: string;
-    public constructor(name?: string, zoneType?: string, router?: Router) { 
+    public constructor(name?: string, zoneType?: string, router?: RouterReq) { 
         this['name'] = name;
         this['zone_type'] = zoneType;
         this['router'] = router;
@@ -43,7 +43,7 @@ export class CreatePrivateZoneReq {
         this['ttl'] = ttl;
         return this;
     }
-    public withRouter(router: Router): CreatePrivateZoneReq {
+    public withRouter(router: RouterReq): CreatePrivateZoneReq {
         this['router'] = router;
         return this;
     }
@@ -57,7 +57,7 @@ export class CreatePrivateZoneReq {
     public get proxyPattern(): string | undefined {
         return this['proxy_pattern'];
     }
-    public withTags(tags: Array<Tag>): CreatePrivateZoneReq {
+    public withTags(tags: Array<TagReq>): CreatePrivateZoneReq {
         this['tags'] = tags;
         return this;
     }

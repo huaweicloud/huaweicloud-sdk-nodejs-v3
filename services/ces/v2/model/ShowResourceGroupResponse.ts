@@ -1,10 +1,10 @@
 import { AssociationAlarmTemplate } from './AssociationAlarmTemplate';
-import { CombRelation } from './CombRelation';
+import { CombRelationResp } from './CombRelationResp';
 import { EnterpriseProjectIdAndTags } from './EnterpriseProjectIdAndTags';
 import { EpResourceStatistics } from './EpResourceStatistics';
 import { GetResourceGroupRespResourceStatistics } from './GetResourceGroupRespResourceStatistics';
-import { Instance } from './Instance';
-import { ResourceGroupTagRelation } from './ResourceGroupTagRelation';
+import { InstanceResp } from './InstanceResp';
+import { ResourceGroupTagRelationResp } from './ResourceGroupTagRelationResp';
 
 import { SdkResponse } from "@huaweicloud/huaweicloud-sdk-core/SdkResponse";
 
@@ -16,9 +16,9 @@ export class ShowResourceGroupResponse extends SdkResponse {
     private 'enterprise_project_id'?: string;
     public type?: ShowResourceGroupResponseTypeEnum | string;
     private 'association_ep_ids'?: Array<string>;
-    public tags?: Array<ResourceGroupTagRelation>;
-    public instances?: Array<Instance>;
-    private 'comb_relation'?: CombRelation;
+    public tags?: Array<ResourceGroupTagRelationResp>;
+    public instances?: Array<InstanceResp>;
+    private 'comb_relation'?: CombRelationResp;
     private 'related_ep_ids'?: Array<string>;
     private 'enterprise_project_id_and_tags'?: Array<EnterpriseProjectIdAndTags>;
     public status?: ShowResourceGroupResponseStatusEnum | string;
@@ -95,22 +95,22 @@ export class ShowResourceGroupResponse extends SdkResponse {
     public get associationEpIds(): Array<string> | undefined {
         return this['association_ep_ids'];
     }
-    public withTags(tags: Array<ResourceGroupTagRelation>): ShowResourceGroupResponse {
+    public withTags(tags: Array<ResourceGroupTagRelationResp>): ShowResourceGroupResponse {
         this['tags'] = tags;
         return this;
     }
-    public withInstances(instances: Array<Instance>): ShowResourceGroupResponse {
+    public withInstances(instances: Array<InstanceResp>): ShowResourceGroupResponse {
         this['instances'] = instances;
         return this;
     }
-    public withCombRelation(combRelation: CombRelation): ShowResourceGroupResponse {
+    public withCombRelation(combRelation: CombRelationResp): ShowResourceGroupResponse {
         this['comb_relation'] = combRelation;
         return this;
     }
-    public set combRelation(combRelation: CombRelation  | undefined) {
+    public set combRelation(combRelation: CombRelationResp  | undefined) {
         this['comb_relation'] = combRelation;
     }
-    public get combRelation(): CombRelation | undefined {
+    public get combRelation(): CombRelationResp | undefined {
         return this['comb_relation'];
     }
     public withRelatedEpIds(relatedEpIds: Array<string>): ShowResourceGroupResponse {

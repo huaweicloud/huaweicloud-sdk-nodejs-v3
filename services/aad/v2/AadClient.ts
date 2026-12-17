@@ -3,22 +3,40 @@ import { ClientBuilder } from "@huaweicloud/huaweicloud-sdk-core/ClientBuilder";
 import { SdkResponse } from "@huaweicloud/huaweicloud-sdk-core/SdkResponse";
 
 import { ActionInfo } from './model/ActionInfo';
+import { AddFrequencyControlRuleRequest } from './model/AddFrequencyControlRuleRequest';
+import { AddFrequencyControlRuleRequestBody } from './model/AddFrequencyControlRuleRequestBody';
+import { AddFrequencyControlRuleResponse } from './model/AddFrequencyControlRuleResponse';
 import { AddWafWhiteIpRuleRequest } from './model/AddWafWhiteIpRuleRequest';
 import { AddWafWhiteIpRuleResponse } from './model/AddWafWhiteIpRuleResponse';
 import { AddWafWhiteIpRuleV2RequestBody } from './model/AddWafWhiteIpRuleV2RequestBody';
+import { AlarmConfigItem } from './model/AlarmConfigItem';
 import { Backend } from './model/Backend';
+import { BatchDeleteAdvancedAlarmConfigRequest } from './model/BatchDeleteAdvancedAlarmConfigRequest';
+import { BatchDeleteAdvancedAlarmConfigRequestBody } from './model/BatchDeleteAdvancedAlarmConfigRequestBody';
+import { BatchDeleteAdvancedAlarmConfigResponse } from './model/BatchDeleteAdvancedAlarmConfigResponse';
+import { BatchDeleteCnadAdvancedAlarmConfigRequest } from './model/BatchDeleteCnadAdvancedAlarmConfigRequest';
+import { BatchDeleteCnadAdvancedAlarmConfigResponse } from './model/BatchDeleteCnadAdvancedAlarmConfigResponse';
 import { BlackWhiteListRule } from './model/BlackWhiteListRule';
 import { BwListIps } from './model/BwListIps';
 import { CertInfo } from './model/CertInfo';
 import { CipherInfo } from './model/CipherInfo';
-import { Condition } from './model/Condition';
 import { CreateAadDomainRequestBody } from './model/CreateAadDomainRequestBody';
+import { CreateAdvancedAlarmConfigRequest } from './model/CreateAdvancedAlarmConfigRequest';
+import { CreateAdvancedAlarmConfigRequestBody } from './model/CreateAdvancedAlarmConfigRequestBody';
+import { CreateAdvancedAlarmConfigResponse } from './model/CreateAdvancedAlarmConfigResponse';
+import { CreateCnadAdvancedAlarmConfigRequest } from './model/CreateCnadAdvancedAlarmConfigRequest';
+import { CreateCnadAdvancedAlarmConfigResponse } from './model/CreateCnadAdvancedAlarmConfigResponse';
 import { CreateDomainRequest } from './model/CreateDomainRequest';
 import { CreateDomainResponse } from './model/CreateDomainResponse';
+import { CreateInstanceRequest } from './model/CreateInstanceRequest';
+import { CreateInstanceRequestBody } from './model/CreateInstanceRequestBody';
+import { CreateInstanceResponse } from './model/CreateInstanceResponse';
 import { Curve } from './model/Curve';
 import { DeleteDomainRequest } from './model/DeleteDomainRequest';
 import { DeleteDomainResponse } from './model/DeleteDomainResponse';
 import { DeleteDomainV2RequestBody } from './model/DeleteDomainV2RequestBody';
+import { DeleteFrequencyControlRuleRequest } from './model/DeleteFrequencyControlRuleRequest';
+import { DeleteFrequencyControlRuleResponse } from './model/DeleteFrequencyControlRuleResponse';
 import { DeleteWafWhiteIpRuleRequest } from './model/DeleteWafWhiteIpRuleRequest';
 import { DeleteWafWhiteIpRuleResponse } from './model/DeleteWafWhiteIpRuleResponse';
 import { DeleteWafWhiteIpRuleV2RequestBody } from './model/DeleteWafWhiteIpRuleV2RequestBody';
@@ -26,6 +44,7 @@ import { DetailInfo } from './model/DetailInfo';
 import { EmptyJsonResponse } from './model/EmptyJsonResponse';
 import { FlowBps } from './model/FlowBps';
 import { FlowPps } from './model/FlowPps';
+import { FrequencyControlCondition } from './model/FrequencyControlCondition';
 import { FrequencyControlRule } from './model/FrequencyControlRule';
 import { InstanceConfig } from './model/InstanceConfig';
 import { InstanceDomainItem } from './model/InstanceDomainItem';
@@ -69,6 +88,8 @@ import { ListWhiteBlackIpRuleResponse } from './model/ListWhiteBlackIpRuleRespon
 import { PageRespInfo } from './model/PageRespInfo';
 import { Point } from './model/Point';
 import { ProductSpecData } from './model/ProductSpecData';
+import { ShowAdvancedAlarmConfigRequest } from './model/ShowAdvancedAlarmConfigRequest';
+import { ShowAdvancedAlarmConfigResponse } from './model/ShowAdvancedAlarmConfigResponse';
 import { ShowAlarmConfigRequest } from './model/ShowAlarmConfigRequest';
 import { ShowAlarmConfigResponse } from './model/ShowAlarmConfigResponse';
 import { ShowDDoSPeakRequest } from './model/ShowDDoSPeakRequest';
@@ -89,12 +110,23 @@ import { ShowWafQpsRequest } from './model/ShowWafQpsRequest';
 import { ShowWafQpsResponse } from './model/ShowWafQpsResponse';
 import { SourceIp } from './model/SourceIp';
 import { TagCondition } from './model/TagCondition';
+import { UpdateAdvancedAlarmConfigRequest } from './model/UpdateAdvancedAlarmConfigRequest';
+import { UpdateAdvancedAlarmConfigRequestBody } from './model/UpdateAdvancedAlarmConfigRequestBody';
+import { UpdateAdvancedAlarmConfigResponse } from './model/UpdateAdvancedAlarmConfigResponse';
+import { UpdateCnadAdvancedAlarmConfigRequest } from './model/UpdateCnadAdvancedAlarmConfigRequest';
+import { UpdateCnadAdvancedAlarmConfigResponse } from './model/UpdateCnadAdvancedAlarmConfigResponse';
 import { UpdateDomainConfigRequest } from './model/UpdateDomainConfigRequest';
 import { UpdateDomainConfigRequestBody } from './model/UpdateDomainConfigRequestBody';
 import { UpdateDomainConfigResponse } from './model/UpdateDomainConfigResponse';
 import { UpdateForwardRuleRequest } from './model/UpdateForwardRuleRequest';
 import { UpdateForwardRuleRequestBody } from './model/UpdateForwardRuleRequestBody';
 import { UpdateForwardRuleResponse } from './model/UpdateForwardRuleResponse';
+import { UpdateFrequencyControlRuleRequest } from './model/UpdateFrequencyControlRuleRequest';
+import { UpdateFrequencyControlRuleRequestBody } from './model/UpdateFrequencyControlRuleRequestBody';
+import { UpdateFrequencyControlRuleResponse } from './model/UpdateFrequencyControlRuleResponse';
+import { UpdateInstanceNameRequest } from './model/UpdateInstanceNameRequest';
+import { UpdateInstanceNameRequestBody } from './model/UpdateInstanceNameRequestBody';
+import { UpdateInstanceNameResponse } from './model/UpdateInstanceNameResponse';
 import { UpgradeInstanceData } from './model/UpgradeInstanceData';
 import { UpgradeInstanceSpecRequest } from './model/UpgradeInstanceSpecRequest';
 import { UpgradeInstanceSpecResponse } from './model/UpgradeInstanceSpecResponse';
@@ -122,6 +154,27 @@ export class AadClient {
 
 
     /**
+     * 添加频率控制规则。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 添加频率控制规则
+     * @param {string} domainName 域名。
+     * @param {AddFrequencyControlRuleRequestBody} addFrequencyControlRuleRequestBody AddFrequencyControlRuleRequestBody
+     * @param {0 | 1} [overseasType] 实例类型。 - 0：大陆。 - 1：海外。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public addFrequencyControlRule(addFrequencyControlRuleRequest?: AddFrequencyControlRuleRequest): Promise<AddFrequencyControlRuleResponse> {
+        const options = ParamCreater().addFrequencyControlRule(addFrequencyControlRuleRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 防护策略web-cc黑白名单-创建黑白名单规则
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -133,6 +186,82 @@ export class AadClient {
      */
     public addWafWhiteIpRule(addWafWhiteIpRuleRequest?: AddWafWhiteIpRuleRequest): Promise<AddWafWhiteIpRuleResponse> {
         const options = ParamCreater().addWafWhiteIpRule(addWafWhiteIpRuleRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 批量删除高级告警通知配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 批量删除高级告警通知配置
+     * @param {BatchDeleteAdvancedAlarmConfigRequestBody} batchDeleteAdvancedAlarmConfigRequestBody 待删告警通知配置ID。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public batchDeleteAdvancedAlarmConfig(batchDeleteAdvancedAlarmConfigRequest?: BatchDeleteAdvancedAlarmConfigRequest): Promise<BatchDeleteAdvancedAlarmConfigResponse> {
+        const options = ParamCreater().batchDeleteAdvancedAlarmConfig(batchDeleteAdvancedAlarmConfigRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 批量删除高级高警配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 批量删除高级高警配置
+     * @param {BatchDeleteAdvancedAlarmConfigRequestBody} batchDeleteAdvancedAlarmConfigRequestBody BatchDeleteAdvancedAlarmConfigRequestBody
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public batchDeleteCnadAdvancedAlarmConfig(batchDeleteCnadAdvancedAlarmConfigRequest?: BatchDeleteCnadAdvancedAlarmConfigRequest): Promise<BatchDeleteCnadAdvancedAlarmConfigResponse> {
+        const options = ParamCreater().batchDeleteCnadAdvancedAlarmConfig(batchDeleteCnadAdvancedAlarmConfigRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 创建高级告警通知配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 创建高级告警通知配置
+     * @param {CreateAdvancedAlarmConfigRequestBody} createAdvancedAlarmConfigRequestBody 创建高级告警通知配置信息
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createAdvancedAlarmConfig(createAdvancedAlarmConfigRequest?: CreateAdvancedAlarmConfigRequest): Promise<CreateAdvancedAlarmConfigResponse> {
+        const options = ParamCreater().createAdvancedAlarmConfig(createAdvancedAlarmConfigRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 设置告警配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 设置高级告警配置
+     * @param {CreateAdvancedAlarmConfigRequestBody} createAdvancedAlarmConfigRequestBody AlarmBody object that needs to be added to the store
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createCnadAdvancedAlarmConfig(createCnadAdvancedAlarmConfigRequest?: CreateCnadAdvancedAlarmConfigRequest): Promise<CreateCnadAdvancedAlarmConfigResponse> {
+        const options = ParamCreater().createCnadAdvancedAlarmConfig(createCnadAdvancedAlarmConfigRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -160,6 +289,25 @@ export class AadClient {
     }
 
     /**
+     * 创建实例
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 创建实例
+     * @param {CreateInstanceRequestBody} createInstanceRequestBody 创建实例信息
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createInstance(createInstanceRequest?: CreateInstanceRequest): Promise<CreateInstanceResponse> {
+        const options = ParamCreater().createInstance(createInstanceRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 删除防护域名
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -171,6 +319,27 @@ export class AadClient {
      */
     public deleteDomain(deleteDomainRequest?: DeleteDomainRequest): Promise<DeleteDomainResponse> {
         const options = ParamCreater().deleteDomain(deleteDomainRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 删除频率控制规则。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 删除频率控制规则
+     * @param {string} policyId 规则id。
+     * @param {string} domainName 域名。
+     * @param {string} [overseasType] 实例类型。 - 0：大陆。 - 1：海外。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public deleteFrequencyControlRule(deleteFrequencyControlRuleRequest?: DeleteFrequencyControlRuleRequest): Promise<DeleteFrequencyControlRuleResponse> {
+        const options = ParamCreater().deleteFrequencyControlRule(deleteFrequencyControlRuleRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -291,7 +460,8 @@ export class AadClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询频率控制规则列表
-     * @param {string} domainName 域名
+     * @param {string} [domainName] 域名
+     * @param {1 | 0} [overseasType] 防护区域，默认0。 - 0：大陆。 - 1：海外。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -349,11 +519,12 @@ export class AadClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询回源ip列表
+     * @param {number} [overseasType] 防护区域，0-大陆，1-海外
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public listSourceIp(listSourceIpRequest?: ListSourceIpRequest): Promise<ListSourceIpResponse> {
-        const options = ParamCreater().listSourceIp();
+        const options = ParamCreater().listSourceIp(listSourceIpRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -510,6 +681,26 @@ export class AadClient {
      */
     public listWhiteBlackIpRule(listWhiteBlackIpRuleRequest?: ListWhiteBlackIpRuleRequest): Promise<ListWhiteBlackIpRuleResponse> {
         const options = ParamCreater().listWhiteBlackIpRule(listWhiteBlackIpRuleRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 查询高级告警通知配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询高级告警通知配置
+     * @param {number} [offset] 开始查询的偏移量，默认值：0
+     * @param {number} [limit] 每页显示的条目数量，默认值：100
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public showAdvancedAlarmConfig(showAdvancedAlarmConfigRequest?: ShowAdvancedAlarmConfigRequest): Promise<ShowAdvancedAlarmConfigResponse> {
+        const options = ParamCreater().showAdvancedAlarmConfig(showAdvancedAlarmConfigRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -697,6 +888,46 @@ export class AadClient {
     }
 
     /**
+     * 更新高级告警通知配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 更新高级告警通知配置
+     * @param {string} alarmId 告警通知配置ID。
+     * @param {UpdateAdvancedAlarmConfigRequestBody} updateAdvancedAlarmConfigRequestBody 更新高级告警通知配置信息
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateAdvancedAlarmConfig(updateAdvancedAlarmConfigRequest?: UpdateAdvancedAlarmConfigRequest): Promise<UpdateAdvancedAlarmConfigResponse> {
+        const options = ParamCreater().updateAdvancedAlarmConfig(updateAdvancedAlarmConfigRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 更新高级告警配置。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 更新高级告警配置
+     * @param {string} alarmId 告警配置id
+     * @param {UpdateAdvancedAlarmConfigRequestBody} updateAdvancedAlarmConfigRequestBody AlarmBody object that needs to be added to the store
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateCnadAdvancedAlarmConfig(updateCnadAdvancedAlarmConfigRequest?: UpdateCnadAdvancedAlarmConfigRequest): Promise<UpdateCnadAdvancedAlarmConfigResponse> {
+        const options = ParamCreater().updateCnadAdvancedAlarmConfig(updateCnadAdvancedAlarmConfigRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 修改域名配置
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -739,6 +970,48 @@ export class AadClient {
     }
 
     /**
+     * 修改频率控制规则。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 修改频率控制规则
+     * @param {string} policyId 规则id。
+     * @param {string} domainName 域名。
+     * @param {number} overseasType 防护区域。 - 0：大陆。 - 1：海外。
+     * @param {UpdateFrequencyControlRuleRequestBody} updateFrequencyControlRuleRequestBody UpdateFrequencyControlRuleRequestBody
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateFrequencyControlRule(updateFrequencyControlRuleRequest?: UpdateFrequencyControlRuleRequest): Promise<UpdateFrequencyControlRuleResponse> {
+        const options = ParamCreater().updateFrequencyControlRule(updateFrequencyControlRuleRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 修改实例名称
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 修改实例名称
+     * @param {string} instanceId 实例id
+     * @param {UpdateInstanceNameRequestBody} updateInstanceNameRequestBody 更新实例名称请求体
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateInstanceName(updateInstanceNameRequest?: UpdateInstanceNameRequest): Promise<UpdateInstanceNameResponse> {
+        const options = ParamCreater().updateInstanceName(updateInstanceNameRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 修改实例规格
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -760,6 +1033,62 @@ export class AadClient {
 
 export const ParamCreater = function () {
     return {
+    
+        /**
+         * 添加频率控制规则。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        addFrequencyControlRule(addFrequencyControlRuleRequest?: AddFrequencyControlRuleRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/aad/policies/waf/frequency-control-rule",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            let body: any;
+            
+            let domainName;
+            
+            let overseasType;
+
+            if (addFrequencyControlRuleRequest !== null && addFrequencyControlRuleRequest !== undefined) {
+                if (addFrequencyControlRuleRequest instanceof AddFrequencyControlRuleRequest) {
+                    domainName = addFrequencyControlRuleRequest.domainName;
+                    body = addFrequencyControlRuleRequest.body
+                    overseasType = addFrequencyControlRuleRequest.overseasType;
+                } else {
+                    domainName = addFrequencyControlRuleRequest['domain_name'];
+                    body = addFrequencyControlRuleRequest['body'];
+                    overseasType = addFrequencyControlRuleRequest['overseas_type'];
+                }
+            }
+
+        
+            if (domainName === null || domainName === undefined) {
+                throw new RequiredError('domainName','Required parameter domainName was null or undefined when calling addFrequencyControlRule.');
+            }
+            if (domainName !== null && domainName !== undefined) {
+                localVarQueryParameter['domain_name'] = domainName;
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (overseasType !== null && overseasType !== undefined) {
+                localVarQueryParameter['overseas_type'] = overseasType;
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
     
         /**
          * 防护策略web-cc黑白名单-创建黑白名单规则
@@ -797,6 +1126,158 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 批量删除高级告警通知配置。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        batchDeleteAdvancedAlarmConfig(batchDeleteAdvancedAlarmConfigRequest?: BatchDeleteAdvancedAlarmConfigRequest) {
+            const options = {
+                method: "POST",
+                url: "/v3/aad/alarms/batch-delete",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (batchDeleteAdvancedAlarmConfigRequest !== null && batchDeleteAdvancedAlarmConfigRequest !== undefined) {
+                if (batchDeleteAdvancedAlarmConfigRequest instanceof BatchDeleteAdvancedAlarmConfigRequest) {
+                    body = batchDeleteAdvancedAlarmConfigRequest.body
+                } else {
+                    body = batchDeleteAdvancedAlarmConfigRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 批量删除高级高警配置。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        batchDeleteCnadAdvancedAlarmConfig(batchDeleteCnadAdvancedAlarmConfigRequest?: BatchDeleteCnadAdvancedAlarmConfigRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/cnad/alarms/batch-delete",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (batchDeleteCnadAdvancedAlarmConfigRequest !== null && batchDeleteCnadAdvancedAlarmConfigRequest !== undefined) {
+                if (batchDeleteCnadAdvancedAlarmConfigRequest instanceof BatchDeleteCnadAdvancedAlarmConfigRequest) {
+                    body = batchDeleteCnadAdvancedAlarmConfigRequest.body
+                } else {
+                    body = batchDeleteCnadAdvancedAlarmConfigRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 创建高级告警通知配置。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        createAdvancedAlarmConfig(createAdvancedAlarmConfigRequest?: CreateAdvancedAlarmConfigRequest) {
+            const options = {
+                method: "POST",
+                url: "/v3/aad/alarms",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (createAdvancedAlarmConfigRequest !== null && createAdvancedAlarmConfigRequest !== undefined) {
+                if (createAdvancedAlarmConfigRequest instanceof CreateAdvancedAlarmConfigRequest) {
+                    body = createAdvancedAlarmConfigRequest.body
+                } else {
+                    body = createAdvancedAlarmConfigRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 设置告警配置。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        createCnadAdvancedAlarmConfig(createCnadAdvancedAlarmConfigRequest?: CreateCnadAdvancedAlarmConfigRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/cnad/alarm-config",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (createCnadAdvancedAlarmConfigRequest !== null && createCnadAdvancedAlarmConfigRequest !== undefined) {
+                if (createCnadAdvancedAlarmConfigRequest instanceof CreateCnadAdvancedAlarmConfigRequest) {
+                    body = createCnadAdvancedAlarmConfigRequest.body
+                } else {
+                    body = createCnadAdvancedAlarmConfigRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 创建防护域名
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -820,6 +1301,44 @@ export const ParamCreater = function () {
                     body = createDomainRequest.body
                 } else {
                     body = createDomainRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 创建实例
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        createInstance(createInstanceRequest?: CreateInstanceRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/aad/instance",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (createInstanceRequest !== null && createInstanceRequest !== undefined) {
+                if (createInstanceRequest instanceof CreateInstanceRequest) {
+                    body = createInstanceRequest.body
+                } else {
+                    body = createInstanceRequest['body'];
                 }
             }
 
@@ -868,6 +1387,61 @@ export const ParamCreater = function () {
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
             options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 删除频率控制规则。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        deleteFrequencyControlRule(deleteFrequencyControlRuleRequest?: DeleteFrequencyControlRuleRequest) {
+            const options = {
+                method: "DELETE",
+                url: "/v2/aad/policies/{policy_id}/waf/frequency-control-rule",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let policyId;
+            
+            let domainName;
+            
+            let overseasType;
+
+            if (deleteFrequencyControlRuleRequest !== null && deleteFrequencyControlRuleRequest !== undefined) {
+                if (deleteFrequencyControlRuleRequest instanceof DeleteFrequencyControlRuleRequest) {
+                    policyId = deleteFrequencyControlRuleRequest.policyId;
+                    domainName = deleteFrequencyControlRuleRequest.domainName;
+                    overseasType = deleteFrequencyControlRuleRequest.overseasType;
+                } else {
+                    policyId = deleteFrequencyControlRuleRequest['policy_id'];
+                    domainName = deleteFrequencyControlRuleRequest['domain_name'];
+                    overseasType = deleteFrequencyControlRuleRequest['overseas_type'];
+                }
+            }
+
+        
+            if (policyId === null || policyId === undefined) {
+            throw new RequiredError('policyId','Required parameter policyId was null or undefined when calling deleteFrequencyControlRule.');
+            }
+            if (domainName === null || domainName === undefined) {
+                throw new RequiredError('domainName','Required parameter domainName was null or undefined when calling deleteFrequencyControlRule.');
+            }
+            if (domainName !== null && domainName !== undefined) {
+                localVarQueryParameter['domain_name'] = domainName;
+            }
+            if (overseasType !== null && overseasType !== undefined) {
+                localVarQueryParameter['overseas_type'] = overseasType;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.pathParams = { 'policy_id': policyId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -1191,21 +1765,25 @@ export const ParamCreater = function () {
             const localVarQueryParameter = {} as any;
             
             let domainName;
+            
+            let overseasType;
 
             if (listFrequencyControlRuleRequest !== null && listFrequencyControlRuleRequest !== undefined) {
                 if (listFrequencyControlRuleRequest instanceof ListFrequencyControlRuleRequest) {
                     domainName = listFrequencyControlRuleRequest.domainName;
+                    overseasType = listFrequencyControlRuleRequest.overseasType;
                 } else {
                     domainName = listFrequencyControlRuleRequest['domain_name'];
+                    overseasType = listFrequencyControlRuleRequest['overseas_type'];
                 }
             }
 
         
-            if (domainName === null || domainName === undefined) {
-                throw new RequiredError('domainName','Required parameter domainName was null or undefined when calling listFrequencyControlRule.');
-            }
             if (domainName !== null && domainName !== undefined) {
                 localVarQueryParameter['domain_name'] = domainName;
+            }
+            if (overseasType !== null && overseasType !== undefined) {
+                localVarQueryParameter['overseas_type'] = overseasType;
             }
 
             options.queryParams = localVarQueryParameter;
@@ -1291,7 +1869,7 @@ export const ParamCreater = function () {
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
          */
-        listSourceIp() {
+        listSourceIp(listSourceIpRequest?: ListSourceIpRequest) {
             const options = {
                 method: "GET",
                 url: "/v2/aad/source-ip",
@@ -1301,8 +1879,24 @@ export const ParamCreater = function () {
                 headers: {}
             };
             const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let overseasType;
 
+            if (listSourceIpRequest !== null && listSourceIpRequest !== undefined) {
+                if (listSourceIpRequest instanceof ListSourceIpRequest) {
+                    overseasType = listSourceIpRequest.overseasType;
+                } else {
+                    overseasType = listSourceIpRequest['overseas_type'];
+                }
+            }
 
+        
+            if (overseasType !== null && overseasType !== undefined) {
+                localVarQueryParameter['overseas_type'] = overseasType;
+            }
+
+            options.queryParams = localVarQueryParameter;
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -1758,6 +2352,50 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 查询高级告警通知配置。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        showAdvancedAlarmConfig(showAdvancedAlarmConfigRequest?: ShowAdvancedAlarmConfigRequest) {
+            const options = {
+                method: "GET",
+                url: "/v3/aad/alarms",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let offset;
+            
+            let limit;
+
+            if (showAdvancedAlarmConfigRequest !== null && showAdvancedAlarmConfigRequest !== undefined) {
+                if (showAdvancedAlarmConfigRequest instanceof ShowAdvancedAlarmConfigRequest) {
+                    offset = showAdvancedAlarmConfigRequest.offset;
+                    limit = showAdvancedAlarmConfigRequest.limit;
+                } else {
+                    offset = showAdvancedAlarmConfigRequest['offset'];
+                    limit = showAdvancedAlarmConfigRequest['limit'];
+                }
+            }
+
+        
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 查询告警设置
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -2161,6 +2799,98 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 更新高级告警通知配置。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        updateAdvancedAlarmConfig(updateAdvancedAlarmConfigRequest?: UpdateAdvancedAlarmConfigRequest) {
+            const options = {
+                method: "PUT",
+                url: "/v3/aad/alarms/{alarm_id}",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let alarmId;
+
+            if (updateAdvancedAlarmConfigRequest !== null && updateAdvancedAlarmConfigRequest !== undefined) {
+                if (updateAdvancedAlarmConfigRequest instanceof UpdateAdvancedAlarmConfigRequest) {
+                    alarmId = updateAdvancedAlarmConfigRequest.alarmId;
+                    body = updateAdvancedAlarmConfigRequest.body
+                } else {
+                    alarmId = updateAdvancedAlarmConfigRequest['alarm_id'];
+                    body = updateAdvancedAlarmConfigRequest['body'];
+                }
+            }
+
+        
+            if (alarmId === null || alarmId === undefined) {
+            throw new RequiredError('alarmId','Required parameter alarmId was null or undefined when calling updateAdvancedAlarmConfig.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'alarm_id': alarmId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 更新高级告警配置。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        updateCnadAdvancedAlarmConfig(updateCnadAdvancedAlarmConfigRequest?: UpdateCnadAdvancedAlarmConfigRequest) {
+            const options = {
+                method: "PUT",
+                url: "/v2/cnad/alarms/{alarm_id}",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let alarmId;
+
+            if (updateCnadAdvancedAlarmConfigRequest !== null && updateCnadAdvancedAlarmConfigRequest !== undefined) {
+                if (updateCnadAdvancedAlarmConfigRequest instanceof UpdateCnadAdvancedAlarmConfigRequest) {
+                    alarmId = updateCnadAdvancedAlarmConfigRequest.alarmId;
+                    body = updateCnadAdvancedAlarmConfigRequest.body
+                } else {
+                    alarmId = updateCnadAdvancedAlarmConfigRequest['alarm_id'];
+                    body = updateCnadAdvancedAlarmConfigRequest['body'];
+                }
+            }
+
+        
+            if (alarmId === null || alarmId === undefined) {
+            throw new RequiredError('alarmId','Required parameter alarmId was null or undefined when calling updateCnadAdvancedAlarmConfig.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'alarm_id': alarmId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 修改域名配置
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -2262,6 +2992,119 @@ export const ParamCreater = function () {
 
             options.data = body !== undefined ? body : {};
             options.pathParams = { 'instance_id': instanceId,'rule_id': ruleId,'ip': ip, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 修改频率控制规则。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        updateFrequencyControlRule(updateFrequencyControlRuleRequest?: UpdateFrequencyControlRuleRequest) {
+            const options = {
+                method: "PUT",
+                url: "/v2/aad/policies/{policy_id}/waf/frequency-control-rule",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            let body: any;
+            
+            let policyId;
+            
+            let domainName;
+            
+            let overseasType;
+
+            if (updateFrequencyControlRuleRequest !== null && updateFrequencyControlRuleRequest !== undefined) {
+                if (updateFrequencyControlRuleRequest instanceof UpdateFrequencyControlRuleRequest) {
+                    policyId = updateFrequencyControlRuleRequest.policyId;
+                    domainName = updateFrequencyControlRuleRequest.domainName;
+                    overseasType = updateFrequencyControlRuleRequest.overseasType;
+                    body = updateFrequencyControlRuleRequest.body
+                } else {
+                    policyId = updateFrequencyControlRuleRequest['policy_id'];
+                    domainName = updateFrequencyControlRuleRequest['domain_name'];
+                    overseasType = updateFrequencyControlRuleRequest['overseas_type'];
+                    body = updateFrequencyControlRuleRequest['body'];
+                }
+            }
+
+        
+            if (policyId === null || policyId === undefined) {
+            throw new RequiredError('policyId','Required parameter policyId was null or undefined when calling updateFrequencyControlRule.');
+            }
+            if (domainName === null || domainName === undefined) {
+                throw new RequiredError('domainName','Required parameter domainName was null or undefined when calling updateFrequencyControlRule.');
+            }
+            if (domainName !== null && domainName !== undefined) {
+                localVarQueryParameter['domain_name'] = domainName;
+            }
+            if (overseasType === null || overseasType === undefined) {
+                throw new RequiredError('overseasType','Required parameter overseasType was null or undefined when calling updateFrequencyControlRule.');
+            }
+            if (overseasType !== null && overseasType !== undefined) {
+                localVarQueryParameter['overseas_type'] = overseasType;
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.queryParams = localVarQueryParameter;
+            options.pathParams = { 'policy_id': policyId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 修改实例名称
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        updateInstanceName(updateInstanceNameRequest?: UpdateInstanceNameRequest) {
+            const options = {
+                method: "PUT",
+                url: "/v2/aad/instances/{instance_id}/name",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let instanceId;
+
+            if (updateInstanceNameRequest !== null && updateInstanceNameRequest !== undefined) {
+                if (updateInstanceNameRequest instanceof UpdateInstanceNameRequest) {
+                    instanceId = updateInstanceNameRequest.instanceId;
+                    body = updateInstanceNameRequest.body
+                } else {
+                    instanceId = updateInstanceNameRequest['instance_id'];
+                    body = updateInstanceNameRequest['body'];
+                }
+            }
+
+        
+            if (instanceId === null || instanceId === undefined) {
+            throw new RequiredError('instanceId','Required parameter instanceId was null or undefined when calling updateInstanceName.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'instance_id': instanceId, };
             options.headers = localVarHeaderParameter;
             return options;
         },

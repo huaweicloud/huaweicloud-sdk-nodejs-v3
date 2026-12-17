@@ -100,8 +100,8 @@ export class InferFlavor {
     * @enum {string}
     */
 export enum InferFlavorArchEnum {
-    ARM64 = 'arm64',
-    X86_64 = 'X86_64'
+    X86_64 = 'x86_64',
+    AARCH64 = 'aarch64'
 }
 /**
     * @export

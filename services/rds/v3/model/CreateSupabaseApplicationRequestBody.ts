@@ -1,4 +1,5 @@
 import { SupabaseAppBasicConfig } from './SupabaseAppBasicConfig';
+import { SupabaseEipConfig } from './SupabaseEipConfig';
 import { SupabaseExistingInstanceRequest } from './SupabaseExistingInstanceRequest';
 import { SupabaseInstanceCreateRequest } from './SupabaseInstanceCreateRequest';
 import { SupabaseStorageComponentConfig } from './SupabaseStorageComponentConfig';
@@ -18,6 +19,7 @@ export class CreateSupabaseApplicationRequestBody {
     private 'manage_type'?: CreateSupabaseApplicationRequestBodyManageTypeEnum | string;
     private 'managed_instance'?: SupabaseInstanceCreateRequest;
     private 'existing_instance'?: SupabaseExistingInstanceRequest;
+    public eip?: SupabaseEipConfig;
     public constructor(name?: string, basicConfig?: SupabaseAppBasicConfig, version?: string, mode?: string, flavorRef?: string, availabilityZone?: string, password?: string, storageComponent?: SupabaseStorageComponentConfig) { 
         this['name'] = name;
         this['basic_config'] = basicConfig;
@@ -134,6 +136,10 @@ export class CreateSupabaseApplicationRequestBody {
     public get existingInstance(): SupabaseExistingInstanceRequest | undefined {
         return this['existing_instance'];
     }
+    public withEip(eip: SupabaseEipConfig): CreateSupabaseApplicationRequestBody {
+        this['eip'] = eip;
+        return this;
+    }
 }
 
 /**
@@ -141,7 +147,8 @@ export class CreateSupabaseApplicationRequestBody {
     * @enum {string}
     */
 export enum CreateSupabaseApplicationRequestBodyModeEnum {
-    SINGLE = 'Single'
+    SINGLE = 'Single',
+    HA = 'Ha'
 }
 /**
     * @export

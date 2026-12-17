@@ -10,6 +10,8 @@ export class ListAlarmRulesRequest {
     private 'resource_level'?: ListAlarmRulesRequestResourceLevelEnum | string;
     public offset?: number;
     public limit?: number;
+    private 'rule_type'?: ListAlarmRulesRequestRuleTypeEnum | string;
+    private 'resource_group_id'?: string;
     public constructor() { 
     }
     public withAlarmId(alarmId: string): ListAlarmRulesRequest {
@@ -78,6 +80,26 @@ export class ListAlarmRulesRequest {
         this['limit'] = limit;
         return this;
     }
+    public withRuleType(ruleType: ListAlarmRulesRequestRuleTypeEnum | string): ListAlarmRulesRequest {
+        this['rule_type'] = ruleType;
+        return this;
+    }
+    public set ruleType(ruleType: ListAlarmRulesRequestRuleTypeEnum | string  | undefined) {
+        this['rule_type'] = ruleType;
+    }
+    public get ruleType(): ListAlarmRulesRequestRuleTypeEnum | string | undefined {
+        return this['rule_type'];
+    }
+    public withResourceGroupId(resourceGroupId: string): ListAlarmRulesRequest {
+        this['resource_group_id'] = resourceGroupId;
+        return this;
+    }
+    public set resourceGroupId(resourceGroupId: string  | undefined) {
+        this['resource_group_id'] = resourceGroupId;
+    }
+    public get resourceGroupId(): string | undefined {
+        return this['resource_group_id'];
+    }
 }
 
 /**
@@ -87,4 +109,15 @@ export class ListAlarmRulesRequest {
 export enum ListAlarmRulesRequestResourceLevelEnum {
     PRODUCT = 'product',
     DIMENSION = 'dimension'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum ListAlarmRulesRequestRuleTypeEnum {
+    METRIC = 'metric',
+    EVENT = 'event',
+    AVAILABILITY = 'availability',
+    WAN = 'wan',
+    WEBSITE = 'website'
 }

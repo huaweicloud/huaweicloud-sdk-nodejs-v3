@@ -5,6 +5,7 @@ export class ImageInfoResponse {
     public source?: string;
     private 'swr_path'?: string;
     public category?: string;
+    private 'os_warm_up_name'?: string;
     public constructor(id?: string, source?: string, swrPath?: string) { 
         this['id'] = id;
         this['source'] = source;
@@ -31,5 +32,15 @@ export class ImageInfoResponse {
     public withCategory(category: string): ImageInfoResponse {
         this['category'] = category;
         return this;
+    }
+    public withOsWarmUpName(osWarmUpName: string): ImageInfoResponse {
+        this['os_warm_up_name'] = osWarmUpName;
+        return this;
+    }
+    public set osWarmUpName(osWarmUpName: string  | undefined) {
+        this['os_warm_up_name'] = osWarmUpName;
+    }
+    public get osWarmUpName(): string | undefined {
+        return this['os_warm_up_name'];
     }
 }

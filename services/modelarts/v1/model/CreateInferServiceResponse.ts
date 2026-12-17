@@ -20,8 +20,8 @@ export class CreateInferServiceResponse extends SdkResponse {
     public tags?: Array<TagsResponse>;
     private 'deploy_timeout_minutes'?: number;
     public schedule?: Array<ScheduleConfigResponse>;
-    private 'create_at'?: string;
-    private 'update_at'?: string;
+    private 'create_at'?: number;
+    private 'update_at'?: number;
     private 'task_type'?: string;
     public provider?: string;
     private 'frozen_infos'?: Array<FrozenInfo>;
@@ -116,24 +116,24 @@ export class CreateInferServiceResponse extends SdkResponse {
         this['schedule'] = schedule;
         return this;
     }
-    public withCreateAt(createAt: string): CreateInferServiceResponse {
+    public withCreateAt(createAt: number): CreateInferServiceResponse {
         this['create_at'] = createAt;
         return this;
     }
-    public set createAt(createAt: string  | undefined) {
+    public set createAt(createAt: number  | undefined) {
         this['create_at'] = createAt;
     }
-    public get createAt(): string | undefined {
+    public get createAt(): number | undefined {
         return this['create_at'];
     }
-    public withUpdateAt(updateAt: string): CreateInferServiceResponse {
+    public withUpdateAt(updateAt: number): CreateInferServiceResponse {
         this['update_at'] = updateAt;
         return this;
     }
-    public set updateAt(updateAt: string  | undefined) {
+    public set updateAt(updateAt: number  | undefined) {
         this['update_at'] = updateAt;
     }
-    public get updateAt(): string | undefined {
+    public get updateAt(): number | undefined {
         return this['update_at'];
     }
     public withTaskType(taskType: string): CreateInferServiceResponse {

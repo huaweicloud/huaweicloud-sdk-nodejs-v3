@@ -9,6 +9,7 @@ export class ServicePodResponse {
     public status?: string;
     private 'update_time'?: number;
     private 'pod_role_name'?: string;
+    private 'pod_ip'?: string;
     public constructor() { 
     }
     public withPodId(podId: string): ServicePodResponse {
@@ -84,5 +85,15 @@ export class ServicePodResponse {
     }
     public get podRoleName(): string | undefined {
         return this['pod_role_name'];
+    }
+    public withPodIp(podIp: string): ServicePodResponse {
+        this['pod_ip'] = podIp;
+        return this;
+    }
+    public set podIp(podIp: string  | undefined) {
+        this['pod_ip'] = podIp;
+    }
+    public get podIp(): string | undefined {
+        return this['pod_ip'];
     }
 }

@@ -8,6 +8,7 @@ export class ListEventsResponse extends SdkResponse {
     public kind?: string;
     public metadata?: EventListMeta;
     public items?: Array<EventModel>;
+    public total?: number;
     public constructor() { 
         super();
     }
@@ -25,6 +26,10 @@ export class ListEventsResponse extends SdkResponse {
     }
     public withItems(items: Array<EventModel>): ListEventsResponse {
         this['items'] = items;
+        return this;
+    }
+    public withTotal(total: number): ListEventsResponse {
+        this['total'] = total;
         return this;
     }
 }

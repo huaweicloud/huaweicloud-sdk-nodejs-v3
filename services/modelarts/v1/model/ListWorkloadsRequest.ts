@@ -4,6 +4,7 @@ export class ListWorkloadsRequest {
     private 'pool_name'?: string;
     public hostip?: Array<string>;
     public type?: string;
+    public userName?: string;
     public status?: string;
     public sort?: string;
     public ascend?: boolean;
@@ -28,6 +29,10 @@ export class ListWorkloadsRequest {
     }
     public withType(type: string): ListWorkloadsRequest {
         this['type'] = type;
+        return this;
+    }
+    public withUserName(userName: string): ListWorkloadsRequest {
+        this['userName'] = userName;
         return this;
     }
     public withStatus(status: string): ListWorkloadsRequest {

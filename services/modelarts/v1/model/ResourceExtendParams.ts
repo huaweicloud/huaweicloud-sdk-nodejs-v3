@@ -9,6 +9,7 @@ export class ResourceExtendParams {
     public tagPolicyOnExistingNodes?: string;
     private 'XParameterPlaneSubnet'?: string;
     public nodePoolName?: string;
+    public hyperinstanceGroup?: string;
     public constructor() { 
     }
     public withDockerBaseSize(dockerBaseSize: string): ResourceExtendParams {
@@ -47,6 +48,10 @@ export class ResourceExtendParams {
     }
     public withNodePoolName(nodePoolName: string): ResourceExtendParams {
         this['nodePoolName'] = nodePoolName;
+        return this;
+    }
+    public withHyperinstanceGroup(hyperinstanceGroup: string): ResourceExtendParams {
+        this['hyperinstanceGroup'] = hyperinstanceGroup;
         return this;
     }
 }

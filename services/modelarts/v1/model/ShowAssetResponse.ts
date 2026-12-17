@@ -16,7 +16,7 @@ export class ShowAssetResponse extends SdkResponse {
     private 'asset_code'?: string;
     private 'asset_version'?: string;
     public tags?: { [key: string]: Array<string>; };
-    private 'support_actions'?: object;
+    private 'support_actions'?: Array<string>;
     private 'asset_location'?: string;
     public actions?: Array<AssetActionRsp>;
     public status?: ShowAssetResponseStatusEnum | string;
@@ -152,14 +152,14 @@ export class ShowAssetResponse extends SdkResponse {
         this['tags'] = tags;
         return this;
     }
-    public withSupportActions(supportActions: object): ShowAssetResponse {
+    public withSupportActions(supportActions: Array<string>): ShowAssetResponse {
         this['support_actions'] = supportActions;
         return this;
     }
-    public set supportActions(supportActions: object  | undefined) {
+    public set supportActions(supportActions: Array<string>  | undefined) {
         this['support_actions'] = supportActions;
     }
-    public get supportActions(): object | undefined {
+    public get supportActions(): Array<string> | undefined {
         return this['support_actions'];
     }
     public withAssetLocation(assetLocation: string): ShowAssetResponse {

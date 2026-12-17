@@ -6,6 +6,7 @@ import { SdkResponse } from "@huaweicloud/huaweicloud-sdk-core/SdkResponse";
 export class ShowSupabaseApplicationResponse extends SdkResponse {
     public id?: string;
     public name?: string;
+    public mode?: ShowSupabaseApplicationResponseModeEnum | string;
     public status?: string;
     private 'enable_ssl'?: boolean;
     private 'cert_id'?: string;
@@ -22,6 +23,10 @@ export class ShowSupabaseApplicationResponse extends SdkResponse {
     }
     public withName(name: string): ShowSupabaseApplicationResponse {
         this['name'] = name;
+        return this;
+    }
+    public withMode(mode: ShowSupabaseApplicationResponseModeEnum | string): ShowSupabaseApplicationResponse {
+        this['mode'] = mode;
         return this;
     }
     public withStatus(status: string): ShowSupabaseApplicationResponse {
@@ -88,4 +93,13 @@ export class ShowSupabaseApplicationResponse extends SdkResponse {
     public get updatedTime(): number | undefined {
         return this['updated_time'];
     }
+}
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum ShowSupabaseApplicationResponseModeEnum {
+    SINGLE = 'Single',
+    HA = 'Ha'
 }

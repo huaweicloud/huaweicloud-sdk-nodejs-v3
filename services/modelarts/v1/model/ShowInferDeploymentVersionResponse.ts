@@ -1,4 +1,4 @@
-import { AdvancedConfig } from './AdvancedConfig';
+import { AdvancedConfigResponse } from './AdvancedConfigResponse';
 import { DeploymentTaskLimit } from './DeploymentTaskLimit';
 import { FrozenInfo } from './FrozenInfo';
 import { GroupModel } from './GroupModel';
@@ -30,7 +30,7 @@ export class ShowInferDeploymentVersionResponse extends SdkResponse {
     private 'schedule_strategy'?: string;
     private 'unit_configs'?: Array<UnitConfig>;
     public model?: GroupModel;
-    private 'advanced_config'?: AdvancedConfig;
+    private 'advanced_config'?: AdvancedConfigResponse;
     private 'mirror_traffic_enable'?: boolean;
     private 'mirror_traffic_weight'?: number;
     private 'user_name'?: string;
@@ -38,8 +38,10 @@ export class ShowInferDeploymentVersionResponse extends SdkResponse {
     private 'last_used_time'?: Date;
     private 'deployment_task_limit'?: DeploymentTaskLimit;
     private 'frozen_infos'?: Array<FrozenInfo>;
-    private 'create_at'?: Date;
-    private 'update_at'?: Date;
+    private 'create_at'?: number;
+    private 'update_at'?: number;
+    private 'async_scheduling'?: boolean;
+    private 'scheduler_order'?: string;
     public constructor() { 
         super();
     }
@@ -213,14 +215,14 @@ export class ShowInferDeploymentVersionResponse extends SdkResponse {
         this['model'] = model;
         return this;
     }
-    public withAdvancedConfig(advancedConfig: AdvancedConfig): ShowInferDeploymentVersionResponse {
+    public withAdvancedConfig(advancedConfig: AdvancedConfigResponse): ShowInferDeploymentVersionResponse {
         this['advanced_config'] = advancedConfig;
         return this;
     }
-    public set advancedConfig(advancedConfig: AdvancedConfig  | undefined) {
+    public set advancedConfig(advancedConfig: AdvancedConfigResponse  | undefined) {
         this['advanced_config'] = advancedConfig;
     }
-    public get advancedConfig(): AdvancedConfig | undefined {
+    public get advancedConfig(): AdvancedConfigResponse | undefined {
         return this['advanced_config'];
     }
     public withMirrorTrafficEnable(mirrorTrafficEnable: boolean): ShowInferDeploymentVersionResponse {
@@ -293,24 +295,44 @@ export class ShowInferDeploymentVersionResponse extends SdkResponse {
     public get frozenInfos(): Array<FrozenInfo> | undefined {
         return this['frozen_infos'];
     }
-    public withCreateAt(createAt: Date): ShowInferDeploymentVersionResponse {
+    public withCreateAt(createAt: number): ShowInferDeploymentVersionResponse {
         this['create_at'] = createAt;
         return this;
     }
-    public set createAt(createAt: Date  | undefined) {
+    public set createAt(createAt: number  | undefined) {
         this['create_at'] = createAt;
     }
-    public get createAt(): Date | undefined {
+    public get createAt(): number | undefined {
         return this['create_at'];
     }
-    public withUpdateAt(updateAt: Date): ShowInferDeploymentVersionResponse {
+    public withUpdateAt(updateAt: number): ShowInferDeploymentVersionResponse {
         this['update_at'] = updateAt;
         return this;
     }
-    public set updateAt(updateAt: Date  | undefined) {
+    public set updateAt(updateAt: number  | undefined) {
         this['update_at'] = updateAt;
     }
-    public get updateAt(): Date | undefined {
+    public get updateAt(): number | undefined {
         return this['update_at'];
+    }
+    public withAsyncScheduling(asyncScheduling: boolean): ShowInferDeploymentVersionResponse {
+        this['async_scheduling'] = asyncScheduling;
+        return this;
+    }
+    public set asyncScheduling(asyncScheduling: boolean  | undefined) {
+        this['async_scheduling'] = asyncScheduling;
+    }
+    public get asyncScheduling(): boolean | undefined {
+        return this['async_scheduling'];
+    }
+    public withSchedulerOrder(schedulerOrder: string): ShowInferDeploymentVersionResponse {
+        this['scheduler_order'] = schedulerOrder;
+        return this;
+    }
+    public set schedulerOrder(schedulerOrder: string  | undefined) {
+        this['scheduler_order'] = schedulerOrder;
+    }
+    public get schedulerOrder(): string | undefined {
+        return this['scheduler_order'];
     }
 }

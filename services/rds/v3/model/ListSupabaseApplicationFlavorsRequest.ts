@@ -72,5 +72,6 @@ export enum ListSupabaseApplicationFlavorsRequestXLanguageEnum {
     * @enum {string}
     */
 export enum ListSupabaseApplicationFlavorsRequestModeEnum {
-    SINGLE = 'Single'
+    SINGLE = 'Single',
+    HA = 'Ha'
 }

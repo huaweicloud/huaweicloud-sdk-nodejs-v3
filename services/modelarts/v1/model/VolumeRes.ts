@@ -12,6 +12,7 @@ export class VolumeRes {
     private 'evs_sku_code'?: string;
     public uri?: string;
     private 'mount_type'?: string;
+    private 'mount_options'?: Array<string>;
     public constructor() { 
     }
     public withCapacity(capacity: number): VolumeRes {
@@ -87,6 +88,16 @@ export class VolumeRes {
     }
     public get mountType(): string | undefined {
         return this['mount_type'];
+    }
+    public withMountOptions(mountOptions: Array<string>): VolumeRes {
+        this['mount_options'] = mountOptions;
+        return this;
+    }
+    public set mountOptions(mountOptions: Array<string>  | undefined) {
+        this['mount_options'] = mountOptions;
+    }
+    public get mountOptions(): Array<string> | undefined {
+        return this['mount_options'];
     }
 }
 

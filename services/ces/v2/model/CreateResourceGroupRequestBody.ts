@@ -1,6 +1,7 @@
 import { CombRelation } from './CombRelation';
 import { EnterpriseProjectIdAndTags } from './EnterpriseProjectIdAndTags';
 import { Instance } from './Instance';
+import { NotificationDetail } from './NotificationDetail';
 import { ProductResource } from './ProductResource';
 import { Resource } from './Resource';
 import { ResourceGroupTagRelation } from './ResourceGroupTagRelation';
@@ -20,6 +21,7 @@ export class CreateResourceGroupRequestBody {
     private 'product_names'?: string;
     private 'resource_level'?: CreateResourceGroupRequestBodyResourceLevelEnum | string;
     private 'comb_relation'?: CombRelation;
+    private 'notification_detail'?: NotificationDetail;
     public constructor(groupName?: string) { 
         this['group_name'] = groupName;
     }
@@ -122,6 +124,16 @@ export class CreateResourceGroupRequestBody {
     }
     public get combRelation(): CombRelation | undefined {
         return this['comb_relation'];
+    }
+    public withNotificationDetail(notificationDetail: NotificationDetail): CreateResourceGroupRequestBody {
+        this['notification_detail'] = notificationDetail;
+        return this;
+    }
+    public set notificationDetail(notificationDetail: NotificationDetail  | undefined) {
+        this['notification_detail'] = notificationDetail;
+    }
+    public get notificationDetail(): NotificationDetail | undefined {
+        return this['notification_detail'];
     }
 }
 

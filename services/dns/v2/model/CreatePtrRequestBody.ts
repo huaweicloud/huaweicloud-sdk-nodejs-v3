@@ -1,5 +1,5 @@
 import { PublicIpReq } from './PublicIpReq';
-import { Tag } from './Tag';
+import { TagReq } from './TagReq';
 
 
 export class CreatePtrRequestBody {
@@ -7,7 +7,7 @@ export class CreatePtrRequestBody {
     public ptrdnames?: Array<string>;
     public description?: string;
     public ttl?: number;
-    public tags?: Array<Tag>;
+    public tags?: Array<TagReq>;
     private 'enterprise_project_id'?: string;
     public constructor(ptrdnames?: Array<string>) { 
         this['ptrdnames'] = ptrdnames;
@@ -28,7 +28,7 @@ export class CreatePtrRequestBody {
         this['ttl'] = ttl;
         return this;
     }
-    public withTags(tags: Array<Tag>): CreatePtrRequestBody {
+    public withTags(tags: Array<TagReq>): CreatePtrRequestBody {
         this['tags'] = tags;
         return this;
     }

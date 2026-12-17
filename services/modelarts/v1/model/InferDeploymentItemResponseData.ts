@@ -9,7 +9,7 @@ export class InferDeploymentItemResponseData {
     public status?: string;
     private 'lts_state'?: string;
     private 'mirror_traffic_enable'?: boolean;
-    private 'mirror_traffic_weight'?: string;
+    private 'mirror_traffic_weight'?: number;
     public weight?: number;
     private 'traffic_ratio'?: string;
     private 'pool_id'?: string;
@@ -18,6 +18,8 @@ export class InferDeploymentItemResponseData {
     private 'create_at'?: number;
     private 'update_at'?: number;
     private 'frozen_infos'?: Array<FrozenInfo>;
+    private 'async_scheduling'?: boolean;
+    private 'scheduler_order'?: string;
     public constructor() { 
     }
     public withId(id: string): InferDeploymentItemResponseData {
@@ -72,14 +74,14 @@ export class InferDeploymentItemResponseData {
     public get mirrorTrafficEnable(): boolean | undefined {
         return this['mirror_traffic_enable'];
     }
-    public withMirrorTrafficWeight(mirrorTrafficWeight: string): InferDeploymentItemResponseData {
+    public withMirrorTrafficWeight(mirrorTrafficWeight: number): InferDeploymentItemResponseData {
         this['mirror_traffic_weight'] = mirrorTrafficWeight;
         return this;
     }
-    public set mirrorTrafficWeight(mirrorTrafficWeight: string  | undefined) {
+    public set mirrorTrafficWeight(mirrorTrafficWeight: number  | undefined) {
         this['mirror_traffic_weight'] = mirrorTrafficWeight;
     }
-    public get mirrorTrafficWeight(): string | undefined {
+    public get mirrorTrafficWeight(): number | undefined {
         return this['mirror_traffic_weight'];
     }
     public withWeight(weight: number): InferDeploymentItemResponseData {
@@ -149,5 +151,25 @@ export class InferDeploymentItemResponseData {
     }
     public get frozenInfos(): Array<FrozenInfo> | undefined {
         return this['frozen_infos'];
+    }
+    public withAsyncScheduling(asyncScheduling: boolean): InferDeploymentItemResponseData {
+        this['async_scheduling'] = asyncScheduling;
+        return this;
+    }
+    public set asyncScheduling(asyncScheduling: boolean  | undefined) {
+        this['async_scheduling'] = asyncScheduling;
+    }
+    public get asyncScheduling(): boolean | undefined {
+        return this['async_scheduling'];
+    }
+    public withSchedulerOrder(schedulerOrder: string): InferDeploymentItemResponseData {
+        this['scheduler_order'] = schedulerOrder;
+        return this;
+    }
+    public set schedulerOrder(schedulerOrder: string  | undefined) {
+        this['scheduler_order'] = schedulerOrder;
+    }
+    public get schedulerOrder(): string | undefined {
+        return this['scheduler_order'];
     }
 }

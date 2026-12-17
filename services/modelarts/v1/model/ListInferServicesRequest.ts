@@ -15,6 +15,11 @@ export class ListInferServicesRequest {
     public tags?: string;
     private 'asset_id'?: string;
     private 'node_ip'?: string;
+    private 'os_warm_up_task_name'?: string;
+    private 'service_access_type'?: string;
+    private 'task_type'?: string;
+    private 'user_id'?: string;
+    private 'deploy_status'?: string;
     private 'sort_dir'?: string;
     public limit?: number;
     public offset?: number;
@@ -123,6 +128,56 @@ export class ListInferServicesRequest {
     }
     public get nodeIp(): string | undefined {
         return this['node_ip'];
+    }
+    public withOsWarmUpTaskName(osWarmUpTaskName: string): ListInferServicesRequest {
+        this['os_warm_up_task_name'] = osWarmUpTaskName;
+        return this;
+    }
+    public set osWarmUpTaskName(osWarmUpTaskName: string  | undefined) {
+        this['os_warm_up_task_name'] = osWarmUpTaskName;
+    }
+    public get osWarmUpTaskName(): string | undefined {
+        return this['os_warm_up_task_name'];
+    }
+    public withServiceAccessType(serviceAccessType: string): ListInferServicesRequest {
+        this['service_access_type'] = serviceAccessType;
+        return this;
+    }
+    public set serviceAccessType(serviceAccessType: string  | undefined) {
+        this['service_access_type'] = serviceAccessType;
+    }
+    public get serviceAccessType(): string | undefined {
+        return this['service_access_type'];
+    }
+    public withTaskType(taskType: string): ListInferServicesRequest {
+        this['task_type'] = taskType;
+        return this;
+    }
+    public set taskType(taskType: string  | undefined) {
+        this['task_type'] = taskType;
+    }
+    public get taskType(): string | undefined {
+        return this['task_type'];
+    }
+    public withUserId(userId: string): ListInferServicesRequest {
+        this['user_id'] = userId;
+        return this;
+    }
+    public set userId(userId: string  | undefined) {
+        this['user_id'] = userId;
+    }
+    public get userId(): string | undefined {
+        return this['user_id'];
+    }
+    public withDeployStatus(deployStatus: string): ListInferServicesRequest {
+        this['deploy_status'] = deployStatus;
+        return this;
+    }
+    public set deployStatus(deployStatus: string  | undefined) {
+        this['deploy_status'] = deployStatus;
+    }
+    public get deployStatus(): string | undefined {
+        return this['deploy_status'];
     }
     public withSortDir(sortDir: string): ListInferServicesRequest {
         this['sort_dir'] = sortDir;

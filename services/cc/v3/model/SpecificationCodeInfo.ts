@@ -7,7 +7,7 @@ export class SpecificationCodeInfo {
     private 'spec_code'?: string;
     private 'billing_mode'?: BillingModeEnum;
     private 'max_bandwidth'?: number;
-    private 'mim_bandwidth'?: number;
+    private 'min_bandwidth'?: number;
     public constructor(specCode?: string, billingMode?: BillingModeEnum) { 
         this['spec_code'] = specCode;
         this['billing_mode'] = billingMode;
@@ -42,14 +42,14 @@ export class SpecificationCodeInfo {
     public get maxBandwidth(): number | undefined {
         return this['max_bandwidth'];
     }
-    public withMimBandwidth(mimBandwidth: number): SpecificationCodeInfo {
-        this['mim_bandwidth'] = mimBandwidth;
+    public withMinBandwidth(minBandwidth: number): SpecificationCodeInfo {
+        this['min_bandwidth'] = minBandwidth;
         return this;
     }
-    public set mimBandwidth(mimBandwidth: number  | undefined) {
-        this['mim_bandwidth'] = mimBandwidth;
+    public set minBandwidth(minBandwidth: number  | undefined) {
+        this['min_bandwidth'] = minBandwidth;
     }
-    public get mimBandwidth(): number | undefined {
-        return this['mim_bandwidth'];
+    public get minBandwidth(): number | undefined {
+        return this['min_bandwidth'];
     }
 }

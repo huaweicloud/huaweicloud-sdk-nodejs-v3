@@ -17,11 +17,10 @@ export class UpdateAlarmTemplatePolicies {
     public count?: number;
     private 'suppress_duration'?: SuppressDuration;
     private 'alarm_level'?: number;
-    public constructor(namespace?: string, metricName?: string, period?: Period, filter?: string, comparisonOperator?: string, count?: number) { 
+    public constructor(namespace?: string, metricName?: string, period?: Period, comparisonOperator?: string, count?: number) { 
         this['namespace'] = namespace;
         this['metric_name'] = metricName;
         this['period'] = period;
-        this['filter'] = filter;
         this['comparison_operator'] = comparisonOperator;
         this['count'] = count;
     }

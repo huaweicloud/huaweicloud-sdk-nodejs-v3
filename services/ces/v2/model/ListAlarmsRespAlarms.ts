@@ -1,6 +1,7 @@
-import { AlarmType } from './AlarmType';
-import { Notification } from './Notification';
-import { OneClickAlarmPolicy } from './OneClickAlarmPolicy';
+import { AlarmTypeResp } from './AlarmTypeResp';
+import { NoDataProcessingMode } from './NoDataProcessingMode';
+import { NotificationResp } from './NotificationResp';
+import { OneClickAlarmPolicyResp } from './OneClickAlarmPolicyResp';
 import { ResourcesInListResp } from './ResourcesInListResp';
 
 
@@ -9,13 +10,15 @@ export class ListAlarmsRespAlarms {
     public name?: string;
     public description?: string;
     public namespace?: string;
-    public policies?: Array<OneClickAlarmPolicy>;
+    public policies?: Array<OneClickAlarmPolicyResp>;
     public resources?: Array<ResourcesInListResp>;
-    public type?: AlarmType;
+    public type?: AlarmTypeResp;
     public enabled?: boolean;
+    private 'ignore_insufficient_data'?: boolean;
+    private 'no_data_processing_mode'?: NoDataProcessingMode;
     private 'notification_enabled'?: boolean;
-    private 'alarm_notifications'?: Array<Notification>;
-    private 'ok_notifications'?: Array<Notification>;
+    private 'alarm_notifications'?: Array<NotificationResp>;
+    private 'ok_notifications'?: Array<NotificationResp>;
     private 'notification_begin_time'?: string;
     private 'notification_end_time'?: string;
     private 'effective_timezone'?: string;
@@ -45,7 +48,7 @@ export class ListAlarmsRespAlarms {
         this['namespace'] = namespace;
         return this;
     }
-    public withPolicies(policies: Array<OneClickAlarmPolicy>): ListAlarmsRespAlarms {
+    public withPolicies(policies: Array<OneClickAlarmPolicyResp>): ListAlarmsRespAlarms {
         this['policies'] = policies;
         return this;
     }
@@ -53,13 +56,33 @@ export class ListAlarmsRespAlarms {
         this['resources'] = resources;
         return this;
     }
-    public withType(type: AlarmType): ListAlarmsRespAlarms {
+    public withType(type: AlarmTypeResp): ListAlarmsRespAlarms {
         this['type'] = type;
         return this;
     }
     public withEnabled(enabled: boolean): ListAlarmsRespAlarms {
         this['enabled'] = enabled;
         return this;
+    }
+    public withIgnoreInsufficientData(ignoreInsufficientData: boolean): ListAlarmsRespAlarms {
+        this['ignore_insufficient_data'] = ignoreInsufficientData;
+        return this;
+    }
+    public set ignoreInsufficientData(ignoreInsufficientData: boolean  | undefined) {
+        this['ignore_insufficient_data'] = ignoreInsufficientData;
+    }
+    public get ignoreInsufficientData(): boolean | undefined {
+        return this['ignore_insufficient_data'];
+    }
+    public withNoDataProcessingMode(noDataProcessingMode: NoDataProcessingMode): ListAlarmsRespAlarms {
+        this['no_data_processing_mode'] = noDataProcessingMode;
+        return this;
+    }
+    public set noDataProcessingMode(noDataProcessingMode: NoDataProcessingMode  | undefined) {
+        this['no_data_processing_mode'] = noDataProcessingMode;
+    }
+    public get noDataProcessingMode(): NoDataProcessingMode | undefined {
+        return this['no_data_processing_mode'];
     }
     public withNotificationEnabled(notificationEnabled: boolean): ListAlarmsRespAlarms {
         this['notification_enabled'] = notificationEnabled;
@@ -71,24 +94,24 @@ export class ListAlarmsRespAlarms {
     public get notificationEnabled(): boolean | undefined {
         return this['notification_enabled'];
     }
-    public withAlarmNotifications(alarmNotifications: Array<Notification>): ListAlarmsRespAlarms {
+    public withAlarmNotifications(alarmNotifications: Array<NotificationResp>): ListAlarmsRespAlarms {
         this['alarm_notifications'] = alarmNotifications;
         return this;
     }
-    public set alarmNotifications(alarmNotifications: Array<Notification>  | undefined) {
+    public set alarmNotifications(alarmNotifications: Array<NotificationResp>  | undefined) {
         this['alarm_notifications'] = alarmNotifications;
     }
-    public get alarmNotifications(): Array<Notification> | undefined {
+    public get alarmNotifications(): Array<NotificationResp> | undefined {
         return this['alarm_notifications'];
     }
-    public withOkNotifications(okNotifications: Array<Notification>): ListAlarmsRespAlarms {
+    public withOkNotifications(okNotifications: Array<NotificationResp>): ListAlarmsRespAlarms {
         this['ok_notifications'] = okNotifications;
         return this;
     }
-    public set okNotifications(okNotifications: Array<Notification>  | undefined) {
+    public set okNotifications(okNotifications: Array<NotificationResp>  | undefined) {
         this['ok_notifications'] = okNotifications;
     }
-    public get okNotifications(): Array<Notification> | undefined {
+    public get okNotifications(): Array<NotificationResp> | undefined {
         return this['ok_notifications'];
     }
     public withNotificationBeginTime(notificationBeginTime: string): ListAlarmsRespAlarms {

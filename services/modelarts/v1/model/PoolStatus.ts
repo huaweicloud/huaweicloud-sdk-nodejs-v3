@@ -1,3 +1,4 @@
+import { NodeFragmentation } from './NodeFragmentation';
 import { PoolStatusClusters } from './PoolStatusClusters';
 import { PoolStatusDriver } from './PoolStatusDriver';
 import { PoolStatusResources } from './PoolStatusResources';
@@ -13,6 +14,8 @@ export class PoolStatus {
     public parent?: string;
     public root?: string;
     public clusters?: PoolStatusClusters;
+    public nodeFragmentation?: NodeFragmentation;
+    public nodePoolFragmentation?: Array<NodeFragmentation>;
     public constructor(phase?: string) { 
         this['phase'] = phase;
     }
@@ -46,6 +49,14 @@ export class PoolStatus {
     }
     public withClusters(clusters: PoolStatusClusters): PoolStatus {
         this['clusters'] = clusters;
+        return this;
+    }
+    public withNodeFragmentation(nodeFragmentation: NodeFragmentation): PoolStatus {
+        this['nodeFragmentation'] = nodeFragmentation;
+        return this;
+    }
+    public withNodePoolFragmentation(nodePoolFragmentation: Array<NodeFragmentation>): PoolStatus {
+        this['nodePoolFragmentation'] = nodePoolFragmentation;
         return this;
     }
 }

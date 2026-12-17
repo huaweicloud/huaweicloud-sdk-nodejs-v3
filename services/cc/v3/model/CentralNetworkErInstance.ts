@@ -1,4 +1,6 @@
 import { Asn } from './Asn';
+import { CentralNetworkErInstanceState } from './CentralNetworkErInstanceState';
+import { CentralNetworkErInstanceStateEnum } from './CentralNetworkErInstanceStateEnum';
 import { EnterpriseRouterId } from './EnterpriseRouterId';
 import { ProjectId } from './ProjectId';
 import { RegionId } from './RegionId';
@@ -13,13 +15,15 @@ export class CentralNetworkErInstance {
     private 'region_id'?: string;
     public asn?: number;
     private 'site_code'?: string;
-    public constructor(id?: string, enterpriseRouterId?: string, projectId?: string, regionId?: string, asn?: number, siteCode?: string) { 
+    public state?: CentralNetworkErInstanceStateEnum;
+    public constructor(id?: string, enterpriseRouterId?: string, projectId?: string, regionId?: string, asn?: number, siteCode?: string, state?: CentralNetworkErInstanceStateEnum) { 
         this['id'] = id;
         this['enterprise_router_id'] = enterpriseRouterId;
         this['project_id'] = projectId;
         this['region_id'] = regionId;
         this['asn'] = asn;
         this['site_code'] = siteCode;
+        this['state'] = state;
     }
     public withId(id: string): CentralNetworkErInstance {
         this['id'] = id;
@@ -68,5 +72,9 @@ export class CentralNetworkErInstance {
     }
     public get siteCode(): string | undefined {
         return this['site_code'];
+    }
+    public withState(state: CentralNetworkErInstanceStateEnum): CentralNetworkErInstance {
+        this['state'] = state;
+        return this;
     }
 }

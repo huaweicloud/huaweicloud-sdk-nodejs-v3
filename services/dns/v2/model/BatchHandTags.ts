@@ -1,14 +1,14 @@
-import { Tag } from './Tag';
+import { TagReq } from './TagReq';
 
 
 export class BatchHandTags {
-    public tags?: Array<Tag>;
+    public tags?: Array<TagReq>;
     public action?: string;
-    public constructor(tags?: Array<Tag>, action?: string) { 
+    public constructor(tags?: Array<TagReq>, action?: string) { 
         this['tags'] = tags;
         this['action'] = action;
     }
-    public withTags(tags: Array<Tag>): BatchHandTags {
+    public withTags(tags: Array<TagReq>): BatchHandTags {
         this['tags'] = tags;
         return this;
     }

@@ -6,6 +6,8 @@ export class NodeResource {
     private 'nvidia.com/gpu'?: string;
     private 'huawei.com/ascend-snt3'?: string;
     private 'huawei.com/ascend-snt9'?: string;
+    private 'huawei.com/ascend-1980'?: string;
+    public card?: string;
     public constructor(cpu?: string, memory?: string) { 
         this['cpu'] = cpu;
         this['memory'] = memory;
@@ -47,5 +49,19 @@ export class NodeResource {
     }
     public get huaweiComAscendSnt9(): string | undefined {
         return this['huawei.com/ascend-snt9'];
+    }
+    public withHuaweiComAscend1980(huaweiComAscend1980: string): NodeResource {
+        this['huawei.com/ascend-1980'] = huaweiComAscend1980;
+        return this;
+    }
+    public set huaweiComAscend1980(huaweiComAscend1980: string  | undefined) {
+        this['huawei.com/ascend-1980'] = huaweiComAscend1980;
+    }
+    public get huaweiComAscend1980(): string | undefined {
+        return this['huawei.com/ascend-1980'];
+    }
+    public withCard(card: string): NodeResource {
+        this['card'] = card;
+        return this;
     }
 }

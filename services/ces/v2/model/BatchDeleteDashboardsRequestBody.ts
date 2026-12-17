@@ -2,7 +2,8 @@
 
 export class BatchDeleteDashboardsRequestBody {
     private 'dashboard_ids'?: Array<string>;
-    public constructor() { 
+    public constructor(dashboardIds?: Array<string>) { 
+        this['dashboard_ids'] = dashboardIds;
     }
     public withDashboardIds(dashboardIds: Array<string>): BatchDeleteDashboardsRequestBody {
         this['dashboard_ids'] = dashboardIds;

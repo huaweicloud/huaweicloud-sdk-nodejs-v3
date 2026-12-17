@@ -12,6 +12,7 @@ export class AlarmRuleConditionResp {
     private 'selected_unit'?: string;
     public value?: number;
     private 'suppress_duration'?: SuppressDurationResp;
+    private 'hierarchical_value'?: string;
     public constructor() { 
     }
     public withComparisonOperator(comparisonOperator: string): AlarmRuleConditionResp {
@@ -63,5 +64,15 @@ export class AlarmRuleConditionResp {
     }
     public get suppressDuration(): SuppressDurationResp | undefined {
         return this['suppress_duration'];
+    }
+    public withHierarchicalValue(hierarchicalValue: string): AlarmRuleConditionResp {
+        this['hierarchical_value'] = hierarchicalValue;
+        return this;
+    }
+    public set hierarchicalValue(hierarchicalValue: string  | undefined) {
+        this['hierarchical_value'] = hierarchicalValue;
+    }
+    public get hierarchicalValue(): string | undefined {
+        return this['hierarchical_value'];
     }
 }

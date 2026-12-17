@@ -1,4 +1,5 @@
 import { AlarmTemplatePolicies } from './AlarmTemplatePolicies';
+import { TemplateLevel } from './TemplateLevel';
 import { TemplateType } from './TemplateType';
 
 import { SdkResponse } from "@huaweicloud/huaweicloud-sdk-core/SdkResponse";
@@ -7,6 +8,7 @@ export class ShowAlarmTemplateResponse extends SdkResponse {
     private 'template_id'?: string;
     private 'template_name'?: string;
     private 'template_type'?: TemplateType;
+    private 'template_level'?: TemplateLevel;
     private 'create_time'?: Date;
     private 'template_description'?: string;
     public policies?: Array<AlarmTemplatePolicies>;
@@ -42,6 +44,16 @@ export class ShowAlarmTemplateResponse extends SdkResponse {
     }
     public get templateType(): TemplateType | undefined {
         return this['template_type'];
+    }
+    public withTemplateLevel(templateLevel: TemplateLevel): ShowAlarmTemplateResponse {
+        this['template_level'] = templateLevel;
+        return this;
+    }
+    public set templateLevel(templateLevel: TemplateLevel  | undefined) {
+        this['template_level'] = templateLevel;
+    }
+    public get templateLevel(): TemplateLevel | undefined {
+        return this['template_level'];
     }
     public withCreateTime(createTime: Date): ShowAlarmTemplateResponse {
         this['create_time'] = createTime;

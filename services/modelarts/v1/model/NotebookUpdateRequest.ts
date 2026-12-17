@@ -4,6 +4,7 @@ import { EndpointsReq } from './EndpointsReq';
 import { NotebookCustomSpec } from './NotebookCustomSpec';
 import { PublicNetworkConfig } from './PublicNetworkConfig';
 import { VolumeMountRequest } from './VolumeMountRequest';
+import { VolumeUpdateRequest } from './VolumeUpdateRequest';
 
 
 export class NotebookUpdateRequest {
@@ -19,6 +20,7 @@ export class NotebookUpdateRequest {
     private 'dew_secret_name'?: string;
     private 'data_volumes'?: Array<VolumeMountRequest>;
     private 'public_network_config'?: PublicNetworkConfig;
+    public volume?: VolumeUpdateRequest;
     public constructor() { 
     }
     public withDescription(description: string): NotebookUpdateRequest {
@@ -104,5 +106,9 @@ export class NotebookUpdateRequest {
     }
     public get publicNetworkConfig(): PublicNetworkConfig | undefined {
         return this['public_network_config'];
+    }
+    public withVolume(volume: VolumeUpdateRequest): NotebookUpdateRequest {
+        this['volume'] = volume;
+        return this;
     }
 }

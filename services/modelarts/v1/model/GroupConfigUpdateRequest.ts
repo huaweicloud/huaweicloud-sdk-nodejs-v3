@@ -26,6 +26,8 @@ export class GroupConfigUpdateRequest {
     public status?: string;
     private 'deployment_task_limit'?: DeploymentTaskLimit;
     private 'schedule_strategy'?: string;
+    private 'async_scheduling'?: boolean;
+    private 'agency_name'?: string;
     public constructor(name?: string, weight?: number, advancedConfig?: AdvancedConfig) { 
         this['name'] = name;
         this['weight'] = weight;
@@ -186,5 +188,25 @@ export class GroupConfigUpdateRequest {
     }
     public get scheduleStrategy(): string | undefined {
         return this['schedule_strategy'];
+    }
+    public withAsyncScheduling(asyncScheduling: boolean): GroupConfigUpdateRequest {
+        this['async_scheduling'] = asyncScheduling;
+        return this;
+    }
+    public set asyncScheduling(asyncScheduling: boolean  | undefined) {
+        this['async_scheduling'] = asyncScheduling;
+    }
+    public get asyncScheduling(): boolean | undefined {
+        return this['async_scheduling'];
+    }
+    public withAgencyName(agencyName: string): GroupConfigUpdateRequest {
+        this['agency_name'] = agencyName;
+        return this;
+    }
+    public set agencyName(agencyName: string  | undefined) {
+        this['agency_name'] = agencyName;
+    }
+    public get agencyName(): string | undefined {
+        return this['agency_name'];
     }
 }

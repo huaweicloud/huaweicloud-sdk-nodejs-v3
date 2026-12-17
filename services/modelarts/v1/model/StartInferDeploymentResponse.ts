@@ -1,4 +1,4 @@
-import { AdvancedConfig } from './AdvancedConfig';
+import { AdvancedConfigResponse } from './AdvancedConfigResponse';
 import { InferModelResponse } from './InferModelResponse';
 import { UnitConfigResponse } from './UnitConfigResponse';
 
@@ -24,17 +24,18 @@ export class StartInferDeploymentResponse extends SdkResponse {
     private 'running_count'?: number;
     private 'deploy_type'?: string;
     private 'mirror_traffic_enable'?: boolean;
-    private 'mirror_traffic_weight'?: string;
+    private 'mirror_traffic_weight'?: number;
     private 'version_count'?: number;
     private 'workload_type'?: string;
     private 'update_at'?: number;
     private 'lts_state'?: string;
     private 'infer_name'?: string;
     public model?: InferModelResponse;
-    private 'advanced_config'?: AdvancedConfig;
+    private 'advanced_config'?: AdvancedConfigResponse;
     public description?: string;
-    private 'create_at'?: string;
+    private 'create_at'?: number;
     private 'schedule_strategy'?: string;
+    private 'agency_name'?: string;
     public constructor() { 
         super();
     }
@@ -180,14 +181,14 @@ export class StartInferDeploymentResponse extends SdkResponse {
     public get mirrorTrafficEnable(): boolean | undefined {
         return this['mirror_traffic_enable'];
     }
-    public withMirrorTrafficWeight(mirrorTrafficWeight: string): StartInferDeploymentResponse {
+    public withMirrorTrafficWeight(mirrorTrafficWeight: number): StartInferDeploymentResponse {
         this['mirror_traffic_weight'] = mirrorTrafficWeight;
         return this;
     }
-    public set mirrorTrafficWeight(mirrorTrafficWeight: string  | undefined) {
+    public set mirrorTrafficWeight(mirrorTrafficWeight: number  | undefined) {
         this['mirror_traffic_weight'] = mirrorTrafficWeight;
     }
-    public get mirrorTrafficWeight(): string | undefined {
+    public get mirrorTrafficWeight(): number | undefined {
         return this['mirror_traffic_weight'];
     }
     public withVersionCount(versionCount: number): StartInferDeploymentResponse {
@@ -244,28 +245,28 @@ export class StartInferDeploymentResponse extends SdkResponse {
         this['model'] = model;
         return this;
     }
-    public withAdvancedConfig(advancedConfig: AdvancedConfig): StartInferDeploymentResponse {
+    public withAdvancedConfig(advancedConfig: AdvancedConfigResponse): StartInferDeploymentResponse {
         this['advanced_config'] = advancedConfig;
         return this;
     }
-    public set advancedConfig(advancedConfig: AdvancedConfig  | undefined) {
+    public set advancedConfig(advancedConfig: AdvancedConfigResponse  | undefined) {
         this['advanced_config'] = advancedConfig;
     }
-    public get advancedConfig(): AdvancedConfig | undefined {
+    public get advancedConfig(): AdvancedConfigResponse | undefined {
         return this['advanced_config'];
     }
     public withDescription(description: string): StartInferDeploymentResponse {
         this['description'] = description;
         return this;
     }
-    public withCreateAt(createAt: string): StartInferDeploymentResponse {
+    public withCreateAt(createAt: number): StartInferDeploymentResponse {
         this['create_at'] = createAt;
         return this;
     }
-    public set createAt(createAt: string  | undefined) {
+    public set createAt(createAt: number  | undefined) {
         this['create_at'] = createAt;
     }
-    public get createAt(): string | undefined {
+    public get createAt(): number | undefined {
         return this['create_at'];
     }
     public withScheduleStrategy(scheduleStrategy: string): StartInferDeploymentResponse {
@@ -277,5 +278,15 @@ export class StartInferDeploymentResponse extends SdkResponse {
     }
     public get scheduleStrategy(): string | undefined {
         return this['schedule_strategy'];
+    }
+    public withAgencyName(agencyName: string): StartInferDeploymentResponse {
+        this['agency_name'] = agencyName;
+        return this;
+    }
+    public set agencyName(agencyName: string  | undefined) {
+        this['agency_name'] = agencyName;
+    }
+    public get agencyName(): string | undefined {
+        return this['agency_name'];
     }
 }

@@ -122,8 +122,8 @@ export class NotebookFlavor {
     * @enum {string}
     */
 export enum NotebookFlavorArchEnum {
-    X86_64 = 'x86_64',
-    AARCH64 = 'aarch64'
+    AARCH64 = 'AARCH64',
+    X86_64 = 'X86_64'
 }
 /**
     * @export

@@ -1,5 +1,6 @@
 import { ChargeInfo } from './ChargeInfo';
 import { SupabaseDatastore } from './SupabaseDatastore';
+import { SupabaseHaConfig } from './SupabaseHaConfig';
 import { SupabaseVolumeConfig } from './SupabaseVolumeConfig';
 import { TagWithKeyValue } from './TagWithKeyValue';
 
@@ -10,6 +11,7 @@ export class SupabaseInstanceCreateRequest {
     private 'flavor_ref'?: string;
     public volume?: SupabaseVolumeConfig;
     private 'availability_zone'?: string;
+    public ha?: SupabaseHaConfig;
     private 'configuration_id'?: string;
     public port?: number;
     private 'security_group_id'?: string;
@@ -64,6 +66,10 @@ export class SupabaseInstanceCreateRequest {
     }
     public get availabilityZone(): string | undefined {
         return this['availability_zone'];
+    }
+    public withHa(ha: SupabaseHaConfig): SupabaseInstanceCreateRequest {
+        this['ha'] = ha;
+        return this;
     }
     public withConfigurationId(configurationId: string): SupabaseInstanceCreateRequest {
         this['configuration_id'] = configurationId;

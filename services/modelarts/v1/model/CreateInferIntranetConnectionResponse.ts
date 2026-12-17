@@ -19,8 +19,8 @@ export class CreateInferIntranetConnectionResponse extends SdkResponse {
     private 'maos_network_name'?: string;
     private 'service_type'?: string;
     private 'pool_id'?: string;
-    private 'create_at'?: string;
-    private 'update_at'?: string;
+    private 'create_at'?: number;
+    private 'update_at'?: number;
     public constructor() { 
         super();
     }
@@ -164,24 +164,24 @@ export class CreateInferIntranetConnectionResponse extends SdkResponse {
     public get poolId(): string | undefined {
         return this['pool_id'];
     }
-    public withCreateAt(createAt: string): CreateInferIntranetConnectionResponse {
+    public withCreateAt(createAt: number): CreateInferIntranetConnectionResponse {
         this['create_at'] = createAt;
         return this;
     }
-    public set createAt(createAt: string  | undefined) {
+    public set createAt(createAt: number  | undefined) {
         this['create_at'] = createAt;
     }
-    public get createAt(): string | undefined {
+    public get createAt(): number | undefined {
         return this['create_at'];
     }
-    public withUpdateAt(updateAt: string): CreateInferIntranetConnectionResponse {
+    public withUpdateAt(updateAt: number): CreateInferIntranetConnectionResponse {
         this['update_at'] = updateAt;
         return this;
     }
-    public set updateAt(updateAt: string  | undefined) {
+    public set updateAt(updateAt: number  | undefined) {
         this['update_at'] = updateAt;
     }
-    public get updateAt(): string | undefined {
+    public get updateAt(): number | undefined {
         return this['update_at'];
     }
 }

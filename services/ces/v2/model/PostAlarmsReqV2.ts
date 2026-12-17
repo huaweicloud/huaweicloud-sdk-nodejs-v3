@@ -1,8 +1,10 @@
 import { AlarmRulePolicy } from './AlarmRulePolicy';
 import { AlarmType } from './AlarmType';
 import { Dimension } from './Dimension';
+import { NoDataProcessingMode } from './NoDataProcessingMode';
 import { Notification } from './Notification';
 import { ResourceTag } from './ResourceTag';
+import { RuleType } from './RuleType';
 
 
 export class PostAlarmsReqV2 {
@@ -13,6 +15,7 @@ export class PostAlarmsReqV2 {
     public resources?: Array<Array<Dimension>>;
     public policies?: Array<AlarmRulePolicy>;
     public type?: AlarmType;
+    private 'rule_type'?: RuleType;
     private 'alarm_notifications'?: Array<Notification>;
     private 'ok_notifications'?: Array<Notification>;
     private 'notification_begin_time'?: string;
@@ -20,6 +23,8 @@ export class PostAlarmsReqV2 {
     private 'effective_timezone'?: string;
     private 'enterprise_project_id'?: string;
     public enabled?: boolean;
+    private 'ignore_insufficient_data'?: boolean;
+    private 'no_data_processing_mode'?: NoDataProcessingMode;
     private 'notification_enabled'?: boolean;
     private 'alarm_template_id'?: string;
     public tags?: Array<ResourceTag>;
@@ -66,6 +71,16 @@ export class PostAlarmsReqV2 {
     public withType(type: AlarmType): PostAlarmsReqV2 {
         this['type'] = type;
         return this;
+    }
+    public withRuleType(ruleType: RuleType): PostAlarmsReqV2 {
+        this['rule_type'] = ruleType;
+        return this;
+    }
+    public set ruleType(ruleType: RuleType  | undefined) {
+        this['rule_type'] = ruleType;
+    }
+    public get ruleType(): RuleType | undefined {
+        return this['rule_type'];
     }
     public withAlarmNotifications(alarmNotifications: Array<Notification>): PostAlarmsReqV2 {
         this['alarm_notifications'] = alarmNotifications;
@@ -130,6 +145,26 @@ export class PostAlarmsReqV2 {
     public withEnabled(enabled: boolean): PostAlarmsReqV2 {
         this['enabled'] = enabled;
         return this;
+    }
+    public withIgnoreInsufficientData(ignoreInsufficientData: boolean): PostAlarmsReqV2 {
+        this['ignore_insufficient_data'] = ignoreInsufficientData;
+        return this;
+    }
+    public set ignoreInsufficientData(ignoreInsufficientData: boolean  | undefined) {
+        this['ignore_insufficient_data'] = ignoreInsufficientData;
+    }
+    public get ignoreInsufficientData(): boolean | undefined {
+        return this['ignore_insufficient_data'];
+    }
+    public withNoDataProcessingMode(noDataProcessingMode: NoDataProcessingMode): PostAlarmsReqV2 {
+        this['no_data_processing_mode'] = noDataProcessingMode;
+        return this;
+    }
+    public set noDataProcessingMode(noDataProcessingMode: NoDataProcessingMode  | undefined) {
+        this['no_data_processing_mode'] = noDataProcessingMode;
+    }
+    public get noDataProcessingMode(): NoDataProcessingMode | undefined {
+        return this['no_data_processing_mode'];
     }
     public withNotificationEnabled(notificationEnabled: boolean): PostAlarmsReqV2 {
         this['notification_enabled'] = notificationEnabled;

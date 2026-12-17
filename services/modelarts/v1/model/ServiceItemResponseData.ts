@@ -1,4 +1,7 @@
+import { DeploymentStatusCount } from './DeploymentStatusCount';
 import { FrozenInfo } from './FrozenInfo';
+import { ResourceSummary } from './ResourceSummary';
+import { ResourceUsageDetail } from './ResourceUsageDetail';
 import { ScheduleConfigResponse } from './ScheduleConfigResponse';
 import { TagsResponse } from './TagsResponse';
 
@@ -21,6 +24,10 @@ export class ServiceItemResponseData {
     public tags?: Array<TagsResponse>;
     public schedule?: Array<ScheduleConfigResponse>;
     private 'frozen_infos'?: Array<FrozenInfo>;
+    private 'deployment_count'?: number;
+    public resources?: ResourceSummary;
+    private 'resource_details'?: Array<ResourceUsageDetail>;
+    private 'deployment_status_count'?: Array<DeploymentStatusCount>;
     public constructor(taskType?: string) { 
         this['task_type'] = taskType;
     }
@@ -145,5 +152,39 @@ export class ServiceItemResponseData {
     }
     public get frozenInfos(): Array<FrozenInfo> | undefined {
         return this['frozen_infos'];
+    }
+    public withDeploymentCount(deploymentCount: number): ServiceItemResponseData {
+        this['deployment_count'] = deploymentCount;
+        return this;
+    }
+    public set deploymentCount(deploymentCount: number  | undefined) {
+        this['deployment_count'] = deploymentCount;
+    }
+    public get deploymentCount(): number | undefined {
+        return this['deployment_count'];
+    }
+    public withResources(resources: ResourceSummary): ServiceItemResponseData {
+        this['resources'] = resources;
+        return this;
+    }
+    public withResourceDetails(resourceDetails: Array<ResourceUsageDetail>): ServiceItemResponseData {
+        this['resource_details'] = resourceDetails;
+        return this;
+    }
+    public set resourceDetails(resourceDetails: Array<ResourceUsageDetail>  | undefined) {
+        this['resource_details'] = resourceDetails;
+    }
+    public get resourceDetails(): Array<ResourceUsageDetail> | undefined {
+        return this['resource_details'];
+    }
+    public withDeploymentStatusCount(deploymentStatusCount: Array<DeploymentStatusCount>): ServiceItemResponseData {
+        this['deployment_status_count'] = deploymentStatusCount;
+        return this;
+    }
+    public set deploymentStatusCount(deploymentStatusCount: Array<DeploymentStatusCount>  | undefined) {
+        this['deployment_status_count'] = deploymentStatusCount;
+    }
+    public get deploymentStatusCount(): Array<DeploymentStatusCount> | undefined {
+        return this['deployment_status_count'];
     }
 }

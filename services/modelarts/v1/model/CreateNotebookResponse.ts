@@ -4,6 +4,7 @@ import { Image } from './Image';
 import { JobProgress } from './JobProgress';
 import { Lease } from './Lease';
 import { NotebookCustomSpecRep } from './NotebookCustomSpecRep';
+import { PodSpecResp } from './PodSpecResp';
 import { Pool } from './Pool';
 import { RunUserInfo } from './RunUserInfo';
 import { TmsTagResponse } from './TmsTagResponse';
@@ -43,6 +44,7 @@ export class CreateNotebookResponse extends SdkResponse {
     private 'is_need_credentials'?: boolean;
     private 'jupyter_version'?: string;
     public tags?: Array<TmsTagResponse>;
+    private 'pod_spec'?: PodSpecResp;
     public constructor() { 
         super();
     }
@@ -223,6 +225,16 @@ export class CreateNotebookResponse extends SdkResponse {
     public withTags(tags: Array<TmsTagResponse>): CreateNotebookResponse {
         this['tags'] = tags;
         return this;
+    }
+    public withPodSpec(podSpec: PodSpecResp): CreateNotebookResponse {
+        this['pod_spec'] = podSpec;
+        return this;
+    }
+    public set podSpec(podSpec: PodSpecResp  | undefined) {
+        this['pod_spec'] = podSpec;
+    }
+    public get podSpec(): PodSpecResp | undefined {
+        return this['pod_spec'];
     }
 }
 

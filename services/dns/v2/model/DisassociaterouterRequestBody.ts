@@ -1,12 +1,12 @@
-import { Router } from './Router';
+import { RouterReq } from './RouterReq';
 
 
 export class DisassociaterouterRequestBody {
-    public router?: Router;
-    public constructor(router?: Router) { 
+    public router?: RouterReq;
+    public constructor(router?: RouterReq) { 
         this['router'] = router;
     }
-    public withRouter(router: Router): DisassociaterouterRequestBody {
+    public withRouter(router: RouterReq): DisassociaterouterRequestBody {
         this['router'] = router;
         return this;
     }

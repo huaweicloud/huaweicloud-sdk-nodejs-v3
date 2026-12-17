@@ -6,6 +6,8 @@ export class VolumeResponse {
     public url?: string;
     public status?: VolumeResponseStatusEnum | string;
     private 'mount_type'?: VolumeResponseMountTypeEnum | string;
+    private 'mount_options'?: Array<string>;
+    private 'read_only'?: boolean;
     public constructor() { 
     }
     public withCategory(category: VolumeResponseCategoryEnum | string): VolumeResponse {
@@ -39,6 +41,26 @@ export class VolumeResponse {
     }
     public get mountType(): VolumeResponseMountTypeEnum | string | undefined {
         return this['mount_type'];
+    }
+    public withMountOptions(mountOptions: Array<string>): VolumeResponse {
+        this['mount_options'] = mountOptions;
+        return this;
+    }
+    public set mountOptions(mountOptions: Array<string>  | undefined) {
+        this['mount_options'] = mountOptions;
+    }
+    public get mountOptions(): Array<string> | undefined {
+        return this['mount_options'];
+    }
+    public withReadOnly(readOnly: boolean): VolumeResponse {
+        this['read_only'] = readOnly;
+        return this;
+    }
+    public set readOnly(readOnly: boolean  | undefined) {
+        this['read_only'] = readOnly;
+    }
+    public get readOnly(): boolean | undefined {
+        return this['read_only'];
     }
 }
 

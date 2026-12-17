@@ -6,6 +6,7 @@ export class NodeEvent {
     public nodeName?: string;
     public instanceId?: string;
     public instanceType?: string;
+    public privateIp?: string;
     public underLyingInstanceId?: string;
     public flavorSupportRedeploy?: boolean;
     public poolName?: string;
@@ -35,6 +36,10 @@ export class NodeEvent {
     }
     public withInstanceType(instanceType: string): NodeEvent {
         this['instanceType'] = instanceType;
+        return this;
+    }
+    public withPrivateIp(privateIp: string): NodeEvent {
+        this['privateIp'] = privateIp;
         return this;
     }
     public withUnderLyingInstanceId(underLyingInstanceId: string): NodeEvent {

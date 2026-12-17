@@ -72,6 +72,10 @@ import { BatchTagAddActionRequest } from './model/BatchTagAddActionRequest';
 import { BatchTagAddActionResponse } from './model/BatchTagAddActionResponse';
 import { BatchTagDelActionRequest } from './model/BatchTagDelActionRequest';
 import { BatchTagDelActionResponse } from './model/BatchTagDelActionResponse';
+import { BatchUpgradeErrorResponse } from './model/BatchUpgradeErrorResponse';
+import { BatchUpgradeInstancesRequest } from './model/BatchUpgradeInstancesRequest';
+import { BatchUpgradeInstancesResponse } from './model/BatchUpgradeInstancesResponse';
+import { BatchUpgradeRequestBody } from './model/BatchUpgradeRequestBody';
 import { BindEipRequest } from './model/BindEipRequest';
 import { BinlogClearPolicyRequestBody } from './model/BinlogClearPolicyRequestBody';
 import { BusinessPartner } from './model/BusinessPartner';
@@ -1046,10 +1050,12 @@ import { SupabaseApiSMTPServer } from './model/SupabaseApiSMTPServer';
 import { SupabaseAppBasicConfig } from './model/SupabaseAppBasicConfig';
 import { SupabaseApplicationApiKeyRecord } from './model/SupabaseApplicationApiKeyRecord';
 import { SupabaseDatastore } from './model/SupabaseDatastore';
+import { SupabaseEipConfig } from './model/SupabaseEipConfig';
 import { SupabaseEmailOAuthProviderReq } from './model/SupabaseEmailOAuthProviderReq';
 import { SupabaseEmailTemplateReq } from './model/SupabaseEmailTemplateReq';
 import { SupabaseExistingInstanceRequest } from './model/SupabaseExistingInstanceRequest';
 import { SupabaseGitHubOAuthProviderReq } from './model/SupabaseGitHubOAuthProviderReq';
+import { SupabaseHaConfig } from './model/SupabaseHaConfig';
 import { SupabaseInstanceCreateRequest } from './model/SupabaseInstanceCreateRequest';
 import { SupabaseMailerItemTemplateReq } from './model/SupabaseMailerItemTemplateReq';
 import { SupabaseManagedInstanceInfo } from './model/SupabaseManagedInstanceInfo';
@@ -1466,6 +1472,26 @@ export class RdsClient {
      */
     public batchTagDelAction(batchTagDelActionRequest?: BatchTagDelActionRequest): Promise<BatchTagDelActionResponse> {
         const options = ParamCreater().batchTagDelAction(batchTagDelActionRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 批量升级实例的小版本。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 批量小版本升级
+     * @param {BatchUpgradeRequestBody} batchUpgradeInstancesRequestBody 批量升级请求体。
+     * @param {'zh-cn' | 'en-us'} [xLanguage] 语言。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public batchUpgradeInstances(batchUpgradeInstancesRequest?: BatchUpgradeInstancesRequest): Promise<BatchUpgradeInstancesResponse> {
+        const options = ParamCreater().batchUpgradeInstances(batchUpgradeInstancesRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -5227,11 +5253,11 @@ export class RdsClient {
     }
 
     /**
-     * 根据实例id查询sqlserver TDE状态
+     * 根据实例id查询TDE状态
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
-     * @summary 根据实例id查询sqlserver TDE状态
+     * @summary 根据实例id查询TDE状态
      * @param {string} instanceId 实例ID
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5890,13 +5916,13 @@ export class RdsClient {
     }
 
     /**
-     * sqlserverTDE开关。
+     * TDE开关。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
-     * @summary sqlserverTDE开关
+     * @summary TDE开关
      * @param {string} instanceId 实例ID。
-     * @param {UpdateTdeStatusRequestBody} [updateTdeStatusRequestBody] sqlserverTDE开关信息
+     * @param {UpdateTdeStatusRequestBody} [updateTdeStatusRequestBody] TDE开关信息
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -8951,7 +8977,7 @@ export class RdsClient {
      * @param {string} [specCode] 
      * @param {string} [azCode] 
      * @param {boolean} [isFree] 
-     * @param {'Single'} [mode] 
+     * @param {'Single' | 'Ha'} [mode] 部署模式。Single为单机，Ha为主备。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -9783,6 +9809,51 @@ export const ParamCreater = function () {
 
             options.data = body !== undefined ? body : {};
             options.pathParams = { 'instance_id': instanceId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 批量升级实例的小版本。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        batchUpgradeInstances(batchUpgradeInstancesRequest?: BatchUpgradeInstancesRequest) {
+            const options = {
+                method: "POST",
+                url: "/v3/{project_id}/instances/batch-upgrade",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let xLanguage;
+
+            if (batchUpgradeInstancesRequest !== null && batchUpgradeInstancesRequest !== undefined) {
+                if (batchUpgradeInstancesRequest instanceof BatchUpgradeInstancesRequest) {
+                    body = batchUpgradeInstancesRequest.body
+                    xLanguage = batchUpgradeInstancesRequest.xLanguage;
+                } else {
+                    body = batchUpgradeInstancesRequest['body'];
+                    xLanguage = batchUpgradeInstancesRequest['X-Language'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -19382,7 +19453,7 @@ export const ParamCreater = function () {
         },
     
         /**
-         * 根据实例id查询sqlserver TDE状态
+         * 根据实例id查询TDE状态
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
          */
@@ -20996,7 +21067,7 @@ export const ParamCreater = function () {
         },
     
         /**
-         * sqlserverTDE开关。
+         * TDE开关。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
          */

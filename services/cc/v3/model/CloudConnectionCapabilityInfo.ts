@@ -1,9 +1,9 @@
 import { CloudConnectionCapabilityKeyEnum } from './CloudConnectionCapabilityKeyEnum';
 import { CloudConnectionDomainBandwidthCapabilityValue } from './CloudConnectionDomainBandwidthCapabilityValue';
 import { CloudConnectionDomainBandwidthValue } from './CloudConnectionDomainBandwidthValue';
-import { CloudConnectionEnterpriseSupportSitesCapabilityValue } from './CloudConnectionEnterpriseSupportSitesCapabilityValue';
 import { CloudConnectionIpv6SupportRegionsCapabilityValue } from './CloudConnectionIpv6SupportRegionsCapabilityValue';
 import { CloudConnectionIsSupportCapabilityValue } from './CloudConnectionIsSupportCapabilityValue';
+import { CloudConnectionSupportListCapabilityValue } from './CloudConnectionSupportListCapabilityValue';
 import { CreatedAt } from './CreatedAt';
 import { Description } from './Description';
 import { DomainId } from './DomainId';
@@ -20,9 +20,9 @@ export class CloudConnectionCapabilityInfo {
     private 'is_support'?: boolean;
     public bandwidth?: CloudConnectionDomainBandwidthValue;
     private 'support_regions'?: Array<string>;
-    private 'support_sites'?: Array<string>;
+    private 'support_list'?: Array<string>;
     private 'resource_type'?: CloudConnectionCapabilityKeyEnum;
-    public constructor(id?: string, domainId?: string, createdAt?: Date, updatedAt?: Date, isSupport?: boolean, bandwidth?: CloudConnectionDomainBandwidthValue, supportRegions?: Array<string>, supportSites?: Array<string>) { 
+    public constructor(id?: string, domainId?: string, createdAt?: Date, updatedAt?: Date, isSupport?: boolean, bandwidth?: CloudConnectionDomainBandwidthValue, supportRegions?: Array<string>, supportList?: Array<string>) { 
         this['id'] = id;
         this['domain_id'] = domainId;
         this['created_at'] = createdAt;
@@ -30,7 +30,7 @@ export class CloudConnectionCapabilityInfo {
         this['is_support'] = isSupport;
         this['bandwidth'] = bandwidth;
         this['support_regions'] = supportRegions;
-        this['support_sites'] = supportSites;
+        this['support_list'] = supportList;
     }
     public withId(id: string): CloudConnectionCapabilityInfo {
         this['id'] = id;
@@ -94,15 +94,15 @@ export class CloudConnectionCapabilityInfo {
     public get supportRegions(): Array<string> | undefined {
         return this['support_regions'];
     }
-    public withSupportSites(supportSites: Array<string>): CloudConnectionCapabilityInfo {
-        this['support_sites'] = supportSites;
+    public withSupportList(supportList: Array<string>): CloudConnectionCapabilityInfo {
+        this['support_list'] = supportList;
         return this;
     }
-    public set supportSites(supportSites: Array<string>  | undefined) {
-        this['support_sites'] = supportSites;
+    public set supportList(supportList: Array<string>  | undefined) {
+        this['support_list'] = supportList;
     }
-    public get supportSites(): Array<string> | undefined {
-        return this['support_sites'];
+    public get supportList(): Array<string> | undefined {
+        return this['support_list'];
     }
     public withResourceType(resourceType: CloudConnectionCapabilityKeyEnum): CloudConnectionCapabilityInfo {
         this['resource_type'] = resourceType;

@@ -1,6 +1,8 @@
 import { Allocated } from './Allocated';
 import { Available } from './Available';
 import { Capacity } from './Capacity';
+import { ParentRemainingAvailable } from './ParentRemainingAvailable';
+import { RemainingAvailable } from './RemainingAvailable';
 import { WorkloadInfo } from './WorkloadInfo';
 
 
@@ -9,6 +11,8 @@ export class MetricTableItem {
     public capacity?: Capacity;
     public available?: Available;
     public workload?: WorkloadInfo;
+    public remainingAvailable?: RemainingAvailable;
+    public parentRemainingAvailable?: ParentRemainingAvailable;
     public constructor() { 
     }
     public withAllocated(allocated: Allocated): MetricTableItem {
@@ -25,6 +29,14 @@ export class MetricTableItem {
     }
     public withWorkload(workload: WorkloadInfo): MetricTableItem {
         this['workload'] = workload;
+        return this;
+    }
+    public withRemainingAvailable(remainingAvailable: RemainingAvailable): MetricTableItem {
+        this['remainingAvailable'] = remainingAvailable;
+        return this;
+    }
+    public withParentRemainingAvailable(parentRemainingAvailable: ParentRemainingAvailable): MetricTableItem {
+        this['parentRemainingAvailable'] = parentRemainingAvailable;
         return this;
     }
 }

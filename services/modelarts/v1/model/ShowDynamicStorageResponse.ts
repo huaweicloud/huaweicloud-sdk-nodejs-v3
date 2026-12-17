@@ -8,8 +8,10 @@ export class ShowDynamicStorageResponse extends SdkResponse {
     public status?: string;
     public uri?: string;
     private 'failure_reason'?: string;
-    private 'efs_id'?: string;
     private 'mount_type'?: string;
+    private 'efs_id'?: string;
+    private 'mount_options'?: Array<string>;
+    private 'read_only'?: boolean;
     public constructor() { 
         super();
     }
@@ -49,16 +51,6 @@ export class ShowDynamicStorageResponse extends SdkResponse {
     public get failureReason(): string | undefined {
         return this['failure_reason'];
     }
-    public withEfsId(efsId: string): ShowDynamicStorageResponse {
-        this['efs_id'] = efsId;
-        return this;
-    }
-    public set efsId(efsId: string  | undefined) {
-        this['efs_id'] = efsId;
-    }
-    public get efsId(): string | undefined {
-        return this['efs_id'];
-    }
     public withMountType(mountType: string): ShowDynamicStorageResponse {
         this['mount_type'] = mountType;
         return this;
@@ -69,6 +61,36 @@ export class ShowDynamicStorageResponse extends SdkResponse {
     public get mountType(): string | undefined {
         return this['mount_type'];
     }
+    public withEfsId(efsId: string): ShowDynamicStorageResponse {
+        this['efs_id'] = efsId;
+        return this;
+    }
+    public set efsId(efsId: string  | undefined) {
+        this['efs_id'] = efsId;
+    }
+    public get efsId(): string | undefined {
+        return this['efs_id'];
+    }
+    public withMountOptions(mountOptions: Array<string>): ShowDynamicStorageResponse {
+        this['mount_options'] = mountOptions;
+        return this;
+    }
+    public set mountOptions(mountOptions: Array<string>  | undefined) {
+        this['mount_options'] = mountOptions;
+    }
+    public get mountOptions(): Array<string> | undefined {
+        return this['mount_options'];
+    }
+    public withReadOnly(readOnly: boolean): ShowDynamicStorageResponse {
+        this['read_only'] = readOnly;
+        return this;
+    }
+    public set readOnly(readOnly: boolean  | undefined) {
+        this['read_only'] = readOnly;
+    }
+    public get readOnly(): boolean | undefined {
+        return this['read_only'];
+    }
 }
 
 /**
@@ -76,7 +98,5 @@ export class ShowDynamicStorageResponse extends SdkResponse {
     * @enum {string}
     */
 export enum ShowDynamicStorageResponseCategoryEnum {
-    OBS = 'OBS',
-    OBSFS = 'OBSFS',
-    EFS = 'EFS'
+    OBSFS = 'OBSFS'
 }

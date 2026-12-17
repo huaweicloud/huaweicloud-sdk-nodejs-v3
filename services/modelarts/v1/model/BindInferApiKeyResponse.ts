@@ -6,7 +6,7 @@ export class BindInferApiKeyResponse extends SdkResponse {
     private 'key_id'?: string;
     public name?: string;
     public description?: string;
-    private 'create_time'?: string;
+    private 'create_time'?: number;
     public scope?: string;
     private 'domain_id'?: string;
     private 'project_id'?: string;
@@ -33,14 +33,14 @@ export class BindInferApiKeyResponse extends SdkResponse {
         this['description'] = description;
         return this;
     }
-    public withCreateTime(createTime: string): BindInferApiKeyResponse {
+    public withCreateTime(createTime: number): BindInferApiKeyResponse {
         this['create_time'] = createTime;
         return this;
     }
-    public set createTime(createTime: string  | undefined) {
+    public set createTime(createTime: number  | undefined) {
         this['create_time'] = createTime;
     }
-    public get createTime(): string | undefined {
+    public get createTime(): number | undefined {
         return this['create_time'];
     }
     public withScope(scope: string): BindInferApiKeyResponse {

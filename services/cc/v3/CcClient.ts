@@ -72,6 +72,8 @@ import { CentralNetworkConnectionStateEnum } from './model/CentralNetworkConnect
 import { CentralNetworkDefaultPlaneId } from './model/CentralNetworkDefaultPlaneId';
 import { CentralNetworkElementChange } from './model/CentralNetworkElementChange';
 import { CentralNetworkErInstance } from './model/CentralNetworkErInstance';
+import { CentralNetworkErInstanceState } from './model/CentralNetworkErInstanceState';
+import { CentralNetworkErInstanceStateEnum } from './model/CentralNetworkErInstanceStateEnum';
 import { CentralNetworkErRouteTableAttachment } from './model/CentralNetworkErRouteTableAttachment';
 import { CentralNetworkGdgwAttachment } from './model/CentralNetworkGdgwAttachment';
 import { CentralNetworkId } from './model/CentralNetworkId';
@@ -92,12 +94,14 @@ import { CloudConnectionCapabilityInfo } from './model/CloudConnectionCapability
 import { CloudConnectionCapabilityKeyEnum } from './model/CloudConnectionCapabilityKeyEnum';
 import { CloudConnectionDomainBandwidthCapabilityValue } from './model/CloudConnectionDomainBandwidthCapabilityValue';
 import { CloudConnectionDomainBandwidthValue } from './model/CloudConnectionDomainBandwidthValue';
-import { CloudConnectionEnterpriseSupportSitesCapabilityValue } from './model/CloudConnectionEnterpriseSupportSitesCapabilityValue';
 import { CloudConnectionId } from './model/CloudConnectionId';
 import { CloudConnectionIpv6SupportRegionsCapabilityValue } from './model/CloudConnectionIpv6SupportRegionsCapabilityValue';
 import { CloudConnectionIsSupportCapabilityValue } from './model/CloudConnectionIsSupportCapabilityValue';
 import { CloudConnectionQuota } from './model/CloudConnectionQuota';
 import { CloudConnectionRoute } from './model/CloudConnectionRoute';
+import { CloudConnectionSupportListCapabilityValue } from './model/CloudConnectionSupportListCapabilityValue';
+import { CloudConnectionSyncTagValue } from './model/CloudConnectionSyncTagValue';
+import { CloudConnectionUsedSceneValue } from './model/CloudConnectionUsedSceneValue';
 import { ConnectionBandwidthChargeModeEnum } from './model/ConnectionBandwidthChargeModeEnum';
 import { ConnectionBandwidthSizeRange } from './model/ConnectionBandwidthSizeRange';
 import { ConnectionPoint } from './model/ConnectionPoint';

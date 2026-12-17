@@ -15,6 +15,7 @@ export class UpdateGlobalConnectionBandwidth {
     private 'sla_level'?: UpdateGlobalConnectionBandwidthSlaLevelEnum | string;
     private 'binding_service'?: UpdateGlobalConnectionBandwidthBindingServiceEnum | string;
     private 'spec_code_id'?: string;
+    public notify?: boolean;
     public constructor() { 
     }
     public withName(name: string): UpdateGlobalConnectionBandwidth {
@@ -68,6 +69,10 @@ export class UpdateGlobalConnectionBandwidth {
     }
     public get specCodeId(): string | undefined {
         return this['spec_code_id'];
+    }
+    public withNotify(notify: boolean): UpdateGlobalConnectionBandwidth {
+        this['notify'] = notify;
+        return this;
     }
 }
 

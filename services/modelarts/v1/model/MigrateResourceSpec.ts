@@ -3,7 +3,7 @@ import { DataVolumeItem } from './DataVolumeItem';
 import { NodeNetwork } from './NodeNetwork';
 import { ResourceExtendParams } from './ResourceExtendParams';
 import { RootVolume } from './RootVolume';
-import { Taints } from './Taints';
+import { Taint } from './Taint';
 import { UserTags } from './UserTags';
 import { VolumeGroupConfig } from './VolumeGroupConfig';
 
@@ -16,7 +16,7 @@ export class MigrateResourceSpec {
     public dataVolumes?: Array<DataVolumeItem>;
     public volumeGroupConfigs?: Array<VolumeGroupConfig>;
     public labels?: { [key: string]: string; };
-    public taints?: Array<Taints>;
+    public taints?: Array<Taint>;
     public tags?: Array<UserTags>;
     public network?: NodeNetwork;
     public extendParams?: ResourceExtendParams;
@@ -51,7 +51,7 @@ export class MigrateResourceSpec {
         this['labels'] = labels;
         return this;
     }
-    public withTaints(taints: Array<Taints>): MigrateResourceSpec {
+    public withTaints(taints: Array<Taint>): MigrateResourceSpec {
         this['taints'] = taints;
         return this;
     }

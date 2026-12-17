@@ -9,6 +9,7 @@ export class VolumeMountRequest {
     private 'read_only'?: boolean;
     private 'dew_secret_name'?: string;
     public capacity?: number;
+    private 'mount_options'?: Array<string>;
     public constructor(category?: string, ownership?: string) { 
         this['category'] = category;
         this['ownership'] = ownership;
@@ -63,6 +64,16 @@ export class VolumeMountRequest {
         this['capacity'] = capacity;
         return this;
     }
+    public withMountOptions(mountOptions: Array<string>): VolumeMountRequest {
+        this['mount_options'] = mountOptions;
+        return this;
+    }
+    public set mountOptions(mountOptions: Array<string>  | undefined) {
+        this['mount_options'] = mountOptions;
+    }
+    public get mountOptions(): Array<string> | undefined {
+        return this['mount_options'];
+    }
 }
 
 /**
@@ -70,6 +81,7 @@ export class VolumeMountRequest {
     * @enum {string}
     */
 export enum VolumeMountRequestCategoryEnum {
+    EVS = 'EVS',
     OBS = 'OBS',
     OBSFS = 'OBSFS',
     EFS = 'EFS'

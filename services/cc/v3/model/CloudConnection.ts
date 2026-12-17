@@ -1,3 +1,5 @@
+import { CloudConnectionSyncTagValue } from './CloudConnectionSyncTagValue';
+import { CloudConnectionUsedSceneValue } from './CloudConnectionUsedSceneValue';
 import { CreatedAt } from './CreatedAt';
 import { Description } from './Description';
 import { DomainId } from './DomainId';
@@ -18,9 +20,10 @@ export class CloudConnection {
     private 'created_at'?: Date;
     private 'updated_at'?: Date;
     public tags?: Array<Tag>;
+    private 'used_scene'?: CloudConnectionUsedSceneEnum | string;
+    private 'sync_tag'?: Array<CloudConnectionSyncTagEnum> | Array<string>;
     public status?: CloudConnectionStatusEnum | string;
     private 'admin_state_up'?: boolean;
-    private 'used_scene'?: CloudConnectionUsedSceneEnum | string;
     private 'network_instance_number'?: number;
     private 'bandwidth_package_number'?: number;
     private 'inter_region_bandwidth_number'?: number;
@@ -87,6 +90,26 @@ export class CloudConnection {
         this['tags'] = tags;
         return this;
     }
+    public withUsedScene(usedScene: CloudConnectionUsedSceneEnum | string): CloudConnection {
+        this['used_scene'] = usedScene;
+        return this;
+    }
+    public set usedScene(usedScene: CloudConnectionUsedSceneEnum | string  | undefined) {
+        this['used_scene'] = usedScene;
+    }
+    public get usedScene(): CloudConnectionUsedSceneEnum | string | undefined {
+        return this['used_scene'];
+    }
+    public withSyncTag(syncTag: Array<CloudConnectionSyncTagEnum> | Array<string>): CloudConnection {
+        this['sync_tag'] = syncTag;
+        return this;
+    }
+    public set syncTag(syncTag: Array<CloudConnectionSyncTagEnum> | Array<string>  | undefined) {
+        this['sync_tag'] = syncTag;
+    }
+    public get syncTag(): Array<CloudConnectionSyncTagEnum> | Array<string> | undefined {
+        return this['sync_tag'];
+    }
     public withStatus(status: CloudConnectionStatusEnum | string): CloudConnection {
         this['status'] = status;
         return this;
@@ -100,16 +123,6 @@ export class CloudConnection {
     }
     public get adminStateUp(): boolean | undefined {
         return this['admin_state_up'];
-    }
-    public withUsedScene(usedScene: CloudConnectionUsedSceneEnum | string): CloudConnection {
-        this['used_scene'] = usedScene;
-        return this;
-    }
-    public set usedScene(usedScene: CloudConnectionUsedSceneEnum | string  | undefined) {
-        this['used_scene'] = usedScene;
-    }
-    public get usedScene(): CloudConnectionUsedSceneEnum | string | undefined {
-        return this['used_scene'];
     }
     public withNetworkInstanceNumber(networkInstanceNumber: number): CloudConnection {
         this['network_instance_number'] = networkInstanceNumber;
@@ -147,13 +160,21 @@ export class CloudConnection {
     * @export
     * @enum {string}
     */
-export enum CloudConnectionStatusEnum {
-    ACTIVE = 'ACTIVE'
+export enum CloudConnectionUsedSceneEnum {
+    VPC = 'vpc',
+    ER = 'er'
 }
 /**
     * @export
     * @enum {string}
     */
-export enum CloudConnectionUsedSceneEnum {
-    VPC = 'vpc'
+export enum CloudConnectionSyncTagEnum {
+    GCB = 'gcb'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum CloudConnectionStatusEnum {
+    ACTIVE = 'ACTIVE'
 }

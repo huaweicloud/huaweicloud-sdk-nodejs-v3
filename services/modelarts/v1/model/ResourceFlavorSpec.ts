@@ -1,5 +1,9 @@
+import { AttachableQuantityVO } from './AttachableQuantityVO';
+import { DataVolumeItem } from './DataVolumeItem';
+import { FlavorCreatingStepVO } from './FlavorCreatingStepVO';
 import { ResourceFlavorSpecDataVolume } from './ResourceFlavorSpecDataVolume';
 import { ResourceFlavorXpu } from './ResourceFlavorXpu';
+import { RootVolume } from './RootVolume';
 
 
 export class ResourceFlavorSpec {
@@ -13,6 +17,13 @@ export class ResourceFlavorSpec {
     public billingModes?: Array<number>;
     public billingCode?: string;
     public jobFlavors?: Array<string>;
+    public dataVolumes?: Array<DataVolumeItem>;
+    public rootVolume?: RootVolume;
+    public nodeConfigTemplate?: string;
+    public creatingSteps?: Array<FlavorCreatingStepVO>;
+    public flavorBootType?: ResourceFlavorSpecFlavorBootTypeEnum | string;
+    public localDiskDetail?: string;
+    public attachableQuantity?: AttachableQuantityVO;
     public constructor() { 
     }
     public withType(type: string): ResourceFlavorSpec {
@@ -55,4 +66,41 @@ export class ResourceFlavorSpec {
         this['jobFlavors'] = jobFlavors;
         return this;
     }
+    public withDataVolumes(dataVolumes: Array<DataVolumeItem>): ResourceFlavorSpec {
+        this['dataVolumes'] = dataVolumes;
+        return this;
+    }
+    public withRootVolume(rootVolume: RootVolume): ResourceFlavorSpec {
+        this['rootVolume'] = rootVolume;
+        return this;
+    }
+    public withNodeConfigTemplate(nodeConfigTemplate: string): ResourceFlavorSpec {
+        this['nodeConfigTemplate'] = nodeConfigTemplate;
+        return this;
+    }
+    public withCreatingSteps(creatingSteps: Array<FlavorCreatingStepVO>): ResourceFlavorSpec {
+        this['creatingSteps'] = creatingSteps;
+        return this;
+    }
+    public withFlavorBootType(flavorBootType: ResourceFlavorSpecFlavorBootTypeEnum | string): ResourceFlavorSpec {
+        this['flavorBootType'] = flavorBootType;
+        return this;
+    }
+    public withLocalDiskDetail(localDiskDetail: string): ResourceFlavorSpec {
+        this['localDiskDetail'] = localDiskDetail;
+        return this;
+    }
+    public withAttachableQuantity(attachableQuantity: AttachableQuantityVO): ResourceFlavorSpec {
+        this['attachableQuantity'] = attachableQuantity;
+        return this;
+    }
+}
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum ResourceFlavorSpecFlavorBootTypeEnum {
+    LOCALDISK = 'LocalDisk',
+    VOLUME = 'Volume'
 }

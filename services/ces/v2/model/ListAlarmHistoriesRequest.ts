@@ -17,6 +17,8 @@ export class ListAlarmHistoriesRequest {
     public limit?: number;
     private 'order_by'?: ListAlarmHistoriesRequestOrderByEnum | string;
     private 'mask_status'?: string;
+    private 'dim_names'?: string;
+    private 'metric_name'?: string;
     public constructor() { 
     }
     public withAlarmId(alarmId: Array<string>): ListAlarmHistoriesRequest {
@@ -130,6 +132,26 @@ export class ListAlarmHistoriesRequest {
     }
     public get maskStatus(): string | undefined {
         return this['mask_status'];
+    }
+    public withDimNames(dimNames: string): ListAlarmHistoriesRequest {
+        this['dim_names'] = dimNames;
+        return this;
+    }
+    public set dimNames(dimNames: string  | undefined) {
+        this['dim_names'] = dimNames;
+    }
+    public get dimNames(): string | undefined {
+        return this['dim_names'];
+    }
+    public withMetricName(metricName: string): ListAlarmHistoriesRequest {
+        this['metric_name'] = metricName;
+        return this;
+    }
+    public set metricName(metricName: string  | undefined) {
+        this['metric_name'] = metricName;
+    }
+    public get metricName(): string | undefined {
+        return this['metric_name'];
     }
 }
 

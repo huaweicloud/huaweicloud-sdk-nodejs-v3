@@ -4,6 +4,7 @@ export class CustomerUpgradeDatabaseVersionReqNew {
     private 'is_delayed'?: boolean;
     private 'second_switch'?: boolean;
     private 'support_rollback'?: boolean;
+    private 'target_version'?: string;
     public constructor() { 
     }
     public withIsDelayed(isDelayed: boolean): CustomerUpgradeDatabaseVersionReqNew {
@@ -35,5 +36,15 @@ export class CustomerUpgradeDatabaseVersionReqNew {
     }
     public get supportRollback(): boolean | undefined {
         return this['support_rollback'];
+    }
+    public withTargetVersion(targetVersion: string): CustomerUpgradeDatabaseVersionReqNew {
+        this['target_version'] = targetVersion;
+        return this;
+    }
+    public set targetVersion(targetVersion: string  | undefined) {
+        this['target_version'] = targetVersion;
+    }
+    public get targetVersion(): string | undefined {
+        return this['target_version'];
     }
 }

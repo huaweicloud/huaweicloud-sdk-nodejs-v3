@@ -8,9 +8,8 @@ export class CreateMetricDataRequestBody {
     public value?: number;
     public unit?: string;
     public type?: string;
-    public constructor(metric?: MetricInfo, ttl?: number, collectTime?: number, value?: number) { 
+    public constructor(metric?: MetricInfo, collectTime?: number, value?: number) { 
         this['metric'] = metric;
-        this['ttl'] = ttl;
         this['collect_time'] = collectTime;
         this['value'] = value;
     }

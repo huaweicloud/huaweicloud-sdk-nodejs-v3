@@ -8,8 +8,7 @@ export class UpdateResourceGroupRequestBody {
     public type?: string;
     private 'relation_ids'?: Array<string>;
     public tags?: Array<ResourceGroupTagRelation>;
-    public constructor(groupName?: string) { 
-        this['group_name'] = groupName;
+    public constructor() { 
     }
     public withGroupName(groupName: string): UpdateResourceGroupRequestBody {
         this['group_name'] = groupName;

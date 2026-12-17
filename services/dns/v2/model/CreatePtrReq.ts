@@ -1,4 +1,4 @@
-import { Tag } from './Tag';
+import { TagReq } from './TagReq';
 
 
 export class CreatePtrReq {
@@ -6,7 +6,7 @@ export class CreatePtrReq {
     public description?: string;
     public ttl?: number;
     private 'enterprise_project_id'?: string;
-    public tags?: Array<Tag>;
+    public tags?: Array<TagReq>;
     public constructor(ptrdname?: string) { 
         this['ptrdname'] = ptrdname;
     }
@@ -32,7 +32,7 @@ export class CreatePtrReq {
     public get enterpriseProjectId(): string | undefined {
         return this['enterprise_project_id'];
     }
-    public withTags(tags: Array<Tag>): CreatePtrReq {
+    public withTags(tags: Array<TagReq>): CreatePtrReq {
         this['tags'] = tags;
         return this;
     }

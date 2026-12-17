@@ -1,6 +1,7 @@
 export * from './DnsClient';
 
 export * from './model/AliasTarget';
+export * from './model/AliasTargetReq';
 export * from './model/AssociateEndpointIpaddressRequest';
 export * from './model/AssociateEndpointIpaddressResponse';
 export * from './model/AssociateOrDisassociateRouterWithRuleRequestBody';
@@ -240,6 +241,7 @@ export * from './model/RestorePtrRecordResponse';
 export * from './model/RestorePtrReq';
 export * from './model/Router';
 export * from './model/RouterForRule';
+export * from './model/RouterReq';
 export * from './model/RouterWithStatus';
 export * from './model/RsetResolutionInstances';
 export * from './model/SetPrivateZoneProxyPatternRequest';
@@ -306,7 +308,9 @@ export * from './model/ShowZoneNameServerRequest';
 export * from './model/ShowZoneNameServerResponse';
 export * from './model/SystemLine';
 export * from './model/Tag';
+export * from './model/TagReq';
 export * from './model/TagValues';
+export * from './model/TagValuesReq';
 export * from './model/UpdateCustomLineRequest';
 export * from './model/UpdateCustomLineRequestBody';
 export * from './model/UpdateCustomLineResponse';

@@ -1,3 +1,4 @@
+import { PortConfig } from './PortConfig';
 import { ServiceSecret } from './ServiceSecret';
 import { UpgradeConfig } from './UpgradeConfig';
 
@@ -8,14 +9,16 @@ export class AdvancedConfig {
     private 'service_secret'?: ServiceSecret;
     private 'dynamic_routing_enable'?: boolean;
     public strategy?: string;
-    private 'ems_enable'?: boolean;
     private 'metric_api_scheme'?: string;
     private 'metric_api_port'?: string;
     private 'metric_api_path'?: string;
+    private 'ems_enable'?: boolean;
     private 'custom_metrics_path'?: string;
     private 'mooncake_enable'?: boolean;
     public port?: number;
     public protocol?: string;
+    private 'network_isolation_enable'?: boolean;
+    public ports?: Array<PortConfig>;
     public constructor(upgradeConfig?: UpgradeConfig, port?: number, protocol?: string) { 
         this['upgrade_config'] = upgradeConfig;
         this['port'] = port;
@@ -65,16 +68,6 @@ export class AdvancedConfig {
         this['strategy'] = strategy;
         return this;
     }
-    public withEmsEnable(emsEnable: boolean): AdvancedConfig {
-        this['ems_enable'] = emsEnable;
-        return this;
-    }
-    public set emsEnable(emsEnable: boolean  | undefined) {
-        this['ems_enable'] = emsEnable;
-    }
-    public get emsEnable(): boolean | undefined {
-        return this['ems_enable'];
-    }
     public withMetricApiScheme(metricApiScheme: string): AdvancedConfig {
         this['metric_api_scheme'] = metricApiScheme;
         return this;
@@ -105,6 +98,16 @@ export class AdvancedConfig {
     public get metricApiPath(): string | undefined {
         return this['metric_api_path'];
     }
+    public withEmsEnable(emsEnable: boolean): AdvancedConfig {
+        this['ems_enable'] = emsEnable;
+        return this;
+    }
+    public set emsEnable(emsEnable: boolean  | undefined) {
+        this['ems_enable'] = emsEnable;
+    }
+    public get emsEnable(): boolean | undefined {
+        return this['ems_enable'];
+    }
     public withCustomMetricsPath(customMetricsPath: string): AdvancedConfig {
         this['custom_metrics_path'] = customMetricsPath;
         return this;
@@ -131,6 +134,20 @@ export class AdvancedConfig {
     }
     public withProtocol(protocol: string): AdvancedConfig {
         this['protocol'] = protocol;
+        return this;
+    }
+    public withNetworkIsolationEnable(networkIsolationEnable: boolean): AdvancedConfig {
+        this['network_isolation_enable'] = networkIsolationEnable;
+        return this;
+    }
+    public set networkIsolationEnable(networkIsolationEnable: boolean  | undefined) {
+        this['network_isolation_enable'] = networkIsolationEnable;
+    }
+    public get networkIsolationEnable(): boolean | undefined {
+        return this['network_isolation_enable'];
+    }
+    public withPorts(ports: Array<PortConfig>): AdvancedConfig {
+        this['ports'] = ports;
         return this;
     }
 }

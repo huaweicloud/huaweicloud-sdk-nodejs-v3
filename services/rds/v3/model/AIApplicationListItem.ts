@@ -3,6 +3,7 @@
 export class AIApplicationListItem {
     public id?: string;
     public name?: string;
+    public mode?: AIApplicationListItemModeEnum | string;
     public status?: string;
     private 'managed_instance_id'?: string;
     public constructor() { 
@@ -13,6 +14,10 @@ export class AIApplicationListItem {
     }
     public withName(name: string): AIApplicationListItem {
         this['name'] = name;
+        return this;
+    }
+    public withMode(mode: AIApplicationListItemModeEnum | string): AIApplicationListItem {
+        this['mode'] = mode;
         return this;
     }
     public withStatus(status: string): AIApplicationListItem {
@@ -29,4 +34,13 @@ export class AIApplicationListItem {
     public get managedInstanceId(): string | undefined {
         return this['managed_instance_id'];
     }
+}
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum AIApplicationListItemModeEnum {
+    SINGLE = 'Single',
+    HA = 'Ha'
 }

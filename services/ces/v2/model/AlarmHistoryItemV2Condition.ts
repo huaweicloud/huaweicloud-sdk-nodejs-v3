@@ -6,6 +6,7 @@ export class AlarmHistoryItemV2Condition {
     private 'comparison_operator'?: string;
     public value?: number;
     public unit?: string;
+    private 'selected_unit'?: string;
     public count?: number;
     private 'suppress_duration'?: AlarmHistoryItemV2ConditionSuppressDurationEnum | number;
     public constructor() { 
@@ -35,6 +36,16 @@ export class AlarmHistoryItemV2Condition {
     public withUnit(unit: string): AlarmHistoryItemV2Condition {
         this['unit'] = unit;
         return this;
+    }
+    public withSelectedUnit(selectedUnit: string): AlarmHistoryItemV2Condition {
+        this['selected_unit'] = selectedUnit;
+        return this;
+    }
+    public set selectedUnit(selectedUnit: string  | undefined) {
+        this['selected_unit'] = selectedUnit;
+    }
+    public get selectedUnit(): string | undefined {
+        return this['selected_unit'];
     }
     public withCount(count: number): AlarmHistoryItemV2Condition {
         this['count'] = count;

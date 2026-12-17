@@ -5,6 +5,7 @@ export class ImageInfo {
     public source?: string;
     private 'swr_path'?: string;
     public category?: string;
+    private 'os_warm_up_name'?: string;
     public constructor(source?: string, swrPath?: string) { 
         this['source'] = source;
         this['swr_path'] = swrPath;
@@ -30,5 +31,15 @@ export class ImageInfo {
     public withCategory(category: string): ImageInfo {
         this['category'] = category;
         return this;
+    }
+    public withOsWarmUpName(osWarmUpName: string): ImageInfo {
+        this['os_warm_up_name'] = osWarmUpName;
+        return this;
+    }
+    public set osWarmUpName(osWarmUpName: string  | undefined) {
+        this['os_warm_up_name'] = osWarmUpName;
+    }
+    public get osWarmUpName(): string | undefined {
+        return this['os_warm_up_name'];
     }
 }

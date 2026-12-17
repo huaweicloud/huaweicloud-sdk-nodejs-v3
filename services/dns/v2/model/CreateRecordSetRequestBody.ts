@@ -1,4 +1,4 @@
-import { Tag } from './Tag';
+import { TagReq } from './TagReq';
 
 
 export class CreateRecordSetRequestBody {
@@ -8,7 +8,7 @@ export class CreateRecordSetRequestBody {
     public status?: string;
     public ttl?: number;
     public records?: Array<string>;
-    public tags?: Array<Tag>;
+    public tags?: Array<TagReq>;
     public constructor(name?: string, type?: string, records?: Array<string>) { 
         this['name'] = name;
         this['type'] = type;
@@ -38,7 +38,7 @@ export class CreateRecordSetRequestBody {
         this['records'] = records;
         return this;
     }
-    public withTags(tags: Array<Tag>): CreateRecordSetRequestBody {
+    public withTags(tags: Array<TagReq>): CreateRecordSetRequestBody {
         this['tags'] = tags;
         return this;
     }

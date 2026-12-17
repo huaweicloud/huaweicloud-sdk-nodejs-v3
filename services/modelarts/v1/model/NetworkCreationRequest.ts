@@ -1,13 +1,13 @@
 import { NetworkMetadataCreation } from './NetworkMetadataCreation';
-import { NetworkSpec } from './NetworkSpec';
+import { NetworkSpecCreation } from './NetworkSpecCreation';
 
 
 export class NetworkCreationRequest {
     public apiVersion?: string;
     public kind?: string;
     public metadata?: NetworkMetadataCreation;
-    public spec?: NetworkSpec;
-    public constructor(apiVersion?: string, kind?: string, metadata?: NetworkMetadataCreation, spec?: NetworkSpec) { 
+    public spec?: NetworkSpecCreation;
+    public constructor(apiVersion?: string, kind?: string, metadata?: NetworkMetadataCreation, spec?: NetworkSpecCreation) { 
         this['apiVersion'] = apiVersion;
         this['kind'] = kind;
         this['metadata'] = metadata;
@@ -25,7 +25,7 @@ export class NetworkCreationRequest {
         this['metadata'] = metadata;
         return this;
     }
-    public withSpec(spec: NetworkSpec): NetworkCreationRequest {
+    public withSpec(spec: NetworkSpecCreation): NetworkCreationRequest {
         this['spec'] = spec;
         return this;
     }

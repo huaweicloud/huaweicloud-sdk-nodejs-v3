@@ -1,6 +1,6 @@
 import { Dimension } from './Dimension';
 import { Notification } from './Notification';
-import { Policy } from './Policy';
+import { PolicyInOneClickAlarm } from './PolicyInOneClickAlarm';
 
 
 export class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
@@ -8,7 +8,7 @@ export class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
     public name?: string;
     public description?: string;
     public namespace?: string;
-    public policies?: Array<Policy>;
+    public policies?: Array<PolicyInOneClickAlarm>;
     public resources?: Array<Array<Dimension>>;
     public type?: EnableOneClickAlarmRequestBodyOneClickUpdateAlarmsTypeEnum | string;
     public enabled?: boolean;
@@ -43,7 +43,7 @@ export class EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
         this['namespace'] = namespace;
         return this;
     }
-    public withPolicies(policies: Array<Policy>): EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
+    public withPolicies(policies: Array<PolicyInOneClickAlarm>): EnableOneClickAlarmRequestBodyOneClickUpdateAlarms {
         this['policies'] = policies;
         return this;
     }

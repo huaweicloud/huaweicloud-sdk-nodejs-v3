@@ -18,11 +18,10 @@ export class Policies {
     public type?: string;
     private 'alarm_level'?: number;
     private 'suppress_duration'?: PoliciesSuppressDurationEnum | number;
-    public constructor(namespace?: string, metricName?: string, period?: number, filter?: string, comparisonOperator?: string, count?: number) { 
+    public constructor(namespace?: string, metricName?: string, period?: number, comparisonOperator?: string, count?: number) { 
         this['namespace'] = namespace;
         this['metric_name'] = metricName;
         this['period'] = period;
-        this['filter'] = filter;
         this['comparison_operator'] = comparisonOperator;
         this['count'] = count;
     }

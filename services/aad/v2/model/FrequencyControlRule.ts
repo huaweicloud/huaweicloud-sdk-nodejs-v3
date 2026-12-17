@@ -1,22 +1,19 @@
 import { ActionInfo } from './ActionInfo';
-import { Condition } from './Condition';
+import { FrequencyControlCondition } from './FrequencyControlCondition';
 import { TagCondition } from './TagCondition';
 
 
 export class FrequencyControlRule {
     public id?: string;
-    public producer?: number;
     public name?: string;
-    public url?: string;
-    private 'limit_num'?: string;
-    private 'limit_period'?: string;
-    private 'lock_time'?: string;
+    private 'limit_num'?: number;
+    private 'limit_period'?: number;
+    private 'lock_time'?: number;
     private 'tag_type'?: string;
     private 'tag_index'?: string;
     private 'tag_condition'?: TagCondition;
     public action?: ActionInfo;
-    public mode?: string;
-    public conditions?: Array<Condition>;
+    public conditions?: Array<FrequencyControlCondition>;
     private 'unlock_num'?: number;
     private 'domain_aggregation'?: boolean;
     private 'region_aggregation'?: boolean;
@@ -28,46 +25,38 @@ export class FrequencyControlRule {
         this['id'] = id;
         return this;
     }
-    public withProducer(producer: number): FrequencyControlRule {
-        this['producer'] = producer;
-        return this;
-    }
     public withName(name: string): FrequencyControlRule {
         this['name'] = name;
         return this;
     }
-    public withUrl(url: string): FrequencyControlRule {
-        this['url'] = url;
-        return this;
-    }
-    public withLimitNum(limitNum: string): FrequencyControlRule {
+    public withLimitNum(limitNum: number): FrequencyControlRule {
         this['limit_num'] = limitNum;
         return this;
     }
-    public set limitNum(limitNum: string  | undefined) {
+    public set limitNum(limitNum: number  | undefined) {
         this['limit_num'] = limitNum;
     }
-    public get limitNum(): string | undefined {
+    public get limitNum(): number | undefined {
         return this['limit_num'];
     }
-    public withLimitPeriod(limitPeriod: string): FrequencyControlRule {
+    public withLimitPeriod(limitPeriod: number): FrequencyControlRule {
         this['limit_period'] = limitPeriod;
         return this;
     }
-    public set limitPeriod(limitPeriod: string  | undefined) {
+    public set limitPeriod(limitPeriod: number  | undefined) {
         this['limit_period'] = limitPeriod;
     }
-    public get limitPeriod(): string | undefined {
+    public get limitPeriod(): number | undefined {
         return this['limit_period'];
     }
-    public withLockTime(lockTime: string): FrequencyControlRule {
+    public withLockTime(lockTime: number): FrequencyControlRule {
         this['lock_time'] = lockTime;
         return this;
     }
-    public set lockTime(lockTime: string  | undefined) {
+    public set lockTime(lockTime: number  | undefined) {
         this['lock_time'] = lockTime;
     }
-    public get lockTime(): string | undefined {
+    public get lockTime(): number | undefined {
         return this['lock_time'];
     }
     public withTagType(tagType: string): FrequencyControlRule {
@@ -104,11 +93,7 @@ export class FrequencyControlRule {
         this['action'] = action;
         return this;
     }
-    public withMode(mode: string): FrequencyControlRule {
-        this['mode'] = mode;
-        return this;
-    }
-    public withConditions(conditions: Array<Condition>): FrequencyControlRule {
+    public withConditions(conditions: Array<FrequencyControlCondition>): FrequencyControlRule {
         this['conditions'] = conditions;
         return this;
     }

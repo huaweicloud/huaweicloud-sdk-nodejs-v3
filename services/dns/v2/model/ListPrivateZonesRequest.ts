@@ -14,6 +14,7 @@ export class ListPrivateZonesRequest {
     private 'sort_dir'?: string;
     private 'enterprise_project_id'?: string;
     private 'router_id'?: string;
+    private 'shared_status'?: string;
     public constructor(type?: string) { 
         this['type'] = type;
     }
@@ -98,5 +99,15 @@ export class ListPrivateZonesRequest {
     }
     public get routerId(): string | undefined {
         return this['router_id'];
+    }
+    public withSharedStatus(sharedStatus: string): ListPrivateZonesRequest {
+        this['shared_status'] = sharedStatus;
+        return this;
+    }
+    public set sharedStatus(sharedStatus: string  | undefined) {
+        this['shared_status'] = sharedStatus;
+    }
+    public get sharedStatus(): string | undefined {
+        return this['shared_status'];
     }
 }

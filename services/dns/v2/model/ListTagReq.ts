@@ -1,12 +1,12 @@
 import { Match } from './Match';
-import { TagValues } from './TagValues';
+import { TagValuesReq } from './TagValuesReq';
 
 
 export class ListTagReq {
-    public tags?: Array<TagValues>;
-    private 'tags_any'?: Array<TagValues>;
-    private 'not_tags'?: Array<TagValues>;
-    private 'not_tags_any'?: Array<TagValues>;
+    public tags?: Array<TagValuesReq>;
+    private 'tags_any'?: Array<TagValuesReq>;
+    private 'not_tags'?: Array<TagValuesReq>;
+    private 'not_tags_any'?: Array<TagValuesReq>;
     public limit?: number;
     public offset?: number;
     public action?: string;
@@ -14,38 +14,38 @@ export class ListTagReq {
     public constructor(action?: string) { 
         this['action'] = action;
     }
-    public withTags(tags: Array<TagValues>): ListTagReq {
+    public withTags(tags: Array<TagValuesReq>): ListTagReq {
         this['tags'] = tags;
         return this;
     }
-    public withTagsAny(tagsAny: Array<TagValues>): ListTagReq {
+    public withTagsAny(tagsAny: Array<TagValuesReq>): ListTagReq {
         this['tags_any'] = tagsAny;
         return this;
     }
-    public set tagsAny(tagsAny: Array<TagValues>  | undefined) {
+    public set tagsAny(tagsAny: Array<TagValuesReq>  | undefined) {
         this['tags_any'] = tagsAny;
     }
-    public get tagsAny(): Array<TagValues> | undefined {
+    public get tagsAny(): Array<TagValuesReq> | undefined {
         return this['tags_any'];
     }
-    public withNotTags(notTags: Array<TagValues>): ListTagReq {
+    public withNotTags(notTags: Array<TagValuesReq>): ListTagReq {
         this['not_tags'] = notTags;
         return this;
     }
-    public set notTags(notTags: Array<TagValues>  | undefined) {
+    public set notTags(notTags: Array<TagValuesReq>  | undefined) {
         this['not_tags'] = notTags;
     }
-    public get notTags(): Array<TagValues> | undefined {
+    public get notTags(): Array<TagValuesReq> | undefined {
         return this['not_tags'];
     }
-    public withNotTagsAny(notTagsAny: Array<TagValues>): ListTagReq {
+    public withNotTagsAny(notTagsAny: Array<TagValuesReq>): ListTagReq {
         this['not_tags_any'] = notTagsAny;
         return this;
     }
-    public set notTagsAny(notTagsAny: Array<TagValues>  | undefined) {
+    public set notTagsAny(notTagsAny: Array<TagValuesReq>  | undefined) {
         this['not_tags_any'] = notTagsAny;
     }
-    public get notTagsAny(): Array<TagValues> | undefined {
+    public get notTagsAny(): Array<TagValuesReq> | undefined {
         return this['not_tags_any'];
     }
     public withLimit(limit: number): ListTagReq {

@@ -1,5 +1,5 @@
-import { AliasTarget } from './AliasTarget';
-import { Tag } from './Tag';
+import { AliasTargetReq } from './AliasTargetReq';
+import { TagReq } from './TagReq';
 
 
 export class CreateRecordSetWithLineRequestBody {
@@ -10,9 +10,9 @@ export class CreateRecordSetWithLineRequestBody {
     public ttl?: number;
     public records?: Array<string>;
     public line?: string;
-    public tags?: Array<Tag>;
+    public tags?: Array<TagReq>;
     public weight?: number;
-    private 'alias_target'?: AliasTarget;
+    private 'alias_target'?: AliasTargetReq;
     public constructor(name?: string, type?: string) { 
         this['name'] = name;
         this['type'] = type;
@@ -45,7 +45,7 @@ export class CreateRecordSetWithLineRequestBody {
         this['line'] = line;
         return this;
     }
-    public withTags(tags: Array<Tag>): CreateRecordSetWithLineRequestBody {
+    public withTags(tags: Array<TagReq>): CreateRecordSetWithLineRequestBody {
         this['tags'] = tags;
         return this;
     }
@@ -53,14 +53,14 @@ export class CreateRecordSetWithLineRequestBody {
         this['weight'] = weight;
         return this;
     }
-    public withAliasTarget(aliasTarget: AliasTarget): CreateRecordSetWithLineRequestBody {
+    public withAliasTarget(aliasTarget: AliasTargetReq): CreateRecordSetWithLineRequestBody {
         this['alias_target'] = aliasTarget;
         return this;
     }
-    public set aliasTarget(aliasTarget: AliasTarget  | undefined) {
+    public set aliasTarget(aliasTarget: AliasTargetReq  | undefined) {
         this['alias_target'] = aliasTarget;
     }
-    public get aliasTarget(): AliasTarget | undefined {
+    public get aliasTarget(): AliasTargetReq | undefined {
         return this['alias_target'];
     }
 }

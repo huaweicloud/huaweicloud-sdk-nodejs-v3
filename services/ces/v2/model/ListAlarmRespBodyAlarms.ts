@@ -1,8 +1,12 @@
 import { AlarmTypeResp } from './AlarmTypeResp';
+import { CompositeOperator } from './CompositeOperator';
+import { NoDataProcessingMode } from './NoDataProcessingMode';
 import { NotificationResp } from './NotificationResp';
+import { OpenMaskedResourceResp } from './OpenMaskedResourceResp';
 import { PolicyResp } from './PolicyResp';
 import { ResourceTagResp } from './ResourceTagResp';
 import { ResourcesInListResp } from './ResourcesInListResp';
+import { RuleTypeResp } from './RuleTypeResp';
 
 
 export class ListAlarmRespBodyAlarms {
@@ -13,7 +17,10 @@ export class ListAlarmRespBodyAlarms {
     public policies?: Array<PolicyResp>;
     public resources?: Array<ResourcesInListResp>;
     public type?: AlarmTypeResp;
+    private 'rule_type'?: RuleTypeResp;
     public enabled?: boolean;
+    private 'ignore_insufficient_data'?: boolean;
+    private 'no_data_processing_mode'?: NoDataProcessingMode;
     private 'notification_enabled'?: boolean;
     private 'alarm_notifications'?: Array<NotificationResp>;
     private 'ok_notifications'?: Array<NotificationResp>;
@@ -25,6 +32,8 @@ export class ListAlarmRespBodyAlarms {
     private 'product_name'?: string;
     private 'resource_level'?: ListAlarmRespBodyAlarmsResourceLevelEnum | string;
     public tags?: Array<ResourceTagResp>;
+    private 'composite_operator'?: CompositeOperator;
+    private 'masked_resources'?: Array<OpenMaskedResourceResp>;
     public constructor() { 
     }
     public withAlarmId(alarmId: string): ListAlarmRespBodyAlarms {
@@ -61,9 +70,39 @@ export class ListAlarmRespBodyAlarms {
         this['type'] = type;
         return this;
     }
+    public withRuleType(ruleType: RuleTypeResp): ListAlarmRespBodyAlarms {
+        this['rule_type'] = ruleType;
+        return this;
+    }
+    public set ruleType(ruleType: RuleTypeResp  | undefined) {
+        this['rule_type'] = ruleType;
+    }
+    public get ruleType(): RuleTypeResp | undefined {
+        return this['rule_type'];
+    }
     public withEnabled(enabled: boolean): ListAlarmRespBodyAlarms {
         this['enabled'] = enabled;
         return this;
+    }
+    public withIgnoreInsufficientData(ignoreInsufficientData: boolean): ListAlarmRespBodyAlarms {
+        this['ignore_insufficient_data'] = ignoreInsufficientData;
+        return this;
+    }
+    public set ignoreInsufficientData(ignoreInsufficientData: boolean  | undefined) {
+        this['ignore_insufficient_data'] = ignoreInsufficientData;
+    }
+    public get ignoreInsufficientData(): boolean | undefined {
+        return this['ignore_insufficient_data'];
+    }
+    public withNoDataProcessingMode(noDataProcessingMode: NoDataProcessingMode): ListAlarmRespBodyAlarms {
+        this['no_data_processing_mode'] = noDataProcessingMode;
+        return this;
+    }
+    public set noDataProcessingMode(noDataProcessingMode: NoDataProcessingMode  | undefined) {
+        this['no_data_processing_mode'] = noDataProcessingMode;
+    }
+    public get noDataProcessingMode(): NoDataProcessingMode | undefined {
+        return this['no_data_processing_mode'];
     }
     public withNotificationEnabled(notificationEnabled: boolean): ListAlarmRespBodyAlarms {
         this['notification_enabled'] = notificationEnabled;
@@ -168,6 +207,26 @@ export class ListAlarmRespBodyAlarms {
     public withTags(tags: Array<ResourceTagResp>): ListAlarmRespBodyAlarms {
         this['tags'] = tags;
         return this;
+    }
+    public withCompositeOperator(compositeOperator: CompositeOperator): ListAlarmRespBodyAlarms {
+        this['composite_operator'] = compositeOperator;
+        return this;
+    }
+    public set compositeOperator(compositeOperator: CompositeOperator  | undefined) {
+        this['composite_operator'] = compositeOperator;
+    }
+    public get compositeOperator(): CompositeOperator | undefined {
+        return this['composite_operator'];
+    }
+    public withMaskedResources(maskedResources: Array<OpenMaskedResourceResp>): ListAlarmRespBodyAlarms {
+        this['masked_resources'] = maskedResources;
+        return this;
+    }
+    public set maskedResources(maskedResources: Array<OpenMaskedResourceResp>  | undefined) {
+        this['masked_resources'] = maskedResources;
+    }
+    public get maskedResources(): Array<OpenMaskedResourceResp> | undefined {
+        return this['masked_resources'];
     }
 }
 

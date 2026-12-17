@@ -2,6 +2,7 @@
 
 export class ShowWorkloadStatisticsRequest {
     private 'pool_name'?: string;
+    public hostip?: Array<string>;
     public constructor(poolName?: string) { 
         this['pool_name'] = poolName;
     }
@@ -14,5 +15,9 @@ export class ShowWorkloadStatisticsRequest {
     }
     public get poolName(): string | undefined {
         return this['pool_name'];
+    }
+    public withHostip(hostip: Array<string>): ShowWorkloadStatisticsRequest {
+        this['hostip'] = hostip;
+        return this;
     }
 }

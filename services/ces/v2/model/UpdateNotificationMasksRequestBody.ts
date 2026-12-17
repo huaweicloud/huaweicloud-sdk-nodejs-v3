@@ -1,25 +1,25 @@
 import { MaskType } from './MaskType';
 import { ProductMetric } from './ProductMetric';
-import { RelationType } from './RelationType';
-import { Resource } from './Resource';
+import { RelationTypeWithoutAlarmRule } from './RelationTypeWithoutAlarmRule';
+import { UpdateNotificationMasksRequestBodyResources } from './UpdateNotificationMasksRequestBodyResources';
 
 
 export class UpdateNotificationMasksRequestBody {
     private 'mask_name'?: string;
     private 'relation_ids'?: Array<string>;
-    private 'relation_type'?: RelationType;
+    private 'relation_type'?: RelationTypeWithoutAlarmRule;
     private 'metric_names'?: Array<string>;
     private 'product_metrics'?: Array<ProductMetric>;
     private 'resource_level'?: UpdateNotificationMasksRequestBodyResourceLevelEnum | string;
     private 'product_name'?: string;
-    public resources?: Array<Resource>;
+    public resources?: Array<UpdateNotificationMasksRequestBodyResources>;
     private 'mask_type'?: MaskType;
     private 'start_date'?: string;
     private 'start_time'?: string;
     private 'end_date'?: string;
     private 'end_time'?: string;
     private 'effective_timezone'?: string;
-    public constructor(maskName?: string, resources?: Array<Resource>, maskType?: MaskType) { 
+    public constructor(maskName?: string, resources?: Array<UpdateNotificationMasksRequestBodyResources>, maskType?: MaskType) { 
         this['mask_name'] = maskName;
         this['resources'] = resources;
         this['mask_type'] = maskType;
@@ -44,14 +44,14 @@ export class UpdateNotificationMasksRequestBody {
     public get relationIds(): Array<string> | undefined {
         return this['relation_ids'];
     }
-    public withRelationType(relationType: RelationType): UpdateNotificationMasksRequestBody {
+    public withRelationType(relationType: RelationTypeWithoutAlarmRule): UpdateNotificationMasksRequestBody {
         this['relation_type'] = relationType;
         return this;
     }
-    public set relationType(relationType: RelationType  | undefined) {
+    public set relationType(relationType: RelationTypeWithoutAlarmRule  | undefined) {
         this['relation_type'] = relationType;
     }
-    public get relationType(): RelationType | undefined {
+    public get relationType(): RelationTypeWithoutAlarmRule | undefined {
         return this['relation_type'];
     }
     public withMetricNames(metricNames: Array<string>): UpdateNotificationMasksRequestBody {
@@ -94,7 +94,7 @@ export class UpdateNotificationMasksRequestBody {
     public get productName(): string | undefined {
         return this['product_name'];
     }
-    public withResources(resources: Array<Resource>): UpdateNotificationMasksRequestBody {
+    public withResources(resources: Array<UpdateNotificationMasksRequestBodyResources>): UpdateNotificationMasksRequestBody {
         this['resources'] = resources;
         return this;
     }

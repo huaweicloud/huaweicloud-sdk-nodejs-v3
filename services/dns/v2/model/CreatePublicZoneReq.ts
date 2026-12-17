@@ -1,4 +1,4 @@
-import { Tag } from './Tag';
+import { TagReq } from './TagReq';
 
 
 export class CreatePublicZoneReq {
@@ -8,7 +8,7 @@ export class CreatePublicZoneReq {
     public email?: string;
     public ttl?: number;
     private 'enterprise_project_id'?: string;
-    public tags?: Array<Tag>;
+    public tags?: Array<TagReq>;
     public constructor(name?: string) { 
         this['name'] = name;
     }
@@ -48,7 +48,7 @@ export class CreatePublicZoneReq {
     public get enterpriseProjectId(): string | undefined {
         return this['enterprise_project_id'];
     }
-    public withTags(tags: Array<Tag>): CreatePublicZoneReq {
+    public withTags(tags: Array<TagReq>): CreatePublicZoneReq {
         this['tags'] = tags;
         return this;
     }

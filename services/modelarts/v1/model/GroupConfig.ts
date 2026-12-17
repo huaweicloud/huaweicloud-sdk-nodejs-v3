@@ -23,12 +23,14 @@ export class GroupConfig {
     private 'running_count'?: number;
     private 'deploy_type'?: string;
     private 'mirror_traffic_enable'?: boolean;
-    private 'mirror_traffic_weight'?: string;
+    private 'mirror_traffic_weight'?: number;
     private 'version_count'?: number;
     private 'workload_type'?: string;
     private 'update_at'?: number;
     public model?: ModelResource;
     private 'advanced_config'?: AdvancedConfig;
+    private 'async_scheduling'?: boolean;
+    private 'agency_name'?: string;
     public constructor(name?: string, weight?: number) { 
         this['name'] = name;
         this['weight'] = weight;
@@ -175,14 +177,14 @@ export class GroupConfig {
     public get mirrorTrafficEnable(): boolean | undefined {
         return this['mirror_traffic_enable'];
     }
-    public withMirrorTrafficWeight(mirrorTrafficWeight: string): GroupConfig {
+    public withMirrorTrafficWeight(mirrorTrafficWeight: number): GroupConfig {
         this['mirror_traffic_weight'] = mirrorTrafficWeight;
         return this;
     }
-    public set mirrorTrafficWeight(mirrorTrafficWeight: string  | undefined) {
+    public set mirrorTrafficWeight(mirrorTrafficWeight: number  | undefined) {
         this['mirror_traffic_weight'] = mirrorTrafficWeight;
     }
-    public get mirrorTrafficWeight(): string | undefined {
+    public get mirrorTrafficWeight(): number | undefined {
         return this['mirror_traffic_weight'];
     }
     public withVersionCount(versionCount: number): GroupConfig {
@@ -228,6 +230,26 @@ export class GroupConfig {
     }
     public get advancedConfig(): AdvancedConfig | undefined {
         return this['advanced_config'];
+    }
+    public withAsyncScheduling(asyncScheduling: boolean): GroupConfig {
+        this['async_scheduling'] = asyncScheduling;
+        return this;
+    }
+    public set asyncScheduling(asyncScheduling: boolean  | undefined) {
+        this['async_scheduling'] = asyncScheduling;
+    }
+    public get asyncScheduling(): boolean | undefined {
+        return this['async_scheduling'];
+    }
+    public withAgencyName(agencyName: string): GroupConfig {
+        this['agency_name'] = agencyName;
+        return this;
+    }
+    public set agencyName(agencyName: string  | undefined) {
+        this['agency_name'] = agencyName;
+    }
+    public get agencyName(): string | undefined {
+        return this['agency_name'];
     }
 }
 

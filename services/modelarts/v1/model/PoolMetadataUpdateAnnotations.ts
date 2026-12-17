@@ -5,6 +5,7 @@ export class PoolMetadataUpdateAnnotations {
     private 'os.modelarts/order.id'?: string;
     private 'os.modelarts.pool/scheduler.queue.strategy'?: string;
     private 'os.modelarts.pool/scheduler.queue.strategy.config'?: string;
+    private 'os.modelarts/fee.install.mode'?: string;
     public constructor() { 
     }
     public withOsModelartsDescription(osModelartsDescription: string): PoolMetadataUpdateAnnotations {
@@ -46,5 +47,15 @@ export class PoolMetadataUpdateAnnotations {
     }
     public get osModelartsPoolSchedulerQueueStrategyConfig(): string | undefined {
         return this['os.modelarts.pool/scheduler.queue.strategy.config'];
+    }
+    public withOsModelartsFeeInstallMode(osModelartsFeeInstallMode: string): PoolMetadataUpdateAnnotations {
+        this['os.modelarts/fee.install.mode'] = osModelartsFeeInstallMode;
+        return this;
+    }
+    public set osModelartsFeeInstallMode(osModelartsFeeInstallMode: string  | undefined) {
+        this['os.modelarts/fee.install.mode'] = osModelartsFeeInstallMode;
+    }
+    public get osModelartsFeeInstallMode(): string | undefined {
+        return this['os.modelarts/fee.install.mode'];
     }
 }

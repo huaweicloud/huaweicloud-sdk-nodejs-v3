@@ -2,6 +2,7 @@ import { AdditionalInfo } from './AdditionalInfo';
 import { AlarmHistoryItemV2AlarmActions } from './AlarmHistoryItemV2AlarmActions';
 import { AlarmHistoryItemV2Condition } from './AlarmHistoryItemV2Condition';
 import { AlarmHistoryItemV2Metric } from './AlarmHistoryItemV2Metric';
+import { AlarmHistoryItemV2OkActions } from './AlarmHistoryItemV2OkActions';
 import { DataPointInfo } from './DataPointInfo';
 
 
@@ -22,7 +23,7 @@ export class AlarmHistoryItemV2 {
     public condition?: AlarmHistoryItemV2Condition;
     private 'additional_info'?: AdditionalInfo;
     private 'alarm_actions'?: Array<AlarmHistoryItemV2AlarmActions>;
-    private 'ok_actions'?: Array<AlarmHistoryItemV2AlarmActions>;
+    private 'ok_actions'?: Array<AlarmHistoryItemV2OkActions>;
     private 'data_points'?: Array<DataPointInfo>;
     private 'mask_status'?: AlarmHistoryItemV2MaskStatusEnum | string;
     public constructor() { 
@@ -151,14 +152,14 @@ export class AlarmHistoryItemV2 {
     public get alarmActions(): Array<AlarmHistoryItemV2AlarmActions> | undefined {
         return this['alarm_actions'];
     }
-    public withOkActions(okActions: Array<AlarmHistoryItemV2AlarmActions>): AlarmHistoryItemV2 {
+    public withOkActions(okActions: Array<AlarmHistoryItemV2OkActions>): AlarmHistoryItemV2 {
         this['ok_actions'] = okActions;
         return this;
     }
-    public set okActions(okActions: Array<AlarmHistoryItemV2AlarmActions>  | undefined) {
+    public set okActions(okActions: Array<AlarmHistoryItemV2OkActions>  | undefined) {
         this['ok_actions'] = okActions;
     }
-    public get okActions(): Array<AlarmHistoryItemV2AlarmActions> | undefined {
+    public get okActions(): Array<AlarmHistoryItemV2OkActions> | undefined {
         return this['ok_actions'];
     }
     public withDataPoints(dataPoints: Array<DataPointInfo>): AlarmHistoryItemV2 {

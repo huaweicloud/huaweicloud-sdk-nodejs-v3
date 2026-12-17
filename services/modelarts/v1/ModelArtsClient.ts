@@ -6,6 +6,7 @@ import { AIServiceInstance } from './model/AIServiceInstance';
 import { AcceptScheduledEventRequest } from './model/AcceptScheduledEventRequest';
 import { AcceptScheduledEventResponse } from './model/AcceptScheduledEventResponse';
 import { AdvancedConfig } from './model/AdvancedConfig';
+import { AdvancedConfigResponse } from './model/AdvancedConfigResponse';
 import { Affinity } from './model/Affinity';
 import { AffinityOS } from './model/AffinityOS';
 import { AffinityResponse } from './model/AffinityResponse';
@@ -59,6 +60,7 @@ import { AttachDevServerVolumeResponse } from './model/AttachDevServerVolumeResp
 import { AttachDynamicStorageRequest } from './model/AttachDynamicStorageRequest';
 import { AttachDynamicStorageResponse } from './model/AttachDynamicStorageResponse';
 import { AttachServerVolumeRequest } from './model/AttachServerVolumeRequest';
+import { AttachableQuantityVO } from './model/AttachableQuantityVO';
 import { AuthGrantRequest } from './model/AuthGrantRequest';
 import { AuthRequests } from './model/AuthRequests';
 import { AuthorizationRequest } from './model/AuthorizationRequest';
@@ -69,7 +71,6 @@ import { AutoStop } from './model/AutoStop';
 import { Available } from './model/Available';
 import { BatchActionDevServerIds } from './model/BatchActionDevServerIds';
 import { BatchBindApiKeyRequest } from './model/BatchBindApiKeyRequest';
-import { BatchBindApiKeyRequestKeyIds } from './model/BatchBindApiKeyRequestKeyIds';
 import { BatchBindInferApiKeysRequest } from './model/BatchBindInferApiKeysRequest';
 import { BatchBindInferApiKeysResponse } from './model/BatchBindInferApiKeysResponse';
 import { BatchBindPoolNodesReq } from './model/BatchBindPoolNodesReq';
@@ -79,6 +80,8 @@ import { BatchCreatePoolTagsRequest } from './model/BatchCreatePoolTagsRequest';
 import { BatchCreatePoolTagsResponse } from './model/BatchCreatePoolTagsResponse';
 import { BatchCreateServiceOpensRequest } from './model/BatchCreateServiceOpensRequest';
 import { BatchCreateServiceOpensResponse } from './model/BatchCreateServiceOpensResponse';
+import { BatchDeleteInferDeploymentPodRequest } from './model/BatchDeleteInferDeploymentPodRequest';
+import { BatchDeleteInferDeploymentPodResponse } from './model/BatchDeleteInferDeploymentPodResponse';
 import { BatchDeleteInferIntranetConnectionsRequest } from './model/BatchDeleteInferIntranetConnectionsRequest';
 import { BatchDeleteInferIntranetConnectionsResponse } from './model/BatchDeleteInferIntranetConnectionsResponse';
 import { BatchDeleteInferServicesRequest } from './model/BatchDeleteInferServicesRequest';
@@ -86,6 +89,9 @@ import { BatchDeleteInferServicesResponse } from './model/BatchDeleteInferServic
 import { BatchDeleteJobItem } from './model/BatchDeleteJobItem';
 import { BatchDeleteJobMetadata } from './model/BatchDeleteJobMetadata';
 import { BatchDeleteJobsReq } from './model/BatchDeleteJobsReq';
+import { BatchDeletePodFailureItem } from './model/BatchDeletePodFailureItem';
+import { BatchDeletePodRequestBody } from './model/BatchDeletePodRequestBody';
+import { BatchDeletePodSuccessItem } from './model/BatchDeletePodSuccessItem';
 import { BatchDeletePoolNodesRequest } from './model/BatchDeletePoolNodesRequest';
 import { BatchDeletePoolNodesResponse } from './model/BatchDeletePoolNodesResponse';
 import { BatchDeletePoolTagsRequest } from './model/BatchDeletePoolTagsRequest';
@@ -107,6 +113,9 @@ import { BatchRebootPoolNodesRequestBody } from './model/BatchRebootPoolNodesReq
 import { BatchRebootPoolNodesResponse } from './model/BatchRebootPoolNodesResponse';
 import { BatchResetPoolNodesRequest } from './model/BatchResetPoolNodesRequest';
 import { BatchResetPoolNodesResponse } from './model/BatchResetPoolNodesResponse';
+import { BatchResizeEvaluatePoolNodesRequest } from './model/BatchResizeEvaluatePoolNodesRequest';
+import { BatchResizeEvaluatePoolNodesResponse } from './model/BatchResizeEvaluatePoolNodesResponse';
+import { BatchResizeEvaluationPoolNodesRequestBody } from './model/BatchResizeEvaluationPoolNodesRequestBody';
 import { BatchResizePoolNodesRequest } from './model/BatchResizePoolNodesRequest';
 import { BatchResizePoolNodesResponse } from './model/BatchResizePoolNodesResponse';
 import { BatchResizeRequestBody } from './model/BatchResizeRequestBody';
@@ -170,6 +179,7 @@ import { CountResourceInstancesReqTags } from './model/CountResourceInstancesReq
 import { CountTrainingJobsByTagsRequest } from './model/CountTrainingJobsByTagsRequest';
 import { CountTrainingJobsByTagsResponse } from './model/CountTrainingJobsByTagsResponse';
 import { Cpu } from './model/Cpu';
+import { CpuResource } from './model/CpuResource';
 import { CreateAlgorithmRequest } from './model/CreateAlgorithmRequest';
 import { CreateAlgorithmResponse } from './model/CreateAlgorithmResponse';
 import { CreateAlgorithmVersionToGalleryBody } from './model/CreateAlgorithmVersionToGalleryBody';
@@ -332,6 +342,8 @@ import { DeleteNotebookRequest } from './model/DeleteNotebookRequest';
 import { DeleteNotebookResponse } from './model/DeleteNotebookResponse';
 import { DeleteNotebookTagsRequest } from './model/DeleteNotebookTagsRequest';
 import { DeleteNotebookTagsResponse } from './model/DeleteNotebookTagsResponse';
+import { DeletePluginRequest } from './model/DeletePluginRequest';
+import { DeletePluginResponse } from './model/DeletePluginResponse';
 import { DeletePoolRequest } from './model/DeletePoolRequest';
 import { DeletePoolResponse } from './model/DeletePoolResponse';
 import { DeleteServicesRequest } from './model/DeleteServicesRequest';
@@ -355,6 +367,7 @@ import { DeleteWorkflowSubscriptionResponse } from './model/DeleteWorkflowSubscr
 import { DeleteWorkspaceRequest } from './model/DeleteWorkspaceRequest';
 import { DeleteWorkspaceResponse } from './model/DeleteWorkspaceResponse';
 import { DependArg } from './model/DependArg';
+import { DeploymentStatusCount } from './model/DeploymentStatusCount';
 import { DeploymentTaskLimit } from './model/DeploymentTaskLimit';
 import { DetachDevServerPortRequest } from './model/DetachDevServerPortRequest';
 import { DetachDevServerPortResponse } from './model/DetachDevServerPortResponse';
@@ -370,6 +383,7 @@ import { DevServerTaskResponse } from './model/DevServerTaskResponse';
 import { DevServerTemplateListResponse } from './model/DevServerTemplateListResponse';
 import { Disk } from './model/Disk';
 import { DiskResponse } from './model/DiskResponse';
+import { DisplayInfo } from './model/DisplayInfo';
 import { DockerLvmConfig } from './model/DockerLvmConfig';
 import { Domain } from './model/Domain';
 import { DownLoadPathReq } from './model/DownLoadPathReq';
@@ -393,11 +407,14 @@ import { ExecuteOptions } from './model/ExecuteOptions';
 import { ExecutionAction } from './model/ExecutionAction';
 import { ExecutionActionPolicy } from './model/ExecutionActionPolicy';
 import { ExecutionBrief } from './model/ExecutionBrief';
+import { ExpressGateway } from './model/ExpressGateway';
+import { ExpressGatewayStatus } from './model/ExpressGatewayStatus';
 import { Extend } from './model/Extend';
 import { FileInfo } from './model/FileInfo';
 import { FileResponse } from './model/FileResponse';
 import { Filter } from './model/Filter';
 import { Flavor } from './model/Flavor';
+import { FlavorCreatingStepVO } from './model/FlavorCreatingStepVO';
 import { FlavorDetail } from './model/FlavorDetail';
 import { FlavorInfo } from './model/FlavorInfo';
 import { FlavorInfoResponse } from './model/FlavorInfoResponse';
@@ -457,6 +474,8 @@ import { HyperinstanceGroupCreateRequest } from './model/HyperinstanceGroupCreat
 import { HyperinstanceGroupResponse } from './model/HyperinstanceGroupResponse';
 import { HyperinstanceGroupsCapacityRequest } from './model/HyperinstanceGroupsCapacityRequest';
 import { I18nDescription } from './model/I18nDescription';
+import { IdleAutoRecovery } from './model/IdleAutoRecovery';
+import { IdleAutoRecoveryDefaults } from './model/IdleAutoRecoveryDefaults';
 import { Image } from './model/Image';
 import { ImageCreateReq } from './model/ImageCreateReq';
 import { ImageGroup } from './model/ImageGroup';
@@ -480,6 +499,7 @@ import { InputDataInfoRespObs } from './model/InputDataInfoRespObs';
 import { InputRemoteConstraint } from './model/InputRemoteConstraint';
 import { InputResp } from './model/InputResp';
 import { InputRespRemoteConstraint } from './model/InputRespRemoteConstraint';
+import { InternalAccess } from './model/InternalAccess';
 import { IntranetConnectionDeleteRequest } from './model/IntranetConnectionDeleteRequest';
 import { IntranetConnectionInfo } from './model/IntranetConnectionInfo';
 import { IntranetConnectionModifyRequest } from './model/IntranetConnectionModifyRequest';
@@ -675,6 +695,7 @@ import { MainContainerCustomizedFlavor } from './model/MainContainerCustomizedFl
 import { MasJobConfig } from './model/MasJobConfig';
 import { Match } from './model/Match';
 import { Memory } from './model/Memory';
+import { MemoryResource } from './model/MemoryResource';
 import { MetricObject } from './model/MetricObject';
 import { MetricTableItem } from './model/MetricTableItem';
 import { Metrics } from './model/Metrics';
@@ -703,8 +724,11 @@ import { NetworkMetadataCreation } from './model/NetworkMetadataCreation';
 import { NetworkMetadataLabels } from './model/NetworkMetadataLabels';
 import { NetworkMetadataUpdate } from './model/NetworkMetadataUpdate';
 import { NetworkSpec } from './model/NetworkSpec';
+import { NetworkSpecCreation } from './model/NetworkSpecCreation';
 import { NetworkSpecUpdate } from './model/NetworkSpecUpdate';
 import { NetworkStatus } from './model/NetworkStatus';
+import { NetworkTopologyNode } from './model/NetworkTopologyNode';
+import { NetworkUpdateLabels } from './model/NetworkUpdateLabels';
 import { NetworkUpdateRequest } from './model/NetworkUpdateRequest';
 import { Nfs } from './model/Nfs';
 import { NfsResp } from './model/NfsResp';
@@ -713,16 +737,22 @@ import { NodeBatchMigrationRequest } from './model/NodeBatchMigrationRequest';
 import { NodeConfigTemplateMeta } from './model/NodeConfigTemplateMeta';
 import { NodeConfigTemplateSpec } from './model/NodeConfigTemplateSpec';
 import { NodeDriver } from './model/NodeDriver';
+import { NodeDriverStatus } from './model/NodeDriverStatus';
 import { NodeEvent } from './model/NodeEvent';
+import { NodeFault } from './model/NodeFault';
+import { NodeFragmentation } from './model/NodeFragmentation';
 import { NodeLabels } from './model/NodeLabels';
 import { NodeListMetadata } from './model/NodeListMetadata';
 import { NodeMetadata } from './model/NodeMetadata';
 import { NodeNetwork } from './model/NodeNetwork';
+import { NodePluginCondition } from './model/NodePluginCondition';
 import { NodePool } from './model/NodePool';
 import { NodePoolMetadata } from './model/NodePoolMetadata';
 import { NodePoolSpec } from './model/NodePoolSpec';
 import { NodePoolStatus } from './model/NodePoolStatus';
 import { NodePoolStatusResources } from './model/NodePoolStatusResources';
+import { NodeResizeEvaluationParams } from './model/NodeResizeEvaluationParams';
+import { NodeResizeEvaluationTargetCreatingStepTemplate } from './model/NodeResizeEvaluationTargetCreatingStepTemplate';
 import { NodeResizeParams } from './model/NodeResizeParams';
 import { NodeResource } from './model/NodeResource';
 import { NodeSelector } from './model/NodeSelector';
@@ -773,6 +803,8 @@ import { OperatorArgTypeEnum } from './model/OperatorArgTypeEnum';
 import { OperatorArgument } from './model/OperatorArgument';
 import { OrderDetailItem } from './model/OrderDetailItem';
 import { Os } from './model/Os';
+import { OsVersion } from './model/OsVersion';
+import { Osvo } from './model/Osvo';
 import { Output } from './model/Output';
 import { OutputModel } from './model/OutputModel';
 import { OutputModelResp } from './model/OutputModelResp';
@@ -785,6 +817,7 @@ import { ParameterConstraint } from './model/ParameterConstraint';
 import { ParameterI18nDescription } from './model/ParameterI18nDescription';
 import { Parameters } from './model/Parameters';
 import { ParametersConstraint } from './model/ParametersConstraint';
+import { ParentRemainingAvailable } from './model/ParentRemainingAvailable';
 import { PatchNetworkRequest } from './model/PatchNetworkRequest';
 import { PatchNetworkResponse } from './model/PatchNetworkResponse';
 import { PatchNodeConfigRequest } from './model/PatchNodeConfigRequest';
@@ -794,6 +827,9 @@ import { PatchNodePoolMetaVO } from './model/PatchNodePoolMetaVO';
 import { PatchNodePoolRequest } from './model/PatchNodePoolRequest';
 import { PatchNodePoolRequestBody } from './model/PatchNodePoolRequestBody';
 import { PatchNodePoolResponse } from './model/PatchNodePoolResponse';
+import { PatchPluginRequest } from './model/PatchPluginRequest';
+import { PatchPluginRequestBody } from './model/PatchPluginRequestBody';
+import { PatchPluginResponse } from './model/PatchPluginResponse';
 import { PatchPoolRequest } from './model/PatchPoolRequest';
 import { PatchPoolResponse } from './model/PatchPoolResponse';
 import { PeerConnectionItem } from './model/PeerConnectionItem';
@@ -809,6 +845,7 @@ import { PluginTemplateSpec } from './model/PluginTemplateSpec';
 import { PluginTemplateSpecV2 } from './model/PluginTemplateSpecV2';
 import { PluginTemplateV2 } from './model/PluginTemplateV2';
 import { PluginTemplateVersionV2 } from './model/PluginTemplateVersionV2';
+import { PodSpecResp } from './model/PodSpecResp';
 import { Pool } from './model/Pool';
 import { PoolAnnotationsCreation } from './model/PoolAnnotationsCreation';
 import { PoolDriver } from './model/PoolDriver';
@@ -833,6 +870,7 @@ import { PoolResource } from './model/PoolResource';
 import { PoolResourceFlavor } from './model/PoolResourceFlavor';
 import { PoolResourceFlavorCount } from './model/PoolResourceFlavorCount';
 import { PoolResourceFlavorExtendParams } from './model/PoolResourceFlavorExtendParams';
+import { PoolScopePlugin } from './model/PoolScopePlugin';
 import { PoolSpecCreation } from './model/PoolSpecCreation';
 import { PoolSpecCreationNetwork } from './model/PoolSpecCreationNetwork';
 import { PoolSpecModel } from './model/PoolSpecModel';
@@ -856,6 +894,7 @@ import { PoolStatusResources } from './model/PoolStatusResources';
 import { PoolStatusScope } from './model/PoolStatusScope';
 import { PoolTag } from './model/PoolTag';
 import { PoolUpdateRequest } from './model/PoolUpdateRequest';
+import { PortConfig } from './model/PortConfig';
 import { PredictUrlResponse } from './model/PredictUrlResponse';
 import { PreferredAffinity } from './model/PreferredAffinity';
 import { PreferredSchedulingTerm } from './model/PreferredSchedulingTerm';
@@ -880,6 +919,7 @@ import { RegisterImageRequest } from './model/RegisterImageRequest';
 import { RegisterImageResponse } from './model/RegisterImageResponse';
 import { ReinstallDevServerOSRequest } from './model/ReinstallDevServerOSRequest';
 import { ReinstallDevServerOSResponse } from './model/ReinstallDevServerOSResponse';
+import { RemainingAvailable } from './model/RemainingAvailable';
 import { Remote } from './model/Remote';
 import { RemoteConstraint } from './model/RemoteConstraint';
 import { RemoteObs } from './model/RemoteObs';
@@ -895,6 +935,7 @@ import { ResetNodesRequest } from './model/ResetNodesRequest';
 import { ResetNodesRequestNodeConfig } from './model/ResetNodesRequestNodeConfig';
 import { ResetNodesRequestRollingConfig } from './model/ResetNodesRequestRollingConfig';
 import { ResidualResources } from './model/ResidualResources';
+import { ResizeEvaluationNodeInfo } from './model/ResizeEvaluationNodeInfo';
 import { ResizeNodeInfo } from './model/ResizeNodeInfo';
 import { Resource } from './model/Resource';
 import { ResourceExtendParams } from './model/ResourceExtendParams';
@@ -910,10 +951,16 @@ import { ResourceFlavorXpu } from './model/ResourceFlavorXpu';
 import { ResourceInstance } from './model/ResourceInstance';
 import { ResourceInstancesFilterReq } from './model/ResourceInstancesFilterReq';
 import { ResourceMetricsMetadata } from './model/ResourceMetricsMetadata';
+import { ResourceQuantity } from './model/ResourceQuantity';
 import { ResourceQuota } from './model/ResourceQuota';
 import { ResourceRequirement } from './model/ResourceRequirement';
 import { ResourceRequirementVO } from './model/ResourceRequirementVO';
+import { ResourceSummary } from './model/ResourceSummary';
+import { ResourceUsageDetail } from './model/ResourceUsageDetail';
 import { RetentionPolicy } from './model/RetentionPolicy';
+import { RetryEnablePoolScopeRequest } from './model/RetryEnablePoolScopeRequest';
+import { RetryEnablePoolScopeResponse } from './model/RetryEnablePoolScopeResponse';
+import { RetryScopeRequest } from './model/RetryScopeRequest';
 import { RewardAttrs } from './model/RewardAttrs';
 import { RoleReplica } from './model/RoleReplica';
 import { RollingUpdate } from './model/RollingUpdate';
@@ -922,6 +969,7 @@ import { RootVolume } from './model/RootVolume';
 import { RunUserInfo } from './model/RunUserInfo';
 import { RunUserRequest } from './model/RunUserRequest';
 import { RunningRecord } from './model/RunningRecord';
+import { RunningResource } from './model/RunningResource';
 import { RuntimeConfigCreateRequest } from './model/RuntimeConfigCreateRequest';
 import { RuntimeConfigResponse } from './model/RuntimeConfigResponse';
 import { RuntimeConfigUpdateRequest } from './model/RuntimeConfigUpdateRequest';
@@ -987,6 +1035,7 @@ import { ServiceSecurityConfig } from './model/ServiceSecurityConfig';
 import { ServiceStatusItem } from './model/ServiceStatusItem';
 import { ServiceUpdateRequest } from './model/ServiceUpdateRequest';
 import { ServiceVersionResponse } from './model/ServiceVersionResponse';
+import { SfsTurboConnectionItem } from './model/SfsTurboConnectionItem';
 import { SfsTurboConnectionStatus } from './model/SfsTurboConnectionStatus';
 import { ShowAlgorithmByUuidRequest } from './model/ShowAlgorithmByUuidRequest';
 import { ShowAlgorithmByUuidResponse } from './model/ShowAlgorithmByUuidResponse';
@@ -1040,10 +1089,14 @@ import { ShowInferHraRequest } from './model/ShowInferHraRequest';
 import { ShowInferHraResponse } from './model/ShowInferHraResponse';
 import { ShowInferServiceClusterRequest } from './model/ShowInferServiceClusterRequest';
 import { ShowInferServiceClusterResponse } from './model/ShowInferServiceClusterResponse';
+import { ShowInferServiceExecutionRequest } from './model/ShowInferServiceExecutionRequest';
+import { ShowInferServiceExecutionResponse } from './model/ShowInferServiceExecutionResponse';
 import { ShowInferServiceRequest } from './model/ShowInferServiceRequest';
 import { ShowInferServiceResponse } from './model/ShowInferServiceResponse';
 import { ShowInferServiceTagsRequest } from './model/ShowInferServiceTagsRequest';
 import { ShowInferServiceTagsResponse } from './model/ShowInferServiceTagsResponse';
+import { ShowJobRequest } from './model/ShowJobRequest';
+import { ShowJobResponse } from './model/ShowJobResponse';
 import { ShowLeaseRequest } from './model/ShowLeaseRequest';
 import { ShowLeaseResponse } from './model/ShowLeaseResponse';
 import { ShowNetworkAvailableIpRequest } from './model/ShowNetworkAvailableIpRequest';
@@ -1064,10 +1117,14 @@ import { ShowOsConfigRequest } from './model/ShowOsConfigRequest';
 import { ShowOsConfigResponse } from './model/ShowOsConfigResponse';
 import { ShowOsQuotaRequest } from './model/ShowOsQuotaRequest';
 import { ShowOsQuotaResponse } from './model/ShowOsQuotaResponse';
+import { ShowPluginRequest } from './model/ShowPluginRequest';
+import { ShowPluginResponse } from './model/ShowPluginResponse';
 import { ShowPluginTemplateRequest } from './model/ShowPluginTemplateRequest';
 import { ShowPluginTemplateResponse } from './model/ShowPluginTemplateResponse';
 import { ShowPoolMonitorRequest } from './model/ShowPoolMonitorRequest';
 import { ShowPoolMonitorResponse } from './model/ShowPoolMonitorResponse';
+import { ShowPoolNetworkTopologyRequest } from './model/ShowPoolNetworkTopologyRequest';
+import { ShowPoolNetworkTopologyResponse } from './model/ShowPoolNetworkTopologyResponse';
 import { ShowPoolNodeConfigRequest } from './model/ShowPoolNodeConfigRequest';
 import { ShowPoolNodeConfigResponse } from './model/ShowPoolNodeConfigResponse';
 import { ShowPoolNodeConfigTemplateRequest } from './model/ShowPoolNodeConfigTemplateRequest';
@@ -1082,6 +1139,8 @@ import { ShowPoolStatisticsRequest } from './model/ShowPoolStatisticsRequest';
 import { ShowPoolStatisticsResponse } from './model/ShowPoolStatisticsResponse';
 import { ShowPoolTagsRequest } from './model/ShowPoolTagsRequest';
 import { ShowPoolTagsResponse } from './model/ShowPoolTagsResponse';
+import { ShowResourceFlavorRequest } from './model/ShowResourceFlavorRequest';
+import { ShowResourceFlavorResponse } from './model/ShowResourceFlavorResponse';
 import { ShowSaveImageJobRequest } from './model/ShowSaveImageJobRequest';
 import { ShowSaveImageJobResponse } from './model/ShowSaveImageJobResponse';
 import { ShowSearchAlgorithmsRequest } from './model/ShowSearchAlgorithmsRequest';
@@ -1175,11 +1234,14 @@ import { StopNotebookResponse } from './model/StopNotebookResponse';
 import { StopTrainingJobRequest } from './model/StopTrainingJobRequest';
 import { StopTrainingJobResponse } from './model/StopTrainingJobResponse';
 import { SubStage } from './model/SubStage';
+import { Subnet } from './model/Subnet';
 import { SubnetIpAvailability } from './model/SubnetIpAvailability';
+import { SubnetStatus } from './model/SubnetStatus';
 import { Subscription } from './model/Subscription';
 import { SuccessResponse } from './model/SuccessResponse';
 import { Summary } from './model/Summary';
 import { SummaryResp } from './model/SummaryResp';
+import { SuperCreatingStep } from './model/SuperCreatingStep';
 import { SwitchInferDeploymentVersionRequest } from './model/SwitchInferDeploymentVersionRequest';
 import { SwitchInferDeploymentVersionRequestBody } from './model/SwitchInferDeploymentVersionRequestBody';
 import { SwitchInferDeploymentVersionResponse } from './model/SwitchInferDeploymentVersionResponse';
@@ -1190,6 +1252,7 @@ import { SyncImageResponse } from './model/SyncImageResponse';
 import { Tag } from './model/Tag';
 import { TagRequest } from './model/TagRequest';
 import { TagsResponse } from './model/TagsResponse';
+import { Taint } from './model/Taint';
 import { Taints } from './model/Taints';
 import { Task } from './model/Task';
 import { TaskAlgorithm } from './model/TaskAlgorithm';
@@ -1265,6 +1328,9 @@ import { UpdateInferServiceResponse } from './model/UpdateInferServiceResponse';
 import { UpdateIntranetConnectionRequestBody } from './model/UpdateIntranetConnectionRequestBody';
 import { UpdateNotebookRequest } from './model/UpdateNotebookRequest';
 import { UpdateNotebookResponse } from './model/UpdateNotebookResponse';
+import { UpdatePoolTagsRequest } from './model/UpdatePoolTagsRequest';
+import { UpdatePoolTagsResponse } from './model/UpdatePoolTagsResponse';
+import { UpdateResourceTagsRequest } from './model/UpdateResourceTagsRequest';
 import { UpdateServerRequest } from './model/UpdateServerRequest';
 import { UpdateWorkflowExecutionRequest } from './model/UpdateWorkflowExecutionRequest';
 import { UpdateWorkflowExecutionResponse } from './model/UpdateWorkflowExecutionResponse';
@@ -1303,6 +1369,7 @@ import { VolumeGroupConfig } from './model/VolumeGroupConfig';
 import { VolumeMountRequest } from './model/VolumeMountRequest';
 import { VolumeRes } from './model/VolumeRes';
 import { VolumeResponse } from './model/VolumeResponse';
+import { VolumeUpdateRequest } from './model/VolumeUpdateRequest';
 import { VolumeVO } from './model/VolumeVO';
 import { Workflow } from './model/Workflow';
 import { WorkflowAsset } from './model/WorkflowAsset';
@@ -1536,6 +1603,28 @@ export class ModelArtsClient {
     }
 
     /**
+     * 本接口用于批量删除同个实例下指定的多个Pod，适用于需要清理或释放不再使用的Pod资源的场景。调用此接口前，确保已具备相应的删除权限，并提供有效的Pod ID列表。删除成功后，指定的Pod将被彻底移除，不再对任何服务请求生效。如果提供的Pod ID无效、Pod已删除或权限不足，将返回相应的异常信息，提示用户检查输入数据的有效性和权限。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 批量删除Pod
+     * @param {string} serviceId **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
+     * @param {string} deploymentName **参数解释：** \&quot;infer-\&quot;+部署id，在创建部署时即可在返回体中获取，也可通过查询服务部署列表获取当前用户拥有的部署，其id字段即为部署id。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} instanceName **参数解释：** 服务实例名字，可以为all，为all时去查询所有的服务实例。 **约束限制：** 不涉及。 **取值范围：** 服务实例名字。 **默认取值：** 不涉及。
+     * @param {BatchDeletePodRequestBody} batchDeleteInferDeploymentPodRequestBody 批量删除的pod ID列表
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public batchDeleteInferDeploymentPod(batchDeleteInferDeploymentPodRequest?: BatchDeleteInferDeploymentPodRequest): Promise<BatchDeleteInferDeploymentPodResponse> {
+        const options = ParamCreater().batchDeleteInferDeploymentPod(batchDeleteInferDeploymentPodRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 本接口用于批量删除指定的内网接入点，适用于需要清理多个不再使用的内网接入点的场景。调用此接口前，确保已具备相应的删除权限，并提供一个有效的内网接入点ID列表。删除成功后，所指定的内网接入点将被彻底移除，不再对任何服务生效。如果提供的内网接入点ID列表中包含无效或已删除的ID，将返回相应的异常信息，提示用户检查ID的有效性。此外，如果调用时出现权限不足或其他系统异常，也将返回相应的异常信息，提示用户检查权限或联系技术支持。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -1745,6 +1834,26 @@ export class ModelArtsClient {
      */
     public batchResetPoolNodes(batchResetPoolNodesRequest?: BatchResetPoolNodesRequest): Promise<BatchResetPoolNodesResponse> {
         const options = ParamCreater().batchResetPoolNodes(batchResetPoolNodesRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 节点规格变更评估接口用于根据资源池的超节点批次信息，评估并返回当前超节点可扩缩容的资源规格步长列表。该接口适用于以下场景：当用户需规划A3超节点的纵向扩缩容方案、评估不同规格的可行性或优化资源利用率时，可通过此接口获取符合资源池约束条件的规格选项。使用该接口的前提条件包括：目标资源池已存在且用户具备管理员权限，超节点批次信息完整且资源池配置支持目标规格（如硬件兼容性、网络策略匹配），同时需提供有效的资源池标识符及超节点批次ID作为输入参数。操作完成后，接口将返回可选规格步长列表，包含最大/最小规格范围及变更约束说明。若资源池不存在、用户权限不足、超节点批次信息缺失或资源池配置不支持目标规格，接口将返回对应错误信息（如404未找到资源池、403权限拒绝、400参数校验失败等）。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 节点规格变更评估
+     * @param {string} poolName **参数解释**：资源池ID。取值资源池详情的metadata.name字段。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {BatchResizeEvaluationPoolNodesRequestBody} batchResizeEvaluationPoolNodesRequestBody **参数解释**：超节点扩缩容前资源规格步长评估筛选的请求体。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public batchResizeEvaluatePoolNodes(batchResizeEvaluatePoolNodesRequest?: BatchResizeEvaluatePoolNodesRequest): Promise<BatchResizeEvaluatePoolNodesResponse> {
+        const options = ParamCreater().batchResizeEvaluatePoolNodes(batchResizeEvaluatePoolNodesRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -2921,8 +3030,8 @@ export class ModelArtsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 删除Pod
-     * @param {string} id **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
-     * @param {string} deploymentName **参数解释：** 部署名称，在创建部署时即可在返回体中获取，也可通过查询服务部署列表获取当前用户拥有的部署，其name字段即为部署名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} serviceId **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
+     * @param {string} deploymentName **参数解释：** \&quot;infer-\&quot;+部署id，在创建部署时即可在返回体中获取，也可通过查询服务部署列表获取当前用户拥有的部署，其id字段即为部署id。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} instanceName **参数解释：** 服务实例名字，可以为all，为all时去查询所有的服务实例。 **约束限制：** 不涉及。 **取值范围：** 服务实例名字。 **默认取值：** 不涉及。
      * @param {string} name **参数解释：** 服务实例pod名字，可以为all，为all时去查询所有的服务实例。 **约束限制：** 不涉及。 **取值范围：** 服务实例名字。 **默认取值：** 不涉及。
      * @param {boolean} [force] **参数解释：** 是否强制删除。 **约束限制：** 不涉及。 **取值范围：** - true：是，强制删除 - false：否，不强制删除 **默认取值：** false。
@@ -3015,6 +3124,26 @@ export class ModelArtsClient {
      */
     public deleteNodePool(deleteNodePoolRequest?: DeleteNodePoolRequest): Promise<DeleteNodePoolResponse> {
         const options = ParamCreater().deleteNodePool(deleteNodePoolRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 删除插件接口用于移除已部署的插件实例。该接口适用于以下场景：当插件功能不再需要、需要升级替换旧版本插件或插件配置错误需清理时，管理员可通过此接口删除指定插件。使用该接口的前提条件是目标插件实例必须已存在且处于可删除状态，调用者需具备系统管理员权限，且插件未被其他服务或配置依赖。删除操作完成后，插件实例及其关联的配置数据、运行时资源将被永久清除。若插件实例不存在、用户权限不足或插件存在依赖关系，接口将返回对应的错误信息（如\&quot;404 Not Found\&quot;、\&quot;403 Forbidden\&quot;或\&quot;409 Conflict\&quot;）。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 删除插件
+     * @param {string} poolName **参数解释**：资源池名称。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {string} templateName **参数解释**：插件模板名称。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public deletePlugin(deletePluginRequest?: DeletePluginRequest): Promise<DeletePluginResponse> {
+        const options = ParamCreater().deletePlugin(deletePluginRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -3998,7 +4127,7 @@ export class ModelArtsClient {
      * @param {string} [keyId] **参数解释：** apikey_id，在[创建API_KEY](CreateInferApiKey.xml)时即可在返回体中获取，也可通过[查询api-keys列表](ListInferApiKeys.xml)获取当前用户拥有的apikey，其中key_id字段即为apikey_id。 **约束限制：** 不涉及。 **取值范围：** apikey_id只能由英文小写字母、数字组成，且长度为32个字符。 **默认取值：** 不涉及。
      * @param {number} [limit] **参数解释：** 指定返回的最大条目数。 **约束限制：** 不涉及。 **取值范围：** [1,500] **默认取值：** 10。
      * @param {number} [offset] **参数解释：** 分页列表查询的偏移量。 **约束限制：** offset必须是limit的整数倍。 **取值范围：** 不涉及。 **默认取值：** 0。
-     * @param {string} [workspaceId] **参数解释：** 工作空间ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [workspaceId] **参数解释：** 工作空间ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** \&quot;0\&quot;。
      * @param {boolean} [withUserScope] **参数解释：** 是否查询鉴权范围为USER类型的API KEY，当同时指定service_id时可查询该服务所有可访问的API KEY。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** false。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -4039,8 +4168,8 @@ export class ModelArtsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询服务部署实例列表
-     * @param {string} id **参数解释：** 服务唯一id
-     * @param {string} name **参数解释：** 服务部署名字，可以为all
+     * @param {string} serviceId **参数解释：** 服务唯一id
+     * @param {string} deploymentId **参数解释：** 服务部署id，可以为all
      * @param {Array<string>} [status] **参数解释：** 服务实例状态，一次支持多种状态筛选，多种状态以\&quot;,\&quot;连接，不能存在空格。默认不过滤。取值范围有4种RUNNING（运行中）、ERROR（错误）、INIT（初始化）、DELETED（已删除)。 **约束限制：** 不涉及。
      * @param {number} [limit] **参数解释：** 指定每一页返回的最大条目数。 **约束限制：** 不涉及。 **取值范围：** [1,500] **默认取值：** 10。
      * @param {string} [offset] **参数解释：** 分页列表的起始页。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 0。
@@ -4063,8 +4192,8 @@ export class ModelArtsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询Pod事件
-     * @param {string} id **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
-     * @param {string} deploymentName **参数解释：** 部署名称，在创建部署时即可在返回体中获取，也可通过查询服务部署列表获取当前用户拥有的部署，其name字段即为部署名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} serviceId **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
+     * @param {string} deploymentName **参数解释：** \&quot;infer-\&quot;+部署id，在创建部署时即可在返回体中获取，也可通过查询服务部署列表获取当前用户拥有的部署，其id字段即为部署id。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} instanceName **参数解释：** 服务实例名字，可以为all，为all时去查询所有的服务实例。 **约束限制：** 不涉及。 **取值范围：** 服务实例名字。 **默认取值：** 不涉及。
      * @param {string} name **参数解释：** 服务实例pod名字，可以为all，为all时去查询所有的服务实例。 **约束限制：** 不涉及。 **取值范围：** 服务实例名字。 **默认取值：** 不涉及。
      * @param {string} [startTime] **参数解释：** 查询开始时间，Unix时间戳（毫秒）。 **约束限制：** 需要与end_time同时传入或同时为空。不能早于end_time。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
@@ -4087,8 +4216,8 @@ export class ModelArtsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询服务部署的pod的列表
-     * @param {string} id **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
-     * @param {string} deploymentName **参数解释：** 部署名称，在创建部署时即可在返回体中获取，也可通过[查询服务部署列表](ListInferDeployments.xml)获取当前用户拥有的部署，其name字段即为部署名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} serviceId **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
+     * @param {string} deploymentId **参数解释：** 部署id，在创建部署时即可在返回体中获取，也可通过[查询服务部署列表](ListInferDeployments.xml)获取当前用户拥有的部署，其id字段即为部署id。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} name **参数解释：** 服务实例名字，可以为all，为all时去查询所有的服务实例。 **约束限制：** 不涉及。 **取值范围：** 服务实例名字。 **默认取值：** 不涉及。
      * @param {Array<string>} [status] **参数解释：** pod状态，一次支持多种状态筛选，多种状态以\&quot;,\&quot;连接，不能存在空格。默认不过滤。取值范围有7种RUNNING（运行中）、PENDING（未就绪）、SUCCEEDED（成功）、FAILED（失败）、ABNORMAL（异常）、UNKNOWN（未知）、DELETED（已删除）。 **约束限制：** 不涉及。
      * @param {number} [limit] **参数解释：** 指定每一页返回的最大条目数。 **约束限制：** 不涉及。 **取值范围：** [1,500] **默认取值：** 10。
@@ -4098,6 +4227,7 @@ export class ModelArtsClient {
      * @param {string} [podNodeIp] **参数解释：** pod节点IP地址。 **取值范围：** 不涉及。
      * @param {string} [podNodeName] **参数解释：** pod节点名称。 **取值范围：** 不涉及。
      * @param {string} [podRoleName] **参数解释：** pod所属单元名称。 **取值范围：** 不涉及。
+     * @param {string} [podIp] **参数解释：** pod IP地址。 **取值范围：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -4273,20 +4403,25 @@ export class ModelArtsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询服务列表
-     * @param {string} [id] **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
-     * @param {string} [poolId] **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [poolName] **参数解释：** 资源池name，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [id] **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
+     * @param {string} [poolId] **参数解释：** 资源池ID，查询指定资源池下的服务，可通过[查询资源池列表](ShowPool.xml)获取。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [poolName] **参数解释：** 资源池名称，查询指定资源池下的服务，可通过[查询资源池列表](ShowPool.xml)获取。默认不过滤[，支持模糊搜索，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [sortKey] **参数解释：** 排序字段，多个字段以\&quot;,\&quot;分隔，支持create_at, update_at，默认值update_at。 **约束限制：** 不涉及。 **取值范围：** - create_at：按创建时间排序。 - update_at：按更新时间排序。 **默认取值：** update_at。
-     * @param {string} [status] **参数解释：** 服务当前状态，查询指定状态的过滤。默认不过滤。 **约束限制：** 不涉及。 **取值范围：** - DEPLOYING：部署中。 - FAILED：失败。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中。 - STOPPING：停止中。 - CONCERNING：告警。 - UPGRADING：升级中。 - ERROR：异常。 - INTERRUPTING：中断中。 **默认取值：** 不涉及。
-     * @param {string} [name] **参数解释：** 服务名，用户在[创建服务](CreateInferService.xml)时自定义。 **约束限制：** 服务在删除之前名字不能重复。 **取值范围：** 支持1-128个字符，可以包含字母、汉字、数字、连字符和下划线。 **默认取值：** 不涉及。
-     * @param {string} [authType] **参数解释：** 认证类型，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** - TOKEN：IAM Token认证。 - API_KEY：API Key认证。 - NONE：无认证。 **默认取值：** 不涉及。
-     * @param {string} [type] **参数解释：** 推理服务类型。 **约束限制：** 不涉及。 **取值范围：** - REAL_TIME：在线服务。 - ASYNC_REAL_TIME：异步服务。 **默认取值：** 不涉及。
-     * @param {string} [description] **参数解释：** 服务描述，模糊查询，默认不过滤。由用户[创建服务](CreateInferService.xml)时自行填写。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [workspaceId] **参数解释：** 工作空间ID。 **取值范围：** - 0：默认空间ID - 由数字和小写字母组成的32位字符：其他空间ID，可参考[工作空间创建](CreateWorkspace.xml) **约束限制：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [userName] **参数解释：** 创建者，即创建服务的用户名。 **约束限制：** 不涉及。 **取值范围：** 创建服务的用户名。 **默认取值：** 不涉及。
+     * @param {string} [status] **参数解释：** 服务当前状态，查询指定状态的过滤。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** - DEPLOYING：部署中。 - FAILED：失败。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中。 - STOPPING：停止中。 - CONCERNING：告警。 - UPGRADING：升级中。 - ERROR：异常。 - INTERRUPTING：中断中。 **默认取值：** 不涉及。
+     * @param {string} [name] **参数解释：** 服务名，用户在[创建服务](CreateInferService.xml)时自定义。默认不过滤[，支持模糊搜索，支持多值查询](tag:hk,hc)。 **约束限制：** 服务在删除之前名字不能重复。 **取值范围：** 支持1-128个字符，可以包含字母、汉字、数字、连字符和下划线。 **默认取值：** 不涉及。
+     * @param {string} [authType] **参数解释：** 认证类型，默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** - TOKEN：IAM Token认证。 - API_KEY：API Key认证。 - NONE：无认证。 **默认取值：** 不涉及。
+     * @param {string} [type] **参数解释：** 推理服务类型。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** - REAL_TIME：在线服务。 - ASYNC_REAL_TIME：异步服务。 **默认取值：** 不涉及。
+     * @param {string} [description] **参数解释：** 服务描述，由用户[创建服务](CreateInferService.xml)时自行填写。默认不过滤[，支持模糊搜索，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [workspaceId] **参数解释：** 工作空间ID。 **取值范围：** - 0：默认空间ID - 由数字和小写字母组成的32位字符：其他空间ID，可参考[工作空间创建](CreateWorkspace.xml) **约束限制：** 不涉及。 **默认取值：** \&quot;0\&quot;。
+     * @param {string} [userName] **参数解释：** 创建者，即创建服务的用户名。默认不过滤[，支持模糊搜索，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 创建服务的用户名。 **默认取值：** 不涉及。
      * @param {string} [tags] **参数解释：** 标签，查询指定标签的服务，默认不过滤。根据标签过滤service参数，格式：每组tag之间使用英文逗号分隔，每个标签内的key和value使用英文竖划线分隔，例：tag_key1|tag_value1,tag_key2|tag_value2 **约束限制：** 不以逗号，竖划线开头，不以逗号结尾，不出现连续的竖划线和逗号，允许中文、西文、葡文等语言以及空格_.:/&#x3D;+-@特殊字符，且字符间以逗号或者竖划线分隔。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [assetId] **参数解释：** 资产ID，查询使用了指定资产的服务，默认不过滤。可通过[资产管理][模型列表]获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [nodeIp] **参数解释：** 节点IP地址，按节点IP地址查询该节点IP下POD对应的服务，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [assetId] **参数解释：** 资产ID，查询使用了指定资产的服务，可通过[资产管理][模型列表]获取。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [nodeIp] **参数解释：** 节点IP地址，按节点IP地址查询该节点IP下POD对应的服务。默认不过滤[，支持多值查询](tag:hk,hc)。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [osWarmUpTaskName] **参数解释：** 预热任务名称，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [serviceAccessType] **参数解释：** 服务访问类型，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [taskType] **参数解释：** 任务类型，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [userId] **参数解释：** 用户ID，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [deployStatus] **参数解释：** 部署当前状态，查询包含指定部署状态的服务。支持多值查询，默认不过滤。 **约束限制：** 不涉及。 **取值范围：** - DEPLOYING：部署中。 - FAILED：失败。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中。 - STOPPING：停止中。 - CONCERNING：告警。 - UPGRADING：升级中。 - ERROR：异常。 - INTERRUPTING：中断中。 **默认取值：** 不涉及。
      * @param {string} [sortDir] **参数解释：** 排序方式 **约束限制：** 不涉及。 **取值范围：** - ASC: 递增排序。 - DESC: 递减排序。 **默认取值：** DESC。
      * @param {number} [limit] **参数解释：** 指定返回的最大条目数。 **约束限制：** 不涉及。 **取值范围：** [1,500] **默认取值：** 10。
      * @param {number} [offset] **参数解释：** 分页列表查询的偏移量。 **约束限制：** offset必须是limit的整数倍。 **取值范围：** 不涉及。 **默认取值：** 0。
@@ -4756,15 +4891,16 @@ export class ModelArtsClient {
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
-     * @summary 查询资源池作业列表
+     * @summary 查询专属资源池作业列表
      * @param {string} poolName **参数解释**：资源池的ID，取值自资源池详情的metadata.name字段。 **约束限制**：不涉及。 **取值范围**：只能以小写字母开头，数字、中划线组成，不能以中划线结尾，且长度为[36-63]个字符。 **默认取值**：不涉及。
      * @param {Array<string>} [hostip] **参数解释**：节点IP地址，用于过滤在该节点上运行的workload。支持多个IP，传递多个参数或用逗号分隔. **约束限制**：指定此参数时，不支持分页（limit/offset会被忽略）。 **取值范围**：不涉及。 **默认取值**：不涉及。
      * @param {string} [type] **参数解释**：根据作业类型查询资源池作业列表。 **约束限制**：不涉及。 **取值范围**：可选值如下： - train：训练作业 - infer：推理服务 - notebook：Notebook作业 - x-infer：新版推理作业 **默认取值**：不涉及。
+     * @param {string} [userName] **参数解释**：根据用户创建者查询资源池作业列表。支持多个用户名，传递多个用户名参数或用逗号分隔. **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
      * @param {string} [status] **参数解释**：根据作业状态查询资源池作业列表。 **约束限制**：不涉及。 **取值范围**：可选值如下： - Queue：排队中的作业。 - Pending：等待中的作业。 - Abnormal：异常的作业。 - Terminating：中止中的作业。 - Creating：创建中的作业。 - Running：运行中的作业。 - Completed：已完成的作业。 - Terminated：已终止的作业。 - Failed：运行失败的作业。 **默认取值**：不涉及。
      * @param {string} [sort] **参数解释**：查询资源池作业列表的排序条件。 **约束限制**：不涉及。 **取值范围**：可选值如下： - create_time：根据作业创建时间排序。 **默认取值**：不涉及。
      * @param {boolean} [ascend] **参数解释**：指定查询资源池作业列表是否按照升序排序。 **约束限制**：需要配合sort查询参数使用。 **取值范围**：可选值如下： - true：按照升序排序。 - false：按照降序排序。 **默认取值**：false。
      * @param {string} [offset] **参数解释**：分页查询的偏移量。 **约束限制**：不涉及。 **取值范围**：0-2147483647。 **默认取值**：0。
-     * @param {number} [limit] **参数解释**：分页单次查询返回的资源数量。 **约束限制**：不涉及。 **取值范围**：0 - 500。 **默认取值**：500。
+     * @param {number} [limit] **参数解释**：单页查询最大数量，值为空或者0时默认为500，最大值为500。 **约束限制**：不涉及。 **取值范围**：0 - 500。 **默认取值**：500。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -4926,6 +5062,27 @@ export class ModelArtsClient {
     }
 
     /**
+     * 更新插件接口用于对已注册的插件实例进行配置修改或版本升级。该接口适用于以下场景：当用户需要修复插件缺陷、升级功能模块、调整运行参数或适配新业务需求时，可通过此接口提交更新请求并触发插件配置的热更新。使用该接口的前提条件是目标插件已存在且处于启用状态，用户需具备插件管理权限，且更新包或配置文件需通过格式校验。更新完成后，插件将应用新配置并保持运行状态，原有配置将被覆盖，系统会记录更新操作日志。若目标插件不存在、用户权限不足、更新文件校验失败或插件处于维护锁定状态，接口将返回对应的错误码及详细失败原因。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 更新插件
+     * @param {string} poolName **参数解释**：资源池名称。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {string} templateName **参数解释**：插件模板名称。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {PatchPluginRequestBody} patchPluginRequestBody **参数解释**：更新插件实例的请求体。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public patchPlugin(patchPluginRequest?: PatchPluginRequest): Promise<PatchPluginResponse> {
+        const options = ParamCreater().patchPlugin(patchPluginRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 更新资源池接口用于修改指定资源池的配置和容量。该接口适用于以下场景：当资源池需要扩展容量、调整配置或优化性能时，用户可通过此接口更新资源池的相关信息。使用该接口的前提条件是资源池已存在且用户具有管理员权限。更新操作完成后，资源池的配置和容量将被更新，相关资源和配置也将被调整。若资源池不存在、用户无权限操作或资源池处于不可更新状态，接口将返回相应的错误信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -5039,6 +5196,26 @@ export class ModelArtsClient {
 
          // @ts-ignore
         options['responseHeaders'] = ['X-Request-Id'];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 重试启用失败的作业类型接口用于重新尝试启动因异常中断的作业类型。该接口适用于以下场景：当作业类型首次启用失败（如因临时网络波动、资源冲突或配置校验异常）且用户已修复相关问题（如调整资源配置、补充依赖项）时，可通过此接口触发重试流程。使用本接口的前提条件是目标作业类型处于\&quot;启用失败\&quot;状态且用户具备作业管理权限，系统需支持该作业类型的重试机制。操作成功后，系统将重新执行启用流程并更新作业状态为\&quot;启用中\&quot;，同时记录重试日志；若重试成功，作业将进入正常运行状态。若作业类型状态非\&quot;启用失败\&quot;、用户权限不足、系统资源仍不足或重试次数超过限制，接口将返回对应错误信息，且原失败状态保持不变。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 重试启用失败的作业类型
+     * @param {string} poolName **参数解释**：资源池ID。取值资源池详情的metadata.name字段。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {RetryScopeRequest} retryEnablePoolScopeRequestBody **参数解释**：重试作业类型的请求体。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public retryEnablePoolScope(retryEnablePoolScopeRequest?: RetryEnablePoolScopeRequest): Promise<RetryEnablePoolScopeResponse> {
+        const options = ParamCreater().retryEnablePoolScope(retryEnablePoolScopeRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
 
         return this.hcClient.sendRequest(options);
     }
@@ -5566,6 +5743,28 @@ export class ModelArtsClient {
     }
 
     /**
+     * 该接口适用于需要获取容器登录信息的场景，例如用户希望通过exec命令登录到在线服务的容器中进行调试或查看操作。通过调用此接口，用户可以获取到必要的登录信息，如容器ID、登录命令等。用户必须具有足够的权限，且目标容器需处于运行状态。查询成功后，返回容器的exec登录信息；若失败，返回具体的错误信息。常见异常包括权限验证错误、容器状态错误和参数验证错误。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询服务exec登录信息
+     * @param {string} serviceId **参数解释：** 服务ID，在[创建服务](CreateInferService.xml)时即可在返回体中获取，也可通过[查询服务列表](ListInferServices.xml)获取当前用户拥有的服务，其中service_id字段即为服务ID。 **约束限制：** 不涉及。 **取值范围：** 服务ID。 **默认取值：** 不涉及。
+     * @param {string} instanceGroup **参数解释：** 部署ID，在[创建服务](CreateInferService.xml)后会自动生成部署的名称，也可以通过[查询服务部署实例列表](ListInferDeploymentInstances.xml)获取。 **约束限制：** 不涉及。 **取值范围：** 部署ID。 **默认取值：** 不涉及。
+     * @param {string} instanceName **参数解释：** 实例名，在[创建服务](CreateInferService.xml)后由用户填写，也可以通过[查询服务部署实例列表](ListInferDeploymentInstances.xml)获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} podName **参数解释：** Pod实例的名字，在[创建服务](CreateInferService.xml)后由K8S自动生成，也可以通过[查询服务部署的pod的列表](ListInferDeploymentPods.xml)获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public showInferServiceExecution(showInferServiceExecutionRequest?: ShowInferServiceExecutionRequest): Promise<ShowInferServiceExecutionResponse> {
+        const options = ParamCreater().showInferServiceExecution(showInferServiceExecutionRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 该接口适用于需要获取资源（如模型、数据集、服务等）的标签信息的场景，例如在资源管理或分类中，用户可以通过查询标签来了解资源的用途、状态或其他属性。通过调用此接口，用户可以通过资源ID获取指定资源的所有标签列表。用户必须具有足够的权限，且目标资源需存在。查询成功后，返回资源的标签列表；若失败，返回具体的错误信息。常见异常包括权限验证错误、资源不存在错误和参数验证错误。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -5578,6 +5777,25 @@ export class ModelArtsClient {
      */
     public showInferServiceTags(showInferServiceTagsRequest?: ShowInferServiceTagsRequest): Promise<ShowInferServiceTagsResponse> {
         const options = ParamCreater().showInferServiceTags(showInferServiceTagsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 查询任务详情接口用于获取指定任务的完整信息及状态数据。该接口适用于以下场景：当用户需要查看任务的具体配置参数、执行进度、日志记录或排查任务异常时，可通过此接口获取包含任务ID、状态、创建时间、执行结果、关联资源等字段的详细信息。使用该接口的前提条件是用户已通过身份验证且具有该任务的查看权限，且目标任务在系统中已存在。接口调用后将返回任务全量数据，若任务不存在或用户无权限访问，将返回404或403错误码及对应描述。异常情况包括任务ID格式错误、数据库查询超时或权限验证失败，此时接口将返回明确的错误提示及状态码（如400 Bad Request、503 Service Unavailable）。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询任务详情
+     * @param {string} jobId **参数解释**：任务的ID。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public showJob(showJobRequest?: ShowJobRequest): Promise<ShowJobResponse> {
+        const options = ParamCreater().showJob(showJobRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -5721,6 +5939,27 @@ export class ModelArtsClient {
     }
 
     /**
+     * 查询插件详情接口用于获取指定插件实例的完整配置与状态信息。该接口适用于以下场景：当需要检查插件运行状态、验证配置参数是否生效、排查插件异常问题或进行版本兼容性核对时，管理员可通过此接口获取插件的详细信息（如版本号、依赖关系、资源占用情况等）。使用该接口的前提条件是目标插件实例必须已成功部署且处于可查询状态，调用者需具备系统查看权限。查询操作完成后，系统将返回插件的实时配置数据、运行状态及元信息，且不会对插件运行状态产生影响。若插件实例不存在、用户权限不足或接口服务不可用，接口将返回对应的错误信息（如\&quot;404 Not Found\&quot;、\&quot;403 Forbidden\&quot;或\&quot;503 Service Unavailable\&quot;）。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询指定插件详情
+     * @param {string} poolName **参数解释**：资源池名称。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {string} templateName **参数解释**：插件模板名称。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {string} [detail] **参数解释**：若设置为true，获取插件实例的资源占用量。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public showPlugin(showPluginRequest?: ShowPluginRequest): Promise<ShowPluginResponse> {
+        const options = ParamCreater().showPlugin(showPluginRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 查询插件模板接口用于获取指定插件模板的详细信息。该接口适用于以下场景：当需要了解特定插件模板的配置、功能或使用方式时，用户可通过此接口查询插件模板的详细信息。使用该接口的前提条件是插件模板已存在且用户具有访问权限。查询操作完成后，用户将获得指定插件模板的详细信息，包括模板的配置参数、功能描述等，便于后续的插件开发或配置管理。若插件模板不存在或用户无权限访问，接口将返回相应的错误信息。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -5774,6 +6013,25 @@ export class ModelArtsClient {
      */
     public showPoolMonitor(showPoolMonitorRequest?: ShowPoolMonitorRequest): Promise<ShowPoolMonitorResponse> {
         const options = ParamCreater().showPoolMonitor(showPoolMonitorRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 查询指定资源池的网络拓扑信息，展示资源池内节点的网络拓扑层级关系。超平面网络互通场景下，按资源规格分组，按网络标签层级聚合展示节点拓扑树。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询资源池网络拓扑
+     * @param {string} poolName **参数解释**：资源池ID。取值资源池详情的metadata.name字段。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public showPoolNetworkTopology(showPoolNetworkTopologyRequest?: ShowPoolNetworkTopologyRequest): Promise<ShowPoolNetworkTopologyResponse> {
+        const options = ParamCreater().showPoolNetworkTopology(showPoolNetworkTopologyRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -5888,6 +6146,27 @@ export class ModelArtsClient {
      */
     public showPoolTags(showPoolTagsRequest?: ShowPoolTagsRequest): Promise<ShowPoolTagsResponse> {
         const options = ParamCreater().showPoolTags(showPoolTagsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 查询资源规格详情接口用于获取特定资源规格的完整参数及状态信息。该接口适用于以下场景：当用户需要确认资源规格的具体配置（如CPU/内存/存储参数）、验证资源规格的可用性、监控资源规格的生命周期状态（如启用/停用）或进行资源分配前的参数校验时，可通过此接口获取精确的规格详情。使用该接口的前提条件是用户具有资源查看权限且目标资源规格在系统中已注册并处于可查询状态。调用完成后，系统将返回包含规格名称、参数详情、版本信息及状态的完整数据，系统状态不会发生改变。若用户权限不足、目标规格不存在或系统处理异常，接口将返回对应的错误码及描述信息。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询资源规格
+     * @param {string} resourceflavorName **参数解释**：资源规格名称。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {string} [pool] **参数解释**：使用该资源规格的资源池。 **约束限制**：可选。与nodePool参数配合使用，适用于A3资源规格。 **取值范围**：资源池id。 **默认取值**：不涉及。
+     * @param {string} [nodePool] **参数解释**：使用该资源规格的节点池。 **约束限制**：可选。与pool参数配合使用，适用于A3资源规格。 **取值范围**：节点池名称。 **默认取值**：不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public showResourceFlavor(showResourceFlavorRequest?: ShowResourceFlavorRequest): Promise<ShowResourceFlavorResponse> {
+        const options = ParamCreater().showResourceFlavor(showResourceFlavorRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -6161,6 +6440,7 @@ export class ModelArtsClient {
      *
      * @summary 查询专属资源池作业统计信息
      * @param {string} poolName **参数解释**：作业所属的资源池。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {Array<string>} [hostip] **参数解释**：节点IP地址，用于过滤在该节点上运行的workload。支持多个IP，传递多个参数或用逗号分隔. **约束限制**：指定此参数时，不支持分页（limit/offset会被忽略）。 **取值范围**：不涉及。 **默认取值**：不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -6664,6 +6944,26 @@ export class ModelArtsClient {
      */
     public updateInferService(updateInferServiceRequest?: UpdateInferServiceRequest): Promise<UpdateInferServiceResponse> {
         const options = ParamCreater().updateInferService(updateInferServiceRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 修改资源池标签接口用于更新指定资源池的标签信息。该接口适用于以下场景：当需要修正资源分类标识（如成本归属错误、环境属性变更）、更新元数据（如负责人信息调整）或同步资源属性时，管理员可通过此接口修改标签的键值对。使用该接口的前提条件是目标资源池必须已存在且处于可管理状态，调用者需具备资源池标签管理权限，且提交的标签数据需符合格式规范（如key非空、value长度限制），系统标签管理服务需正常运行。操作完成后，系统将覆盖更新指定标签的值或新增标签，且不会影响资源池的其他配置属性。若资源池不存在、用户权限不足、标签格式错误或系统服务异常，接口将返回对应的错误信息（如\&quot;404 Not Found\&quot;、\&quot;403 Forbidden\&quot;、\&quot;400 Bad Request\&quot;或\&quot;503 Service Unavailable\&quot;）。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 修改资源池的资源标签
+     * @param {string} poolName **参数解释**：资源池ID。取值资源池详情的metadata.name字段。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {UpdateResourceTagsRequest} createTagsRequest **参数解释**：创建标签请求body体。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updatePoolTags(updatePoolTagsRequest?: UpdatePoolTagsRequest): Promise<UpdatePoolTagsResponse> {
+        const options = ParamCreater().updatePoolTags(updatePoolTagsRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -8344,6 +8644,66 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 本接口用于批量删除同个实例下指定的多个Pod，适用于需要清理或释放不再使用的Pod资源的场景。调用此接口前，确保已具备相应的删除权限，并提供有效的Pod ID列表。删除成功后，指定的Pod将被彻底移除，不再对任何服务请求生效。如果提供的Pod ID无效、Pod已删除或权限不足，将返回相应的异常信息，提示用户检查输入数据的有效性和权限。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        batchDeleteInferDeploymentPod(batchDeleteInferDeploymentPodRequest?: BatchDeleteInferDeploymentPodRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/{project_id}/services/{service_id}/deployments/{deployment_name}/instances/{instance_name}/pods/batch-delete",
+                contentType: "application/json;charset=utf-8",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let serviceId;
+            
+            let deploymentName;
+            
+            let instanceName;
+
+            if (batchDeleteInferDeploymentPodRequest !== null && batchDeleteInferDeploymentPodRequest !== undefined) {
+                if (batchDeleteInferDeploymentPodRequest instanceof BatchDeleteInferDeploymentPodRequest) {
+                    serviceId = batchDeleteInferDeploymentPodRequest.serviceId;
+                    deploymentName = batchDeleteInferDeploymentPodRequest.deploymentName;
+                    instanceName = batchDeleteInferDeploymentPodRequest.instanceName;
+                    body = batchDeleteInferDeploymentPodRequest.body
+                } else {
+                    serviceId = batchDeleteInferDeploymentPodRequest['service_id'];
+                    deploymentName = batchDeleteInferDeploymentPodRequest['deployment_name'];
+                    instanceName = batchDeleteInferDeploymentPodRequest['instance_name'];
+                    body = batchDeleteInferDeploymentPodRequest['body'];
+                }
+            }
+
+        
+            if (serviceId === null || serviceId === undefined) {
+            throw new RequiredError('serviceId','Required parameter serviceId was null or undefined when calling batchDeleteInferDeploymentPod.');
+            }
+            if (deploymentName === null || deploymentName === undefined) {
+            throw new RequiredError('deploymentName','Required parameter deploymentName was null or undefined when calling batchDeleteInferDeploymentPod.');
+            }
+            if (instanceName === null || instanceName === undefined) {
+            throw new RequiredError('instanceName','Required parameter instanceName was null or undefined when calling batchDeleteInferDeploymentPod.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json;charset=utf-8';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'service_id': serviceId,'deployment_name': deploymentName,'instance_name': instanceName, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 本接口用于批量删除指定的内网接入点，适用于需要清理多个不再使用的内网接入点的场景。调用此接口前，确保已具备相应的删除权限，并提供一个有效的内网接入点ID列表。删除成功后，所指定的内网接入点将被彻底移除，不再对任何服务生效。如果提供的内网接入点ID列表中包含无效或已删除的ID，将返回相应的异常信息，提示用户检查ID的有效性。此外，如果调用时出现权限不足或其他系统异常，也将返回相应的异常信息，提示用户检查权限或联系技术支持。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -8806,6 +9166,52 @@ export const ParamCreater = function () {
         
             if (poolName === null || poolName === undefined) {
             throw new RequiredError('poolName','Required parameter poolName was null or undefined when calling batchResetPoolNodes.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'pool_name': poolName, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 节点规格变更评估接口用于根据资源池的超节点批次信息，评估并返回当前超节点可扩缩容的资源规格步长列表。该接口适用于以下场景：当用户需规划A3超节点的纵向扩缩容方案、评估不同规格的可行性或优化资源利用率时，可通过此接口获取符合资源池约束条件的规格选项。使用该接口的前提条件包括：目标资源池已存在且用户具备管理员权限，超节点批次信息完整且资源池配置支持目标规格（如硬件兼容性、网络策略匹配），同时需提供有效的资源池标识符及超节点批次ID作为输入参数。操作完成后，接口将返回可选规格步长列表，包含最大/最小规格范围及变更约束说明。若资源池不存在、用户权限不足、超节点批次信息缺失或资源池配置不支持目标规格，接口将返回对应错误信息（如404未找到资源池、403权限拒绝、400参数校验失败等）。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        batchResizeEvaluatePoolNodes(batchResizeEvaluatePoolNodesRequest?: BatchResizeEvaluatePoolNodesRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/{project_id}/pools/{pool_name}/nodes/batch-resize-evaluation",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let poolName;
+
+            if (batchResizeEvaluatePoolNodesRequest !== null && batchResizeEvaluatePoolNodesRequest !== undefined) {
+                if (batchResizeEvaluatePoolNodesRequest instanceof BatchResizeEvaluatePoolNodesRequest) {
+                    poolName = batchResizeEvaluatePoolNodesRequest.poolName;
+                    body = batchResizeEvaluatePoolNodesRequest.body
+                } else {
+                    poolName = batchResizeEvaluatePoolNodesRequest['pool_name'];
+                    body = batchResizeEvaluatePoolNodesRequest['body'];
+                }
+            }
+
+        
+            if (poolName === null || poolName === undefined) {
+            throw new RequiredError('poolName','Required parameter poolName was null or undefined when calling batchResizeEvaluatePoolNodes.');
             }
             if (body === null || body === undefined) {
                 throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
@@ -11356,7 +11762,7 @@ export const ParamCreater = function () {
         deleteInferDeploymentPod(deleteInferDeploymentPodRequest?: DeleteInferDeploymentPodRequest) {
             const options = {
                 method: "DELETE",
-                url: "/v2/{project_id}/services/{id}/deployments/{deployment_name}/instances/{instance_name}/pods/{name}",
+                url: "/v2/{project_id}/services/{service_id}/deployments/{deployment_name}/instances/{instance_name}/pods/{name}",
                 contentType: "application/json",
                 queryParams: {},
                 pathParams: {},
@@ -11365,7 +11771,7 @@ export const ParamCreater = function () {
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
             
-            let id;
+            let serviceId;
             
             let deploymentName;
             
@@ -11377,13 +11783,13 @@ export const ParamCreater = function () {
 
             if (deleteInferDeploymentPodRequest !== null && deleteInferDeploymentPodRequest !== undefined) {
                 if (deleteInferDeploymentPodRequest instanceof DeleteInferDeploymentPodRequest) {
-                    id = deleteInferDeploymentPodRequest.id;
+                    serviceId = deleteInferDeploymentPodRequest.serviceId;
                     deploymentName = deleteInferDeploymentPodRequest.deploymentName;
                     instanceName = deleteInferDeploymentPodRequest.instanceName;
                     name = deleteInferDeploymentPodRequest.name;
                     force = deleteInferDeploymentPodRequest.force;
                 } else {
-                    id = deleteInferDeploymentPodRequest['id'];
+                    serviceId = deleteInferDeploymentPodRequest['service_id'];
                     deploymentName = deleteInferDeploymentPodRequest['deployment_name'];
                     instanceName = deleteInferDeploymentPodRequest['instance_name'];
                     name = deleteInferDeploymentPodRequest['name'];
@@ -11392,8 +11798,8 @@ export const ParamCreater = function () {
             }
 
         
-            if (id === null || id === undefined) {
-            throw new RequiredError('id','Required parameter id was null or undefined when calling deleteInferDeploymentPod.');
+            if (serviceId === null || serviceId === undefined) {
+            throw new RequiredError('serviceId','Required parameter serviceId was null or undefined when calling deleteInferDeploymentPod.');
             }
             if (deploymentName === null || deploymentName === undefined) {
             throw new RequiredError('deploymentName','Required parameter deploymentName was null or undefined when calling deleteInferDeploymentPod.');
@@ -11409,7 +11815,7 @@ export const ParamCreater = function () {
             }
 
             options.queryParams = localVarQueryParameter;
-            options.pathParams = { 'id': id,'deployment_name': deploymentName,'instance_name': instanceName,'name': name, };
+            options.pathParams = { 'service_id': serviceId,'deployment_name': deploymentName,'instance_name': instanceName,'name': name, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -11599,6 +12005,50 @@ export const ParamCreater = function () {
             }
 
             options.pathParams = { 'pool_name': poolName,'nodepool_name': nodepoolName, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 删除插件接口用于移除已部署的插件实例。该接口适用于以下场景：当插件功能不再需要、需要升级替换旧版本插件或插件配置错误需清理时，管理员可通过此接口删除指定插件。使用该接口的前提条件是目标插件实例必须已存在且处于可删除状态，调用者需具备系统管理员权限，且插件未被其他服务或配置依赖。删除操作完成后，插件实例及其关联的配置数据、运行时资源将被永久清除。若插件实例不存在、用户权限不足或插件存在依赖关系，接口将返回对应的错误信息（如\&quot;404 Not Found\&quot;、\&quot;403 Forbidden\&quot;或\&quot;409 Conflict\&quot;）。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        deletePlugin(deletePluginRequest?: DeletePluginRequest) {
+            const options = {
+                method: "DELETE",
+                url: "/v2/{project_id}/pools/{pool_name}/plugins/{template_name}",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            
+            let poolName;
+            
+            let templateName;
+
+            if (deletePluginRequest !== null && deletePluginRequest !== undefined) {
+                if (deletePluginRequest instanceof DeletePluginRequest) {
+                    poolName = deletePluginRequest.poolName;
+                    templateName = deletePluginRequest.templateName;
+                } else {
+                    poolName = deletePluginRequest['pool_name'];
+                    templateName = deletePluginRequest['template_name'];
+                }
+            }
+
+        
+            if (poolName === null || poolName === undefined) {
+            throw new RequiredError('poolName','Required parameter poolName was null or undefined when calling deletePlugin.');
+            }
+            if (templateName === null || templateName === undefined) {
+            throw new RequiredError('templateName','Required parameter templateName was null or undefined when calling deletePlugin.');
+            }
+
+            options.pathParams = { 'pool_name': poolName,'template_name': templateName, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -14220,7 +14670,7 @@ export const ParamCreater = function () {
         listInferDeploymentInstances(listInferDeploymentInstancesRequest?: ListInferDeploymentInstancesRequest) {
             const options = {
                 method: "GET",
-                url: "/v2/{project_id}/services/{id}/deployments/{name}/instances",
+                url: "/v2/{project_id}/services/{service_id}/deployments/{deployment_id}/instances",
                 contentType: "application/json",
                 queryParams: {},
                 pathParams: {},
@@ -14229,9 +14679,9 @@ export const ParamCreater = function () {
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
             
-            let id;
+            let serviceId;
             
-            let name;
+            let deploymentId;
             
             let status;
             
@@ -14243,15 +14693,15 @@ export const ParamCreater = function () {
 
             if (listInferDeploymentInstancesRequest !== null && listInferDeploymentInstancesRequest !== undefined) {
                 if (listInferDeploymentInstancesRequest instanceof ListInferDeploymentInstancesRequest) {
-                    id = listInferDeploymentInstancesRequest.id;
-                    name = listInferDeploymentInstancesRequest.name;
+                    serviceId = listInferDeploymentInstancesRequest.serviceId;
+                    deploymentId = listInferDeploymentInstancesRequest.deploymentId;
                     status = listInferDeploymentInstancesRequest.status;
                     limit = listInferDeploymentInstancesRequest.limit;
                     offset = listInferDeploymentInstancesRequest.offset;
                     instanceName = listInferDeploymentInstancesRequest.instanceName;
                 } else {
-                    id = listInferDeploymentInstancesRequest['id'];
-                    name = listInferDeploymentInstancesRequest['name'];
+                    serviceId = listInferDeploymentInstancesRequest['service_id'];
+                    deploymentId = listInferDeploymentInstancesRequest['deployment_id'];
                     status = listInferDeploymentInstancesRequest['status'];
                     limit = listInferDeploymentInstancesRequest['limit'];
                     offset = listInferDeploymentInstancesRequest['offset'];
@@ -14260,11 +14710,11 @@ export const ParamCreater = function () {
             }
 
         
-            if (id === null || id === undefined) {
-            throw new RequiredError('id','Required parameter id was null or undefined when calling listInferDeploymentInstances.');
+            if (serviceId === null || serviceId === undefined) {
+            throw new RequiredError('serviceId','Required parameter serviceId was null or undefined when calling listInferDeploymentInstances.');
             }
-            if (name === null || name === undefined) {
-            throw new RequiredError('name','Required parameter name was null or undefined when calling listInferDeploymentInstances.');
+            if (deploymentId === null || deploymentId === undefined) {
+            throw new RequiredError('deploymentId','Required parameter deploymentId was null or undefined when calling listInferDeploymentInstances.');
             }
             if (status !== null && status !== undefined) {
                 localVarQueryParameter['status'] = status;
@@ -14280,7 +14730,7 @@ export const ParamCreater = function () {
             }
 
             options.queryParams = localVarQueryParameter;
-            options.pathParams = { 'id': id,'name': name, };
+            options.pathParams = { 'service_id': serviceId,'deployment_id': deploymentId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -14293,7 +14743,7 @@ export const ParamCreater = function () {
         listInferDeploymentPodEvents(listInferDeploymentPodEventsRequest?: ListInferDeploymentPodEventsRequest) {
             const options = {
                 method: "GET",
-                url: "/v2/{project_id}/services/{id}/deployments/{deployment_name}/instances/{instance_name}/pods/{name}/events",
+                url: "/v2/{project_id}/services/{service_id}/deployments/{deployment_name}/instances/{instance_name}/pods/{name}/events",
                 contentType: "application/json",
                 queryParams: {},
                 pathParams: {},
@@ -14302,7 +14752,7 @@ export const ParamCreater = function () {
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
             
-            let id;
+            let serviceId;
             
             let deploymentName;
             
@@ -14316,14 +14766,14 @@ export const ParamCreater = function () {
 
             if (listInferDeploymentPodEventsRequest !== null && listInferDeploymentPodEventsRequest !== undefined) {
                 if (listInferDeploymentPodEventsRequest instanceof ListInferDeploymentPodEventsRequest) {
-                    id = listInferDeploymentPodEventsRequest.id;
+                    serviceId = listInferDeploymentPodEventsRequest.serviceId;
                     deploymentName = listInferDeploymentPodEventsRequest.deploymentName;
                     instanceName = listInferDeploymentPodEventsRequest.instanceName;
                     name = listInferDeploymentPodEventsRequest.name;
                     startTime = listInferDeploymentPodEventsRequest.startTime;
                     endTime = listInferDeploymentPodEventsRequest.endTime;
                 } else {
-                    id = listInferDeploymentPodEventsRequest['id'];
+                    serviceId = listInferDeploymentPodEventsRequest['service_id'];
                     deploymentName = listInferDeploymentPodEventsRequest['deployment_name'];
                     instanceName = listInferDeploymentPodEventsRequest['instance_name'];
                     name = listInferDeploymentPodEventsRequest['name'];
@@ -14333,8 +14783,8 @@ export const ParamCreater = function () {
             }
 
         
-            if (id === null || id === undefined) {
-            throw new RequiredError('id','Required parameter id was null or undefined when calling listInferDeploymentPodEvents.');
+            if (serviceId === null || serviceId === undefined) {
+            throw new RequiredError('serviceId','Required parameter serviceId was null or undefined when calling listInferDeploymentPodEvents.');
             }
             if (deploymentName === null || deploymentName === undefined) {
             throw new RequiredError('deploymentName','Required parameter deploymentName was null or undefined when calling listInferDeploymentPodEvents.');
@@ -14353,7 +14803,7 @@ export const ParamCreater = function () {
             }
 
             options.queryParams = localVarQueryParameter;
-            options.pathParams = { 'id': id,'deployment_name': deploymentName,'instance_name': instanceName,'name': name, };
+            options.pathParams = { 'service_id': serviceId,'deployment_name': deploymentName,'instance_name': instanceName,'name': name, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -14366,7 +14816,7 @@ export const ParamCreater = function () {
         listInferDeploymentPods(listInferDeploymentPodsRequest?: ListInferDeploymentPodsRequest) {
             const options = {
                 method: "GET",
-                url: "/v2/{project_id}/services/{id}/deployments/{deployment_name}/instances/{name}/pods",
+                url: "/v2/{project_id}/services/{service_id}/deployments/{deployment_id}/instances/{name}/pods",
                 contentType: "application/json",
                 queryParams: {},
                 pathParams: {},
@@ -14375,9 +14825,9 @@ export const ParamCreater = function () {
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
             
-            let id;
+            let serviceId;
             
-            let deploymentName;
+            let deploymentId;
             
             let name;
             
@@ -14396,11 +14846,13 @@ export const ParamCreater = function () {
             let podNodeName;
             
             let podRoleName;
+            
+            let podIp;
 
             if (listInferDeploymentPodsRequest !== null && listInferDeploymentPodsRequest !== undefined) {
                 if (listInferDeploymentPodsRequest instanceof ListInferDeploymentPodsRequest) {
-                    id = listInferDeploymentPodsRequest.id;
-                    deploymentName = listInferDeploymentPodsRequest.deploymentName;
+                    serviceId = listInferDeploymentPodsRequest.serviceId;
+                    deploymentId = listInferDeploymentPodsRequest.deploymentId;
                     name = listInferDeploymentPodsRequest.name;
                     status = listInferDeploymentPodsRequest.status;
                     limit = listInferDeploymentPodsRequest.limit;
@@ -14410,9 +14862,10 @@ export const ParamCreater = function () {
                     podNodeIp = listInferDeploymentPodsRequest.podNodeIp;
                     podNodeName = listInferDeploymentPodsRequest.podNodeName;
                     podRoleName = listInferDeploymentPodsRequest.podRoleName;
+                    podIp = listInferDeploymentPodsRequest.podIp;
                 } else {
-                    id = listInferDeploymentPodsRequest['id'];
-                    deploymentName = listInferDeploymentPodsRequest['deployment_name'];
+                    serviceId = listInferDeploymentPodsRequest['service_id'];
+                    deploymentId = listInferDeploymentPodsRequest['deployment_id'];
                     name = listInferDeploymentPodsRequest['name'];
                     status = listInferDeploymentPodsRequest['status'];
                     limit = listInferDeploymentPodsRequest['limit'];
@@ -14422,15 +14875,16 @@ export const ParamCreater = function () {
                     podNodeIp = listInferDeploymentPodsRequest['pod_node_ip'];
                     podNodeName = listInferDeploymentPodsRequest['pod_node_name'];
                     podRoleName = listInferDeploymentPodsRequest['pod_role_name'];
+                    podIp = listInferDeploymentPodsRequest['pod_ip'];
                 }
             }
 
         
-            if (id === null || id === undefined) {
-            throw new RequiredError('id','Required parameter id was null or undefined when calling listInferDeploymentPods.');
+            if (serviceId === null || serviceId === undefined) {
+            throw new RequiredError('serviceId','Required parameter serviceId was null or undefined when calling listInferDeploymentPods.');
             }
-            if (deploymentName === null || deploymentName === undefined) {
-            throw new RequiredError('deploymentName','Required parameter deploymentName was null or undefined when calling listInferDeploymentPods.');
+            if (deploymentId === null || deploymentId === undefined) {
+            throw new RequiredError('deploymentId','Required parameter deploymentId was null or undefined when calling listInferDeploymentPods.');
             }
             if (name === null || name === undefined) {
             throw new RequiredError('name','Required parameter name was null or undefined when calling listInferDeploymentPods.');
@@ -14459,9 +14913,12 @@ export const ParamCreater = function () {
             if (podRoleName !== null && podRoleName !== undefined) {
                 localVarQueryParameter['pod_role_name'] = podRoleName;
             }
+            if (podIp !== null && podIp !== undefined) {
+                localVarQueryParameter['pod_ip'] = podIp;
+            }
 
             options.queryParams = localVarQueryParameter;
-            options.pathParams = { 'id': id,'deployment_name': deploymentName,'name': name, };
+            options.pathParams = { 'service_id': serviceId,'deployment_id': deploymentId,'name': name, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -15037,6 +15494,16 @@ export const ParamCreater = function () {
             
             let nodeIp;
             
+            let osWarmUpTaskName;
+            
+            let serviceAccessType;
+            
+            let taskType;
+            
+            let userId;
+            
+            let deployStatus;
+            
             let sortDir;
             
             let limit;
@@ -15059,6 +15526,11 @@ export const ParamCreater = function () {
                     tags = listInferServicesRequest.tags;
                     assetId = listInferServicesRequest.assetId;
                     nodeIp = listInferServicesRequest.nodeIp;
+                    osWarmUpTaskName = listInferServicesRequest.osWarmUpTaskName;
+                    serviceAccessType = listInferServicesRequest.serviceAccessType;
+                    taskType = listInferServicesRequest.taskType;
+                    userId = listInferServicesRequest.userId;
+                    deployStatus = listInferServicesRequest.deployStatus;
                     sortDir = listInferServicesRequest.sortDir;
                     limit = listInferServicesRequest.limit;
                     offset = listInferServicesRequest.offset;
@@ -15077,6 +15549,11 @@ export const ParamCreater = function () {
                     tags = listInferServicesRequest['tags'];
                     assetId = listInferServicesRequest['asset_id'];
                     nodeIp = listInferServicesRequest['node_ip'];
+                    osWarmUpTaskName = listInferServicesRequest['os_warm_up_task_name'];
+                    serviceAccessType = listInferServicesRequest['service_access_type'];
+                    taskType = listInferServicesRequest['task_type'];
+                    userId = listInferServicesRequest['user_id'];
+                    deployStatus = listInferServicesRequest['deploy_status'];
                     sortDir = listInferServicesRequest['sort_dir'];
                     limit = listInferServicesRequest['limit'];
                     offset = listInferServicesRequest['offset'];
@@ -15125,6 +15602,21 @@ export const ParamCreater = function () {
             }
             if (nodeIp !== null && nodeIp !== undefined) {
                 localVarQueryParameter['node_ip'] = nodeIp;
+            }
+            if (osWarmUpTaskName !== null && osWarmUpTaskName !== undefined) {
+                localVarQueryParameter['os_warm_up_task_name'] = osWarmUpTaskName;
+            }
+            if (serviceAccessType !== null && serviceAccessType !== undefined) {
+                localVarQueryParameter['service_access_type'] = serviceAccessType;
+            }
+            if (taskType !== null && taskType !== undefined) {
+                localVarQueryParameter['task_type'] = taskType;
+            }
+            if (userId !== null && userId !== undefined) {
+                localVarQueryParameter['user_id'] = userId;
+            }
+            if (deployStatus !== null && deployStatus !== undefined) {
+                localVarQueryParameter['deploy_status'] = deployStatus;
             }
             if (sortDir !== null && sortDir !== undefined) {
                 localVarQueryParameter['sort_dir'] = sortDir;
@@ -16270,6 +16762,8 @@ export const ParamCreater = function () {
             
             let type;
             
+            let userName;
+            
             let status;
             
             let sort;
@@ -16285,6 +16779,7 @@ export const ParamCreater = function () {
                     poolName = listWorkloadsRequest.poolName;
                     hostip = listWorkloadsRequest.hostip;
                     type = listWorkloadsRequest.type;
+                    userName = listWorkloadsRequest.userName;
                     status = listWorkloadsRequest.status;
                     sort = listWorkloadsRequest.sort;
                     ascend = listWorkloadsRequest.ascend;
@@ -16294,6 +16789,7 @@ export const ParamCreater = function () {
                     poolName = listWorkloadsRequest['pool_name'];
                     hostip = listWorkloadsRequest['hostip'];
                     type = listWorkloadsRequest['type'];
+                    userName = listWorkloadsRequest['userName'];
                     status = listWorkloadsRequest['status'];
                     sort = listWorkloadsRequest['sort'];
                     ascend = listWorkloadsRequest['ascend'];
@@ -16311,6 +16807,9 @@ export const ParamCreater = function () {
             }
             if (type !== null && type !== undefined) {
                 localVarQueryParameter['type'] = type;
+            }
+            if (userName !== null && userName !== undefined) {
+                localVarQueryParameter['userName'] = userName;
             }
             if (status !== null && status !== undefined) {
                 localVarQueryParameter['status'] = status;
@@ -16701,6 +17200,59 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 更新插件接口用于对已注册的插件实例进行配置修改或版本升级。该接口适用于以下场景：当用户需要修复插件缺陷、升级功能模块、调整运行参数或适配新业务需求时，可通过此接口提交更新请求并触发插件配置的热更新。使用该接口的前提条件是目标插件已存在且处于启用状态，用户需具备插件管理权限，且更新包或配置文件需通过格式校验。更新完成后，插件将应用新配置并保持运行状态，原有配置将被覆盖，系统会记录更新操作日志。若目标插件不存在、用户权限不足、更新文件校验失败或插件处于维护锁定状态，接口将返回对应的错误码及详细失败原因。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        patchPlugin(patchPluginRequest?: PatchPluginRequest) {
+            const options = {
+                method: "PATCH",
+                url: "/v2/{project_id}/pools/{pool_name}/plugins/{template_name}",
+                contentType: "application/json;charset=UTF-8",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let poolName;
+            
+            let templateName;
+
+            if (patchPluginRequest !== null && patchPluginRequest !== undefined) {
+                if (patchPluginRequest instanceof PatchPluginRequest) {
+                    poolName = patchPluginRequest.poolName;
+                    templateName = patchPluginRequest.templateName;
+                    body = patchPluginRequest.body
+                } else {
+                    poolName = patchPluginRequest['pool_name'];
+                    templateName = patchPluginRequest['template_name'];
+                    body = patchPluginRequest['body'];
+                }
+            }
+
+        
+            if (poolName === null || poolName === undefined) {
+            throw new RequiredError('poolName','Required parameter poolName was null or undefined when calling patchPlugin.');
+            }
+            if (templateName === null || templateName === undefined) {
+            throw new RequiredError('templateName','Required parameter templateName was null or undefined when calling patchPlugin.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json;charset=UTF-8';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'pool_name': poolName,'template_name': templateName, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 更新资源池接口用于修改指定资源池的配置和容量。该接口适用于以下场景：当资源池需要扩展容量、调整配置或优化性能时，用户可通过此接口更新资源池的相关信息。使用该接口的前提条件是资源池已存在且用户具有管理员权限。更新操作完成后，资源池的配置和容量将被更新，相关资源和配置也将被调整。若资源池不存在、用户无权限操作或资源池处于不可更新状态，接口将返回相应的错误信息。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -16953,6 +17505,52 @@ export const ParamCreater = function () {
 
             options.data = body !== undefined ? body : {};
             options.pathParams = { 'id': id, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 重试启用失败的作业类型接口用于重新尝试启动因异常中断的作业类型。该接口适用于以下场景：当作业类型首次启用失败（如因临时网络波动、资源冲突或配置校验异常）且用户已修复相关问题（如调整资源配置、补充依赖项）时，可通过此接口触发重试流程。使用本接口的前提条件是目标作业类型处于\&quot;启用失败\&quot;状态且用户具备作业管理权限，系统需支持该作业类型的重试机制。操作成功后，系统将重新执行启用流程并更新作业状态为\&quot;启用中\&quot;，同时记录重试日志；若重试成功，作业将进入正常运行状态。若作业类型状态非\&quot;启用失败\&quot;、用户权限不足、系统资源仍不足或重试次数超过限制，接口将返回对应错误信息，且原失败状态保持不变。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        retryEnablePoolScope(retryEnablePoolScopeRequest?: RetryEnablePoolScopeRequest) {
+            const options = {
+                method: "POST",
+                url: "/v2/{project_id}/pools/{pool_name}/retry-scope",
+                contentType: "application/json;charset=UTF-8",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let poolName;
+
+            if (retryEnablePoolScopeRequest !== null && retryEnablePoolScopeRequest !== undefined) {
+                if (retryEnablePoolScopeRequest instanceof RetryEnablePoolScopeRequest) {
+                    poolName = retryEnablePoolScopeRequest.poolName;
+                    body = retryEnablePoolScopeRequest.body
+                } else {
+                    poolName = retryEnablePoolScopeRequest['pool_name'];
+                    body = retryEnablePoolScopeRequest['body'];
+                }
+            }
+
+        
+            if (poolName === null || poolName === undefined) {
+            throw new RequiredError('poolName','Required parameter poolName was null or undefined when calling retryEnablePoolScope.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json;charset=UTF-8';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'pool_name': poolName, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -18054,6 +18652,74 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 该接口适用于需要获取容器登录信息的场景，例如用户希望通过exec命令登录到在线服务的容器中进行调试或查看操作。通过调用此接口，用户可以获取到必要的登录信息，如容器ID、登录命令等。用户必须具有足够的权限，且目标容器需处于运行状态。查询成功后，返回容器的exec登录信息；若失败，返回具体的错误信息。常见异常包括权限验证错误、容器状态错误和参数验证错误。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        showInferServiceExecution(showInferServiceExecutionRequest?: ShowInferServiceExecutionRequest) {
+            const options = {
+                method: "GET",
+                url: "/v2/{project_id}/services/{service_id}/exec",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let serviceId;
+            
+            let instanceGroup;
+            
+            let instanceName;
+            
+            let podName;
+
+            if (showInferServiceExecutionRequest !== null && showInferServiceExecutionRequest !== undefined) {
+                if (showInferServiceExecutionRequest instanceof ShowInferServiceExecutionRequest) {
+                    serviceId = showInferServiceExecutionRequest.serviceId;
+                    instanceGroup = showInferServiceExecutionRequest.instanceGroup;
+                    instanceName = showInferServiceExecutionRequest.instanceName;
+                    podName = showInferServiceExecutionRequest.podName;
+                } else {
+                    serviceId = showInferServiceExecutionRequest['service_id'];
+                    instanceGroup = showInferServiceExecutionRequest['instance_group'];
+                    instanceName = showInferServiceExecutionRequest['instance_name'];
+                    podName = showInferServiceExecutionRequest['pod_name'];
+                }
+            }
+
+        
+            if (serviceId === null || serviceId === undefined) {
+            throw new RequiredError('serviceId','Required parameter serviceId was null or undefined when calling showInferServiceExecution.');
+            }
+            if (instanceGroup === null || instanceGroup === undefined) {
+                throw new RequiredError('instanceGroup','Required parameter instanceGroup was null or undefined when calling showInferServiceExecution.');
+            }
+            if (instanceGroup !== null && instanceGroup !== undefined) {
+                localVarQueryParameter['instance_group'] = instanceGroup;
+            }
+            if (instanceName === null || instanceName === undefined) {
+                throw new RequiredError('instanceName','Required parameter instanceName was null or undefined when calling showInferServiceExecution.');
+            }
+            if (instanceName !== null && instanceName !== undefined) {
+                localVarQueryParameter['instance_name'] = instanceName;
+            }
+            if (podName === null || podName === undefined) {
+                throw new RequiredError('podName','Required parameter podName was null or undefined when calling showInferServiceExecution.');
+            }
+            if (podName !== null && podName !== undefined) {
+                localVarQueryParameter['pod_name'] = podName;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.pathParams = { 'service_id': serviceId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 该接口适用于需要获取资源（如模型、数据集、服务等）的标签信息的场景，例如在资源管理或分类中，用户可以通过查询标签来了解资源的用途、状态或其他属性。通过调用此接口，用户可以通过资源ID获取指定资源的所有标签列表。用户必须具有足够的权限，且目标资源需存在。查询成功后，返回资源的标签列表；若失败，返回具体的错误信息。常见异常包括权限验证错误、资源不存在错误和参数验证错误。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -18094,6 +18760,43 @@ export const ParamCreater = function () {
 
             options.queryParams = localVarQueryParameter;
             options.pathParams = { 'resource_id': resourceId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 查询任务详情接口用于获取指定任务的完整信息及状态数据。该接口适用于以下场景：当用户需要查看任务的具体配置参数、执行进度、日志记录或排查任务异常时，可通过此接口获取包含任务ID、状态、创建时间、执行结果、关联资源等字段的详细信息。使用该接口的前提条件是用户已通过身份验证且具有该任务的查看权限，且目标任务在系统中已存在。接口调用后将返回任务全量数据，若任务不存在或用户无权限访问，将返回404或403错误码及对应描述。异常情况包括任务ID格式错误、数据库查询超时或权限验证失败，此时接口将返回明确的错误提示及状态码（如400 Bad Request、503 Service Unavailable）。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        showJob(showJobRequest?: ShowJobRequest) {
+            const options = {
+                method: "GET",
+                url: "/v2/{project_id}/jobs/{job_id}",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            
+            let jobId;
+
+            if (showJobRequest !== null && showJobRequest !== undefined) {
+                if (showJobRequest instanceof ShowJobRequest) {
+                    jobId = showJobRequest.jobId;
+                } else {
+                    jobId = showJobRequest['job_id'];
+                }
+            }
+
+        
+            if (jobId === null || jobId === undefined) {
+            throw new RequiredError('jobId','Required parameter jobId was null or undefined when calling showJob.');
+            }
+
+            options.pathParams = { 'job_id': jobId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -18359,6 +19062,58 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 查询插件详情接口用于获取指定插件实例的完整配置与状态信息。该接口适用于以下场景：当需要检查插件运行状态、验证配置参数是否生效、排查插件异常问题或进行版本兼容性核对时，管理员可通过此接口获取插件的详细信息（如版本号、依赖关系、资源占用情况等）。使用该接口的前提条件是目标插件实例必须已成功部署且处于可查询状态，调用者需具备系统查看权限。查询操作完成后，系统将返回插件的实时配置数据、运行状态及元信息，且不会对插件运行状态产生影响。若插件实例不存在、用户权限不足或接口服务不可用，接口将返回对应的错误信息（如\&quot;404 Not Found\&quot;、\&quot;403 Forbidden\&quot;或\&quot;503 Service Unavailable\&quot;）。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        showPlugin(showPluginRequest?: ShowPluginRequest) {
+            const options = {
+                method: "GET",
+                url: "/v2/{project_id}/pools/{pool_name}/plugins/{template_name}",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let poolName;
+            
+            let templateName;
+            
+            let detail;
+
+            if (showPluginRequest !== null && showPluginRequest !== undefined) {
+                if (showPluginRequest instanceof ShowPluginRequest) {
+                    poolName = showPluginRequest.poolName;
+                    templateName = showPluginRequest.templateName;
+                    detail = showPluginRequest.detail;
+                } else {
+                    poolName = showPluginRequest['pool_name'];
+                    templateName = showPluginRequest['template_name'];
+                    detail = showPluginRequest['detail'];
+                }
+            }
+
+        
+            if (poolName === null || poolName === undefined) {
+            throw new RequiredError('poolName','Required parameter poolName was null or undefined when calling showPlugin.');
+            }
+            if (templateName === null || templateName === undefined) {
+            throw new RequiredError('templateName','Required parameter templateName was null or undefined when calling showPlugin.');
+            }
+            if (detail !== null && detail !== undefined) {
+                localVarQueryParameter['detail'] = detail;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.pathParams = { 'pool_name': poolName,'template_name': templateName, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 查询插件模板接口用于获取指定插件模板的详细信息。该接口适用于以下场景：当需要了解特定插件模板的配置、功能或使用方式时，用户可通过此接口查询插件模板的详细信息。使用该接口的前提条件是插件模板已存在且用户具有访问权限。查询操作完成后，用户将获得指定插件模板的详细信息，包括模板的配置参数、功能描述等，便于后续的插件开发或配置管理。若插件模板不存在或用户无权限访问，接口将返回相应的错误信息。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -18493,6 +19248,43 @@ export const ParamCreater = function () {
             }
 
             options.queryParams = localVarQueryParameter;
+            options.pathParams = { 'pool_name': poolName, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 查询指定资源池的网络拓扑信息，展示资源池内节点的网络拓扑层级关系。超平面网络互通场景下，按资源规格分组，按网络标签层级聚合展示节点拓扑树。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        showPoolNetworkTopology(showPoolNetworkTopologyRequest?: ShowPoolNetworkTopologyRequest) {
+            const options = {
+                method: "GET",
+                url: "/v2/{project_id}/pools/{pool_name}/networktopology",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            
+            let poolName;
+
+            if (showPoolNetworkTopologyRequest !== null && showPoolNetworkTopologyRequest !== undefined) {
+                if (showPoolNetworkTopologyRequest instanceof ShowPoolNetworkTopologyRequest) {
+                    poolName = showPoolNetworkTopologyRequest.poolName;
+                } else {
+                    poolName = showPoolNetworkTopologyRequest['pool_name'];
+                }
+            }
+
+        
+            if (poolName === null || poolName === undefined) {
+            throw new RequiredError('poolName','Required parameter poolName was null or undefined when calling showPoolNetworkTopology.');
+            }
+
             options.pathParams = { 'pool_name': poolName, };
             options.headers = localVarHeaderParameter;
             return options;
@@ -18707,6 +19499,58 @@ export const ParamCreater = function () {
             }
 
             options.pathParams = { 'pool_name': poolName, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 查询资源规格详情接口用于获取特定资源规格的完整参数及状态信息。该接口适用于以下场景：当用户需要确认资源规格的具体配置（如CPU/内存/存储参数）、验证资源规格的可用性、监控资源规格的生命周期状态（如启用/停用）或进行资源分配前的参数校验时，可通过此接口获取精确的规格详情。使用该接口的前提条件是用户具有资源查看权限且目标资源规格在系统中已注册并处于可查询状态。调用完成后，系统将返回包含规格名称、参数详情、版本信息及状态的完整数据，系统状态不会发生改变。若用户权限不足、目标规格不存在或系统处理异常，接口将返回对应的错误码及描述信息。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        showResourceFlavor(showResourceFlavorRequest?: ShowResourceFlavorRequest) {
+            const options = {
+                method: "GET",
+                url: "/v1/{project_id}/resourceflavors/{resourceflavor_name}",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let resourceflavorName;
+            
+            let pool;
+            
+            let nodePool;
+
+            if (showResourceFlavorRequest !== null && showResourceFlavorRequest !== undefined) {
+                if (showResourceFlavorRequest instanceof ShowResourceFlavorRequest) {
+                    resourceflavorName = showResourceFlavorRequest.resourceflavorName;
+                    pool = showResourceFlavorRequest.pool;
+                    nodePool = showResourceFlavorRequest.nodePool;
+                } else {
+                    resourceflavorName = showResourceFlavorRequest['resourceflavor_name'];
+                    pool = showResourceFlavorRequest['pool'];
+                    nodePool = showResourceFlavorRequest['nodePool'];
+                }
+            }
+
+        
+            if (resourceflavorName === null || resourceflavorName === undefined) {
+            throw new RequiredError('resourceflavorName','Required parameter resourceflavorName was null or undefined when calling showResourceFlavor.');
+            }
+            if (pool !== null && pool !== undefined) {
+                localVarQueryParameter['pool'] = pool;
+            }
+            if (nodePool !== null && nodePool !== undefined) {
+                localVarQueryParameter['nodePool'] = nodePool;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.pathParams = { 'resourceflavor_name': resourceflavorName, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -19250,15 +20094,19 @@ export const ParamCreater = function () {
                 headers: {}
             };
             const localVarHeaderParameter = {} as any;
-
+            const localVarQueryParameter = {} as any;
             
             let poolName;
+            
+            let hostip;
 
             if (showWorkloadStatisticsRequest !== null && showWorkloadStatisticsRequest !== undefined) {
                 if (showWorkloadStatisticsRequest instanceof ShowWorkloadStatisticsRequest) {
                     poolName = showWorkloadStatisticsRequest.poolName;
+                    hostip = showWorkloadStatisticsRequest.hostip;
                 } else {
                     poolName = showWorkloadStatisticsRequest['pool_name'];
+                    hostip = showWorkloadStatisticsRequest['hostip'];
                 }
             }
 
@@ -19266,7 +20114,11 @@ export const ParamCreater = function () {
             if (poolName === null || poolName === undefined) {
             throw new RequiredError('poolName','Required parameter poolName was null or undefined when calling showWorkloadStatistics.');
             }
+            if (hostip !== null && hostip !== undefined) {
+                localVarQueryParameter['hostip'] = hostip;
+            }
 
+            options.queryParams = localVarQueryParameter;
             options.pathParams = { 'pool_name': poolName, };
             options.headers = localVarHeaderParameter;
             return options;
@@ -20352,6 +21204,52 @@ export const ParamCreater = function () {
 
             options.data = body !== undefined ? body : {};
             options.pathParams = { 'service_id': serviceId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 修改资源池标签接口用于更新指定资源池的标签信息。该接口适用于以下场景：当需要修正资源分类标识（如成本归属错误、环境属性变更）、更新元数据（如负责人信息调整）或同步资源属性时，管理员可通过此接口修改标签的键值对。使用该接口的前提条件是目标资源池必须已存在且处于可管理状态，调用者需具备资源池标签管理权限，且提交的标签数据需符合格式规范（如key非空、value长度限制），系统标签管理服务需正常运行。操作完成后，系统将覆盖更新指定标签的值或新增标签，且不会影响资源池的其他配置属性。若资源池不存在、用户权限不足、标签格式错误或系统服务异常，接口将返回对应的错误信息（如\&quot;404 Not Found\&quot;、\&quot;403 Forbidden\&quot;、\&quot;400 Bad Request\&quot;或\&quot;503 Service Unavailable\&quot;）。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        updatePoolTags(updatePoolTagsRequest?: UpdatePoolTagsRequest) {
+            const options = {
+                method: "POST",
+                url: "/v1/{project_id}/pools/{pool_name}/tags",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let poolName;
+
+            if (updatePoolTagsRequest !== null && updatePoolTagsRequest !== undefined) {
+                if (updatePoolTagsRequest instanceof UpdatePoolTagsRequest) {
+                    poolName = updatePoolTagsRequest.poolName;
+                    body = updatePoolTagsRequest.body
+                } else {
+                    poolName = updatePoolTagsRequest['pool_name'];
+                    body = updatePoolTagsRequest['body'];
+                }
+            }
+
+        
+            if (poolName === null || poolName === undefined) {
+            throw new RequiredError('poolName','Required parameter poolName was null or undefined when calling updatePoolTags.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'pool_name': poolName, };
             options.headers = localVarHeaderParameter;
             return options;
         },

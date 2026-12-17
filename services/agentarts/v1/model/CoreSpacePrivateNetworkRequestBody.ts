@@ -4,10 +4,8 @@ export class CoreSpacePrivateNetworkRequestBody {
     public enable?: boolean;
     private 'vpc_id'?: string;
     private 'subnet_id'?: string;
-    public constructor(enable?: boolean, vpcId?: string, subnetId?: string) { 
+    public constructor(enable?: boolean) { 
         this['enable'] = enable;
-        this['vpc_id'] = vpcId;
-        this['subnet_id'] = subnetId;
     }
     public withEnable(enable: boolean): CoreSpacePrivateNetworkRequestBody {
         this['enable'] = enable;

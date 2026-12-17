@@ -5,6 +5,8 @@ export class DataVolumesReq {
     private 'mount_path'?: string;
     public uri?: string;
     private 'efs_id'?: string;
+    private 'read_only'?: boolean;
+    private 'mount_options'?: Array<string>;
     public constructor(category?: string, mountPath?: string, uri?: string) { 
         this['category'] = category;
         this['mount_path'] = mountPath;
@@ -38,6 +40,26 @@ export class DataVolumesReq {
     public get efsId(): string | undefined {
         return this['efs_id'];
     }
+    public withReadOnly(readOnly: boolean): DataVolumesReq {
+        this['read_only'] = readOnly;
+        return this;
+    }
+    public set readOnly(readOnly: boolean  | undefined) {
+        this['read_only'] = readOnly;
+    }
+    public get readOnly(): boolean | undefined {
+        return this['read_only'];
+    }
+    public withMountOptions(mountOptions: Array<string>): DataVolumesReq {
+        this['mount_options'] = mountOptions;
+        return this;
+    }
+    public set mountOptions(mountOptions: Array<string>  | undefined) {
+        this['mount_options'] = mountOptions;
+    }
+    public get mountOptions(): Array<string> | undefined {
+        return this['mount_options'];
+    }
 }
 
 /**
@@ -45,7 +67,6 @@ export class DataVolumesReq {
     * @enum {string}
     */
 export enum DataVolumesReqCategoryEnum {
-    OBS = 'OBS',
     OBSFS = 'OBSFS',
-    EFS = 'EFS'
+    OBS = 'OBS'
 }

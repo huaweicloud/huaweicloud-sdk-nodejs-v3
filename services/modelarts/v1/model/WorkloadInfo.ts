@@ -1,9 +1,11 @@
+import { RunningResource } from './RunningResource';
 import { WorkloadStatisticsInfo } from './WorkloadStatisticsInfo';
 
 
 export class WorkloadInfo {
     public allocated?: WorkloadStatisticsInfo;
     public queue?: WorkloadStatisticsInfo;
+    public runningResource?: RunningResource;
     public timestamp?: string;
     public window?: string;
     public constructor() { 
@@ -14,6 +16,10 @@ export class WorkloadInfo {
     }
     public withQueue(queue: WorkloadStatisticsInfo): WorkloadInfo {
         this['queue'] = queue;
+        return this;
+    }
+    public withRunningResource(runningResource: RunningResource): WorkloadInfo {
+        this['runningResource'] = runningResource;
         return this;
     }
     public withTimestamp(timestamp: string): WorkloadInfo {

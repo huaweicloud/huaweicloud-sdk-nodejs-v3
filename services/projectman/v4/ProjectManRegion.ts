@@ -15,6 +15,11 @@ export class ProjectManRegion {
     public static AP_SOUTHEAST_3 = new Region("ap-southeast-3", ["https://projectman-ext.ap-southeast-3.myhuaweicloud.com"]);
     public static LA_NORTH_2 = new Region("la-north-2", ["https://projectman-ext.la-north-2.myhuaweicloud.com"]);
     public static SA_BRAZIL_1 = new Region("sa-brazil-1", ["https://projectman-ext.sa-brazil-1.myhuaweicloud.com"]);
+    public static LA_SOUTH_2 = new Region("la-south-2", ["https://projectman-ext.la-south-2.myhuaweicloud.com"]);
+    public static AF_SOUTH_1 = new Region("af-south-1", ["https://projectman-ext.af-south-1.myhuaweicloud.com"]);
+    public static TR_WEST_1 = new Region("tr-west-1", ["https://projectman-ext.tr-west-1.myhuaweicloud.com"]);
+    public static AF_NORTH_1 = new Region("af-north-1", ["https://projectman-ext.af-north-1.myhuaweicloud.com"]);
+    public static ME_EAST_1 = new Region("me-east-1", ["https://projectman-ext.me-east-1.myhuaweicloud.com"]);
     
 
     private static REGION_MAP: RegionMap = {
@@ -26,7 +31,12 @@ export class ProjectManRegion {
         "cn-east-3":ProjectManRegion.CN_EAST_3,
         "ap-southeast-3":ProjectManRegion.AP_SOUTHEAST_3,
         "la-north-2":ProjectManRegion.LA_NORTH_2,
-        "sa-brazil-1":ProjectManRegion.SA_BRAZIL_1
+        "sa-brazil-1":ProjectManRegion.SA_BRAZIL_1,
+        "la-south-2":ProjectManRegion.LA_SOUTH_2,
+        "af-south-1":ProjectManRegion.AF_SOUTH_1,
+        "tr-west-1":ProjectManRegion.TR_WEST_1,
+        "af-north-1":ProjectManRegion.AF_NORTH_1,
+        "me-east-1":ProjectManRegion.ME_EAST_1
     };
   
     public static valueOf(regionId: string) {

@@ -1,21 +1,27 @@
 
 
 export class ListInferDeploymentPodEventsRequest {
-    public id?: string;
+    private 'service_id'?: string;
     private 'deployment_name'?: string;
     private 'instance_name'?: string;
     public name?: string;
     private 'start_time'?: string;
     private 'end_time'?: string;
-    public constructor(id?: string, deploymentName?: string, instanceName?: string, name?: string) { 
-        this['id'] = id;
+    public constructor(serviceId?: string, deploymentName?: string, instanceName?: string, name?: string) { 
+        this['service_id'] = serviceId;
         this['deployment_name'] = deploymentName;
         this['instance_name'] = instanceName;
         this['name'] = name;
     }
-    public withId(id: string): ListInferDeploymentPodEventsRequest {
-        this['id'] = id;
+    public withServiceId(serviceId: string): ListInferDeploymentPodEventsRequest {
+        this['service_id'] = serviceId;
         return this;
+    }
+    public set serviceId(serviceId: string  | undefined) {
+        this['service_id'] = serviceId;
+    }
+    public get serviceId(): string | undefined {
+        return this['service_id'];
     }
     public withDeploymentName(deploymentName: string): ListInferDeploymentPodEventsRequest {
         this['deployment_name'] = deploymentName;

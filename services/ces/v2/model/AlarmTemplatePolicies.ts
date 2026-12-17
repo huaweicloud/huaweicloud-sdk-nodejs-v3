@@ -1,23 +1,23 @@
-import { HierarchicalValue } from './HierarchicalValue';
-import { Period } from './Period';
-import { SuppressDuration } from './SuppressDuration';
+import { HierarchicalValueResp } from './HierarchicalValueResp';
+import { PeriodResp } from './PeriodResp';
+import { SuppressDurationResp } from './SuppressDurationResp';
 
 
 export class AlarmTemplatePolicies {
     public namespace?: string;
     private 'dimension_name'?: string;
     private 'metric_name'?: string;
-    public period?: Period;
+    public period?: PeriodResp;
     public filter?: string;
     private 'comparison_operator'?: string;
     public value?: number;
-    private 'hierarchical_value'?: HierarchicalValue;
+    private 'hierarchical_value'?: HierarchicalValueResp;
     public unit?: string;
     private 'selected_unit'?: string;
     public count?: number;
-    private 'suppress_duration'?: SuppressDuration;
+    private 'suppress_duration'?: SuppressDurationResp;
     private 'alarm_level'?: number;
-    public constructor(namespace?: string, metricName?: string, period?: Period, filter?: string, comparisonOperator?: string, count?: number) { 
+    public constructor(namespace?: string, metricName?: string, period?: PeriodResp, filter?: string, comparisonOperator?: string, count?: number) { 
         this['namespace'] = namespace;
         this['metric_name'] = metricName;
         this['period'] = period;
@@ -49,7 +49,7 @@ export class AlarmTemplatePolicies {
     public get metricName(): string | undefined {
         return this['metric_name'];
     }
-    public withPeriod(period: Period): AlarmTemplatePolicies {
+    public withPeriod(period: PeriodResp): AlarmTemplatePolicies {
         this['period'] = period;
         return this;
     }
@@ -71,14 +71,14 @@ export class AlarmTemplatePolicies {
         this['value'] = value;
         return this;
     }
-    public withHierarchicalValue(hierarchicalValue: HierarchicalValue): AlarmTemplatePolicies {
+    public withHierarchicalValue(hierarchicalValue: HierarchicalValueResp): AlarmTemplatePolicies {
         this['hierarchical_value'] = hierarchicalValue;
         return this;
     }
-    public set hierarchicalValue(hierarchicalValue: HierarchicalValue  | undefined) {
+    public set hierarchicalValue(hierarchicalValue: HierarchicalValueResp  | undefined) {
         this['hierarchical_value'] = hierarchicalValue;
     }
-    public get hierarchicalValue(): HierarchicalValue | undefined {
+    public get hierarchicalValue(): HierarchicalValueResp | undefined {
         return this['hierarchical_value'];
     }
     public withUnit(unit: string): AlarmTemplatePolicies {
@@ -99,14 +99,14 @@ export class AlarmTemplatePolicies {
         this['count'] = count;
         return this;
     }
-    public withSuppressDuration(suppressDuration: SuppressDuration): AlarmTemplatePolicies {
+    public withSuppressDuration(suppressDuration: SuppressDurationResp): AlarmTemplatePolicies {
         this['suppress_duration'] = suppressDuration;
         return this;
     }
-    public set suppressDuration(suppressDuration: SuppressDuration  | undefined) {
+    public set suppressDuration(suppressDuration: SuppressDurationResp  | undefined) {
         this['suppress_duration'] = suppressDuration;
     }
-    public get suppressDuration(): SuppressDuration | undefined {
+    public get suppressDuration(): SuppressDurationResp | undefined {
         return this['suppress_duration'];
     }
     public withAlarmLevel(alarmLevel: number): AlarmTemplatePolicies {

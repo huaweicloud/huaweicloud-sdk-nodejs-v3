@@ -9,6 +9,7 @@ export class InstanceInfo {
     private 'service_bandwidth'?: number;
     private 'instance_status'?: number;
     private 'enterprise_project_id'?: string;
+    private 'overseas_type'?: number;
     public constructor() { 
     }
     public withInstanceId(instanceId: string): InstanceInfo {
@@ -74,5 +75,15 @@ export class InstanceInfo {
     }
     public get enterpriseProjectId(): string | undefined {
         return this['enterprise_project_id'];
+    }
+    public withOverseasType(overseasType: number): InstanceInfo {
+        this['overseas_type'] = overseasType;
+        return this;
+    }
+    public set overseasType(overseasType: number  | undefined) {
+        this['overseas_type'] = overseasType;
+    }
+    public get overseasType(): number | undefined {
+        return this['overseas_type'];
     }
 }

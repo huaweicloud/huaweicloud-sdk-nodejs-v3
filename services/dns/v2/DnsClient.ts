@@ -3,6 +3,7 @@ import { ClientBuilder } from "@huaweicloud/huaweicloud-sdk-core/ClientBuilder";
 import { SdkResponse } from "@huaweicloud/huaweicloud-sdk-core/SdkResponse";
 
 import { AliasTarget } from './model/AliasTarget';
+import { AliasTargetReq } from './model/AliasTargetReq';
 import { AssociateEndpointIpaddressRequest } from './model/AssociateEndpointIpaddressRequest';
 import { AssociateEndpointIpaddressResponse } from './model/AssociateEndpointIpaddressResponse';
 import { AssociateOrDisassociateRouterWithRuleRequestBody } from './model/AssociateOrDisassociateRouterWithRuleRequestBody';
@@ -242,6 +243,7 @@ import { RestorePtrRecordResponse } from './model/RestorePtrRecordResponse';
 import { RestorePtrReq } from './model/RestorePtrReq';
 import { Router } from './model/Router';
 import { RouterForRule } from './model/RouterForRule';
+import { RouterReq } from './model/RouterReq';
 import { RouterWithStatus } from './model/RouterWithStatus';
 import { RsetResolutionInstances } from './model/RsetResolutionInstances';
 import { SetPrivateZoneProxyPatternRequest } from './model/SetPrivateZoneProxyPatternRequest';
@@ -308,7 +310,9 @@ import { ShowZoneNameServerRequest } from './model/ShowZoneNameServerRequest';
 import { ShowZoneNameServerResponse } from './model/ShowZoneNameServerResponse';
 import { SystemLine } from './model/SystemLine';
 import { Tag } from './model/Tag';
+import { TagReq } from './model/TagReq';
 import { TagValues } from './model/TagValues';
+import { TagValuesReq } from './model/TagValuesReq';
 import { UpdateCustomLineRequest } from './model/UpdateCustomLineRequest';
 import { UpdateCustomLineRequestBody } from './model/UpdateCustomLineRequestBody';
 import { UpdateCustomLineResponse } from './model/UpdateCustomLineResponse';
@@ -374,8 +378,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 终端节点绑定IP地址
-     * @param {string} endpointId 终端节点ID。
-     * @param {Ipaddresses} associateEndpointIpaddressRequestBody 终端节点绑定IP地址请求。
+     * @param {string} endpointId **参数解释：** 终端节点ID。 获取方式：通过查询终端节点列表（ListEndpoints）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {Ipaddresses} associateEndpointIpaddressRequestBody **参数解释：** 终端节点绑定IP地址请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -394,8 +398,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 解析器访问日志关联VPC
-     * @param {string} id 访问日志ID。
-     * @param {AssociateResolverQueryLogConfigRequestBody} associateResolverQueryLogConfigRequestBody 解析器访问日志关联VPC请求。
+     * @param {string} id **参数解释：** 访问日志ID，用于指定要操作的解析器访问日志配置，可用于查询配置详情、更新或删除配置、关联或取消关联VPC等操作。 获取方式：通过查询解析器访问日志配置列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {AssociateResolverQueryLogConfigRequestBody} associateResolverQueryLogConfigRequestBody **参数解释：** 解析器访问日志关联VPC请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -414,8 +418,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 解析器转发规则关联VPC
-     * @param {string} resolverruleId 转发规则ID。
-     * @param {AssociateOrDisassociateRouterWithRuleRequestBody} associateResolverRuleRouterRequestBody 解析器转发规则关联VPC请求。
+     * @param {string} resolverruleId **参数解释：** 转发规则ID。 获取方式：通过查询解析器转发规则列表（ListResolverRules）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {AssociateOrDisassociateRouterWithRuleRequestBody} associateResolverRuleRouterRequestBody **参数解释：** 解析器转发规则关联VPC请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -434,8 +438,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 在内网域名上关联VPC
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {AssociateRouterRequestBody} associateRouterRequestBody 在内网域名上关联VPC请求。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {AssociateRouterRequestBody} associateRouterRequestBody **参数解释：** 在内网域名上关联VPC请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -457,7 +461,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量创建公网记录集
-     * @param {BatchCreateCombinedPublicRecordsetsTaskRequestBody} batchCreateCombinedPublicRecordsetsTaskRequestBody 批量创建公网记录集请求。
+     * @param {BatchCreateCombinedPublicRecordsetsTaskRequestBody} batchCreateCombinedPublicRecordsetsTaskRequestBody **参数解释：** 批量创建公网记录集请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -479,7 +483,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量创建公网记录集
-     * @param {BatchCreatePublicRecordsetsTaskRequestBody} batchCreatePublicRecordsetsTaskRequestBody 批量创建公网记录集请求。
+     * @param {BatchCreatePublicRecordsetsTaskRequestBody} batchCreatePublicRecordsetsTaskRequestBody **参数解释：** 批量创建公网记录集请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -501,7 +505,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量创建公网域名
-     * @param {BatchCreatePublicZonesTaskRequestBody} batchCreatePublicZonesTaskRequestBody 批量创建公网域名请求。
+     * @param {BatchCreatePublicZonesTaskRequestBody} batchCreatePublicZonesTaskRequestBody **参数解释：** 批量创建公网域名请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -521,7 +525,7 @@ export class DnsClient {
      *
      * @summary 为指定实例批量添加或删除标签
      * @param {string} resourceType **参数解释：** 资源的类型。 **约束限制：** 不涉及。 **取值范围：** - DNS-public_zone：公网域名 - DNS-private_zone：内网域名 - DNS-public_recordset：公网记录集 - DNS-private_recordset：内网记录集 - DNS-ptr_record：反向解析  **默认取值：** 不涉及。
-     * @param {string} resourceId 资源ID。
+     * @param {string} resourceId **参数解释：** 资源ID。 获取方式：通过查询对应资源类型的列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {BatchHandTags} [batchHandTags] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -541,7 +545,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量删除反向解析
-     * @param {BatchDeletePtrRecordsRequestBody} batchDeletePtrRecordsRequestBody 批量删除反向解析请求。
+     * @param {BatchDeletePtrRecordsRequestBody} batchDeletePtrRecordsRequestBody **参数解释：** 批量删除反向解析请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -563,7 +567,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量删除公网记录集
-     * @param {BatchDeletePublicRecordsetsTaskRequestBody} batchDeletePublicRecordsetsTaskRequestBody 批量删除公网记录集请求。
+     * @param {BatchDeletePublicRecordsetsTaskRequestBody} batchDeletePublicRecordsetsTaskRequestBody **参数解释：** 批量删除公网记录集请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -584,7 +588,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量删除记录集
-     * @param {BatchDeleteRecordSetsRequestBody} batchDeleteRecordSetsRequestBody 批量删除记录集请求。
+     * @param {BatchDeleteRecordSetsRequestBody} batchDeleteRecordSetsRequestBody **参数解释：** 批量删除记录集请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -626,7 +630,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量设置记录集状态
-     * @param {BatchSetRecordSetsStatusRequestBody} batchSetRecordSetsStatusRequestBody 批量设置记录集状态请求。
+     * @param {BatchSetRecordSetsStatusRequestBody} batchSetRecordSetsStatusRequestBody **参数解释：** 批量设置记录集状态请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -647,7 +651,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量设置域名状态
-     * @param {BatchSetZonesStatusRequestBody} batchSetZonesStatusRequestBody 批量设置域名状态请求。
+     * @param {BatchSetZonesStatusRequestBody} batchSetZonesStatusRequestBody **参数解释：** 批量设置域名状态请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -669,7 +673,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量转移公网域名
-     * @param {BatchTransferPublicZonesTaskRequestBody} batchTransferPublicZonesTaskRequestBody 批量转移公网域名请求。
+     * @param {BatchTransferPublicZonesTaskRequestBody} batchTransferPublicZonesTaskRequestBody **参数解释：** 批量转移公网域名请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -691,7 +695,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量修改公网记录集
-     * @param {BatchUpdatePublicRecordsetsTaskRequestBody} batchUpdatePublicRecordsetsTaskRequestBody 批量修改公网记录集请求。
+     * @param {BatchUpdatePublicRecordsetsTaskRequestBody} batchUpdatePublicRecordsetsTaskRequestBody **参数解释：** 批量修改公网记录集请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -715,7 +719,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建公网子域名授权
-     * @param {CreateAuthorizeTxtRecordRequestBody} createAuthorizeTxtRecordRequestBody 创建公网子域名授权请求。
+     * @param {CreateAuthorizeTxtRecordRequestBody} createAuthorizeTxtRecordRequestBody **参数解释：** 创建公网子域名授权请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -737,7 +741,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 验证公网子域名授权
-     * @param {string} id 授权请求ID。
+     * @param {string} id **参数解释：** 授权请求ID。 获取方式：通过查询公网子域名授权（ShowAuthorizeTxtRecord）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -756,7 +760,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建自定义线路
-     * @param {CreateCustomLineRequestBody} createCustomLineRequestBody 创建自定义线路请求。
+     * @param {CreateCustomLineRequestBody} createCustomLineRequestBody **参数解释：** 创建自定义线路请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -775,7 +779,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建终端节点
-     * @param {CreateEndpointRequestBody} createEndpointRequestBody 创建终端节点请求。
+     * @param {CreateEndpointRequestBody} createEndpointRequestBody **参数解释：** 创建终端节点请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -794,7 +798,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建线路分组
-     * @param {CreateLineGroupsReq} createLineGroupsReq 创建线路分组请求。
+     * @param {CreateLineGroupsReq} createLineGroupsReq **参数解释：** 创建线路分组请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -813,7 +817,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建内网域名
-     * @param {CreatePrivateZoneReq} [createPrivateZoneReq] 创建内网域名请求。
+     * @param {CreatePrivateZoneReq} [createPrivateZoneReq] **参数解释：** 创建内网域名请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -835,7 +839,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建公网域名
-     * @param {CreatePublicZoneReq} createPublicZone 创建公网域名请求。
+     * @param {CreatePublicZoneReq} createPublicZone **参数解释：** 创建公网域名请求。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -854,7 +858,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建解析器访问日志
-     * @param {CreateResolverQueryLogConfigRequestBody} createResolverQueryLogConfigRequestBody 创建解析器访问日志请求。
+     * @param {CreateResolverQueryLogConfigRequestBody} createResolverQueryLogConfigRequestBody **参数解释：** 创建解析器访问日志请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -873,7 +877,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建解析器转发规则
-     * @param {CreateResolverRuleRequestBody} createResolverRuleRequestBody 创建解析器转发规则请求。
+     * @param {CreateResolverRuleRequestBody} createResolverRuleRequestBody **参数解释：** 创建解析器转发规则请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -895,7 +899,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建公网域名找回
-     * @param {CreateRetrievalRequestBody} createRetrievalRequestBody 创建公网域名找回请求。
+     * @param {CreateRetrievalRequestBody} createRetrievalRequestBody **参数解释：** 创建公网域名找回请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -917,7 +921,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 验证公网域名找回
-     * @param {string} id 找回请求ID。
+     * @param {string} id **参数解释：** 域名找回请求ID。 获取方式：通过查询公网域名找回（ShowRetrieval）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -937,8 +941,8 @@ export class DnsClient {
      *
      * @summary 为指定实例添加标签
      * @param {string} resourceType **参数解释：** 资源的类型。 **约束限制：** 不涉及。 **取值范围：** - DNS-public_zone：公网域名 - DNS-private_zone：内网域名 - DNS-public_recordset：公网记录集 - DNS-private_recordset：内网记录集 - DNS-ptr_record：反向解析  **默认取值：** 不涉及。
-     * @param {string} resourceId 资源ID。
-     * @param {CreateTagReq} [createTagReq] 
+     * @param {string} resourceId **参数解释：** 资源ID。 获取方式：通过查询对应资源类型的列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {CreateTagReq} [createTagReq] **参数解释：** 创建标签请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -957,7 +961,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 删除自定义线路
-     * @param {string} lineId 自定义线路ID。
+     * @param {string} lineId **参数解释：** 自定义线路ID。 获取方式：通过查询自定义线路（ListCustomLine）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -976,7 +980,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 删除终端节点
-     * @param {string} endpointId 终端节点ID。
+     * @param {string} endpointId **参数解释：** 终端节点ID。 获取方式：通过查询终端节点列表（ListEndpoints）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -995,7 +999,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 删除线路分组
-     * @param {string} linegroupId 线路分组ID。
+     * @param {string} linegroupId **参数解释：** 线路分组ID。 获取方式：通过查询线路分组列表（ListLineGroups）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1014,7 +1018,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 删除内网域名
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1036,7 +1040,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 删除公网域名
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1055,7 +1059,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 删除解析器访问日志
-     * @param {string} id 访问日志ID。
+     * @param {string} id **参数解释：** 访问日志ID，用于指定要操作的解析器访问日志配置，可用于查询配置详情、更新或删除配置、关联或取消关联VPC等操作。 获取方式：通过查询解析器访问日志配置列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1074,7 +1078,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 删除解析器转发规则
-     * @param {string} resolverruleId 转发规则ID。
+     * @param {string} resolverruleId **参数解释：** 转发规则ID。 获取方式：通过查询解析器转发规则列表（ListResolverRules）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1094,8 +1098,8 @@ export class DnsClient {
      *
      * @summary 删除资源标签
      * @param {string} resourceType **参数解释：** 资源的类型。 **约束限制：** 不涉及。 **取值范围：** - DNS-public_zone：公网域名 - DNS-private_zone：内网域名 - DNS-public_recordset：公网记录集 - DNS-private_recordset：内网记录集 - DNS-ptr_record：反向解析  **默认取值：** 不涉及。
-     * @param {string} resourceId 资源ID。
-     * @param {string} key 标签key。  标签key不能为空或者空字符串。
+     * @param {string} resourceId **参数解释：** 资源ID。 获取方式：通过查询对应资源类型的列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} key **参数解释：** 标签键。 **约束限制：** - 不能为空。 - 对于同一资源键的取值唯一。 - 首尾不能含有空格，不能以_sys_开头。  **取值范围：** - 长度不超过128个字符。 - 取值可以包含任意语种字母、数字、空格，以及_ . : &#x3D; + - @特殊字符。  **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1114,8 +1118,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 终端节点解绑IP地址
-     * @param {string} endpointId 终端节点ID。
-     * @param {string} ipaddressId IP地址ID。
+     * @param {string} endpointId **参数解释：** 终端节点ID。 获取方式：通过查询终端节点列表（ListEndpoints）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} ipaddressId **参数解释：** IP地址ID。 获取方式：通过查询终端节点IP地址列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1134,8 +1138,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 解析器访问日志解关联VPC
-     * @param {string} id 访问日志ID。
-     * @param {AssociateResolverQueryLogConfigRequestBody} disassociateResolverQueryLogConfigRequestBody 解析器访问日志解关联VPC请求。
+     * @param {string} id **参数解释：** 访问日志ID，用于指定要操作的解析器访问日志配置，可用于查询配置详情、更新或删除配置、关联或取消关联VPC等操作。 获取方式：通过查询解析器访问日志配置列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {AssociateResolverQueryLogConfigRequestBody} disassociateResolverQueryLogConfigRequestBody **参数解释：** 解析器访问日志解关联VPC请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1154,8 +1158,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 解析器转发规则解关联VPC
-     * @param {string} resolverruleId 转发规则ID。
-     * @param {AssociateOrDisassociateRouterWithRuleRequestBody} disassociateResolverRuleRouterRequestBody 解析器转发规则解关联VPC请求。
+     * @param {string} resolverruleId **参数解释：** 转发规则ID。 获取方式：通过查询解析器转发规则列表（ListResolverRules）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {AssociateOrDisassociateRouterWithRuleRequestBody} disassociateResolverRuleRouterRequestBody **参数解释：** 解析器转发规则解关联VPC请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1174,8 +1178,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 在内网域名上解关联VPC
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {DisassociaterouterRequestBody} disassociaterouterRequestBody 在内网域名上解关联VPC请求。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {DisassociaterouterRequestBody} disassociaterouterRequestBody **参数解释：** 在内网域名上解关联VPC请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1216,7 +1220,7 @@ export class DnsClient {
      *
      * @summary 查询批量操作任务列表
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
-     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
+     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 与limit参数配合实现分页查询。 **取值范围：** 0~2147483647。 **默认取值：** 0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1235,13 +1239,13 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询自定义线路
-     * @param {string} [lineId] 解析线路ID。
-     * @param {string} [name] 解析线路名称。
-     * @param {number} [limit] 分页查询时配置每页返回的资源个数。 当查询详细信息时：取值范围：0~100取值一般为10，20，50默认为100。 当查询概要信息时：取值范围：0~3000默认为3000。
-     * @param {number} [offset] 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。  取值范围：0~2147483647  默认值为0。  当设置marker不为空时，以marker为分页起始标识，offset不生效。
-     * @param {boolean} [showDetail] 是否查询详细信息。  取值范围：  true：是，查询详细信息。 false：否，不查询详细信息。 默认为true。
+     * @param {string} [lineId] **参数解释：** 解析线路ID。 获取方式：通过查询自定义线路（ListCustomLine）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [name] **参数解释：** 解析线路名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 当查询详细信息时（show_detail为true），取值范围为0~100，取值一般为10、20、50；当查询概要信息时（show_detail为false），取值范围为0~3000。 **取值范围：** 0~100（查询详细信息时）；0~3000（查询概要信息时）。 **默认取值：** 100（查询详细信息时）；3000（查询概要信息时）。
+     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 与limit参数配合实现分页查询。 **取值范围：** 0~2147483647。 **默认取值：** 0
+     * @param {boolean} [showDetail] **参数解释：** 是否查询详细信息。 **约束限制：** 不涉及。 **取值范围：** - true：是，查询详细信息。 - false：否，查询概要信息。  **默认取值：** true
      * @param {string} [status] **参数解释：** 资源状态。 **约束限制：** 不涉及。 **取值范围：** - ACTIVE：正常 - PENDING_CREATE：创建中 - PENDING_UPDATE：更新中 - PENDING_DELETE：删除中 - PENDING_FREEZE：冻结中 - FREEZE：冻结 - ERROR：失败  **默认取值：** 不涉及。
-     * @param {string} [ip] IP地址范围。
+     * @param {string} [ip] **参数解释：** IP地址范围。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1260,7 +1264,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询IP地址列表
-     * @param {string} endpointId 终端节点ID。
+     * @param {string} endpointId **参数解释：** 终端节点ID。 获取方式：通过查询终端节点列表（ListEndpoints）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1280,8 +1284,8 @@ export class DnsClient {
      *
      * @summary 查询终端节点VPC列表
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
-     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
-     * @param {string} [vpcId] 待查询的VPC的ID。
+     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 与limit参数配合实现分页查询。 **取值范围：** 0~2147483647。 **默认取值：** 0
+     * @param {string} [vpcId] **参数解释：** 待查询的VPC的ID。 获取方式：通过查询虚拟私有云VPC列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1300,11 +1304,11 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询终端节点列表
-     * @param {string} direction 终端节点方向。 取值： inbound，表示入站终端节点。 outbound，表示出站终端节点。
-     * @param {string} [vpcId] 待查询的终端节点所属VPC的ID。
-     * @param {string} [name] 终端节点名称。
+     * @param {string} direction **参数解释：** 终端节点方向。 **约束限制：** 不涉及。 **取值范围：** - inbound：表示入站终端节点。 - outbound：表示出站终端节点。  **默认取值：** 不涉及。
+     * @param {string} [vpcId] **参数解释：** 待查询的终端节点所属VPC的ID。 获取方式：通过查询虚拟私有云VPC列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [name] **参数解释：** 终端节点名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
-     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
+     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 与limit参数配合实现分页查询。 **取值范围：** 0~2147483647。 **默认取值：** 0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1323,7 +1327,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量查询DNS解析量统计相关的资源
-     * @param {ListInstancesRequestBody} listInstancesRequestBody 查询DNS资源请求。
+     * @param {ListInstancesRequestBody} listInstancesRequestBody **参数解释：** 查询DNS资源请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1342,10 +1346,10 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询线路分组列表
-     * @param {string} [lineId] 线路分组ID。 模糊匹配。
-     * @param {string} [name] 线路分组名称。 模糊匹配。
-     * @param {number} [limit] 分页查询时配置每页返回的资源个数。  取值范围：0~500  取值一般为10，20，50。默认值为500。
-     * @param {number} [offset] 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。  取值范围：0~2147483647  默认值为0。  当设置marker不为空时，以marker为分页起始标识，offset不生效。
+     * @param {string} [lineId] **参数解释：** 线路分组ID。 模糊匹配。 获取方式：通过查询线路分组列表（ListLineGroups）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [name] **参数解释：** 线路分组名称。 模糊匹配。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500，取值一般为10、20、50。 **默认取值：** 500
+     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 与limit参数配合实现分页查询。 **取值范围：** 0~2147483647。 **默认取值：** 0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1364,8 +1368,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询名称服务器列表
-     * @param {string} [type] 待查询名称服务器的类型。 取值范围: public, private。 如果为空，表示查询所有类型的名称服务器。 如果为public，表示查询公网的名称服务器。 如果为private，表示查询内网的名称服务器。 搜索模式精确搜索。 默认值为空。
-     * @param {string} [region] 待查询的region ID。 当查询公网的名称服务器时，此处不填。 搜索模式精确搜索。 默认值为空。
+     * @param {string} [type] **参数解释：** 待查询名称服务器的类型。 搜索模式精确搜索。 为空时表示查询所有类型的名称服务器。 **约束限制：** 不涉及。 **取值范围：** - public：查询公网的名称服务器。 - private：查询内网的名称服务器。  **默认取值：** 不涉及。
+     * @param {string} [region] **参数解释：** 待查询的region ID。 获取方式：通过查询区域列表接口或参见地区和终端节点获取。 搜索模式精确搜索。 **约束限制：** 当查询公网的名称服务器时，此处不填。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1384,19 +1388,20 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询内网域名列表
-     * @param {string} type **参数解释：** 待查询域名的类型。 **约束限制：** 不涉及。 **取值范围：** private：内网域名 **默认取值：** 不涉及。
+     * @param {string} type **参数解释：** 待查询域名的类型。 **约束限制：** 不涉及。 **取值范围：** - private：内网域名  **默认取值：** 不涉及。
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
-     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 获取方式：从上一页查询结果中最后一个资源的ID获取。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
-     * @param {string} [tags] **参数解释：** 内网域名的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&amp;ast;开头时，则按照&amp;ast;后面的值全模糊匹配。  **取值范围：** 最多可以查询20个标签。 **默认取值：** 不涉及。
+     * @param {string} [tags] **参数解释：** 内网域名的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。该字段为字符串，按key1,value1|key2,value2格式表示多个标签，每个标签含key（标签键，必选）和value（标签值，可选），用于资源标签的分类管理与筛选。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&amp;ast;开头时，则按照&amp;ast;后面的值全模糊匹配。 - 最多可以查询20个标签。  **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [name] **参数解释：** 域名。 搜索模式默认为模糊搜索。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [id] **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [id] **参数解释：** 域名ID。 获取方式：通过查询内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [status] **参数解释：** 内网域名状态。 **约束限制：** 不涉及。 **取值范围：** - ACTIVE：正常 - PENDING_CREATE：创建中 - PENDING_UPDATE：更新中 - PENDING_DELETE：删除中 - PENDING_FREEZE：冻结中 - FREEZE：冻结 - ILLEGAL：违规冻结 - POLICE：公安冻结 - PENDING_DISABLE：暂停中 - DISABLE：暂停 - ERROR：失败  **默认取值：** 不涉及。
      * @param {string} [searchMode] **参数解释：** 查询条件搜索模式。 **约束限制：** 不涉及。 **取值范围：** - like：模糊搜索 - equal：精确搜索  **默认取值：** 不涉及。
      * @param {string} [sortKey] **参数解释：** 查询结果中域名列表的排序字段。 **约束限制：** 不涉及。 **取值范围：** - name：域名 - created_at：创建时间 - updated_at：更新时间  **默认取值：** created_at
      * @param {string} [sortDir] **参数解释：** 查询结果中域名列表的排序方式。 **约束限制：** 不涉及。 **取值范围：** - desc：降序排序 - asc：升序排序  **默认取值：** desc
-     * @param {string} [enterpriseProjectId] **参数解释：** 域名所属的企业项目ID。可以使用该字段过滤企业项目下的域名。 **约束限制：** 不涉及。             **取值范围：** 最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。 **默认取值：** 0
-     * @param {string} [routerId] **参数解释：** 关联VPC的ID。  **约束限制：** 不涉及。             **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [enterpriseProjectId] **参数解释：** 域名所属的企业项目ID。可以使用该字段过滤企业项目下的域名。 获取方式：通过查询企业项目列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。 **默认取值：** 0
+     * @param {string} [routerId] **参数解释：** 关联VPC的ID。 获取方式：通过查询虚拟私有云VPC列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [sharedStatus] **参数解释：** 查询共享状态的过滤条件，用于按资源归属筛选内网域名。 **约束限制：** - 当该参数传空或不传时，默认查询本账号创建的内网域名。 - 使用该参数可查询共享的内网域名列表或与ID（id）参数配合使用查询具体的内网域名。 - 使用该参数过滤时，仅支持以limit和marker参数进行分页查询。  **取值范围：** - sharedwithme：查询其他账号共享给本账号的内网域名。  **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1418,18 +1423,18 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询公网域名列表
-     * @param {string} [type] **参数解释：** 待查询域名的类型。 **约束限制：** 不涉及。 **取值范围：** public：公网域名 **默认取值：** public。
+     * @param {string} [type] **参数解释：** 待查询域名的类型。 **约束限制：** 不涉及。 **取值范围：** - public：公网域名  **默认取值：** public。
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
-     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 获取方式：从上一页查询结果中最后一个资源的ID获取。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
-     * @param {string} [tags] **参数解释：** 公网域名的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&amp;ast;开头时，则按照&amp;ast;后面的值全模糊匹配。  **取值范围：** 最多可以查询20个标签。 **默认取值：** 不涉及。
+     * @param {string} [tags] **参数解释：** 公网域名的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。该字段为字符串，按key1,value1|key2,value2格式表示多个标签，每个标签含key（标签键，必选）和value（标签值，可选），用于资源标签的分类管理与筛选。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&amp;ast;开头时，则按照&amp;ast;后面的值全模糊匹配。 - 最多可以查询20个标签。  **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [name] **参数解释：** 域名。 搜索模式默认为模糊搜索。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [id] **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [id] **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [status] **参数解释：** 公网域名状态。 **约束限制：** 不涉及。 **取值范围：** - ACTIVE：正常 - PENDING_CREATE：创建中 - PENDING_UPDATE：更新中 - PENDING_DELETE：删除中 - PENDING_FREEZE：冻结中 - FREEZE：冻结 - ILLEGAL：违规冻结 - POLICE：公安冻结 - PENDING_DISABLE：暂停中 - DISABLE：暂停 - ERROR：失败  **默认取值：** 不涉及。
      * @param {string} [searchMode] **参数解释：** 查询条件搜索模式。 **约束限制：** 不涉及。 **取值范围：** - like：模糊搜索 - equal：精确搜索  **默认取值：** 不涉及。
      * @param {string} [sortKey] **参数解释：** 查询结果中域名列表的排序字段。 **约束限制：** 不涉及。 **取值范围：** - name：域名 - created_at：创建时间 - updated_at：更新时间  **默认取值：** created_at
      * @param {string} [sortDir] **参数解释：** 查询结果中域名列表的排序方式。 **约束限制：** 不涉及。 **取值范围：** - desc：降序排序 - asc：升序排序  **默认取值：** desc
-     * @param {string} [enterpriseProjectId] **参数解释：** 域名所属的企业项目ID。可以使用该字段过滤企业项目下的域名。 **约束限制：** 不涉及。             **取值范围：** 最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。 **默认取值：** 0
+     * @param {string} [enterpriseProjectId] **参数解释：** 域名所属的企业项目ID。可以使用该字段过滤企业项目下的域名。 获取方式：通过查询企业项目列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。 **默认取值：** 0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1449,8 +1454,8 @@ export class DnsClient {
      *
      * @summary 查询解析器访问日志列表
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
-     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [vpcId] VPC ID。
+     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 获取方式：从上一页查询结果中最后一个资源的ID获取。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [vpcId] **参数解释：** VPC ID。 获取方式：通过查询虚拟私有云VPC列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1469,13 +1474,14 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询解析器转发规则列表
-     * @param {string} [domainName] 待查询的转发规则的域名。
-     * @param {string} [name] 待查询的转发规则的名称。
-     * @param {string} [endpointId] 终端节点ID。
-     * @param {string} [id] 转发规则ID。
+     * @param {string} [domainName] **参数解释：** 待查询的转发规则的域名。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [name] **参数解释：** 待查询的转发规则的名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [endpointId] **参数解释：** 终端节点ID。 获取方式：通过查询终端节点列表（ListEndpoints）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [id] **参数解释：** 转发规则ID。 获取方式：通过查询解析器转发规则列表（ListResolverRules）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
-     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
-     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 与limit参数配合实现分页查询；当同时设置marker时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
+     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 获取方式：从上一页查询结果中最后一个资源的ID获取。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [sharedStatus] **参数解释：** 查询共享状态的过滤条件，用于按资源归属筛选转发规则。 **约束限制：** - 当该参数传空或不传时，默认查询本账号创建的转发规则。 - 使用该参数可查询共享的转发规则列表或与ID（id）参数配合使用查询具体的转发规则。 - 使用该参数过滤时，仅支持以limit和marker参数进行分页查询。  **取值范围：** - sharedwithme：查询其他账号共享给本账号的转发规则。  **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1533,8 +1539,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 设置内网域名的子域名递归解析代理
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {SetPrivateZoneProxyPatternRequestBody} setPrivateZoneProxyPatternRequestBody 设置内网域名的子域名递归解析代理请求。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {SetPrivateZoneProxyPatternRequestBody} setPrivateZoneProxyPatternRequestBody **参数解释：** 设置内网域名的子域名递归解析代理请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1553,7 +1559,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询指定版本号的API版本信息
-     * @param {string} version **参数解释：** 待查询版本号。 **约束限制：** 不涉及。 **取值范围：** v2。 **默认取值：** 不涉及。
+     * @param {string} version **参数解释：** 待查询版本号。 **约束限制：** 不涉及。 **取值范围：** - v2：当前API版本号。  **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1575,7 +1581,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询公网子域名授权
-     * @param {string} zoneName 待创建的子域名。
+     * @param {string} zoneName **参数解释：** 待查询的子域名。 **约束限制：** 由多个以点分隔的字符串组成，可包含字母、数字、汉字、中划线，中划线不能在开头或末尾，单个字符串不超过63个字符，域名总长度不超过254个字符。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1597,7 +1603,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询批量操作任务
-     * @param {string} taskId **参数解释：** 批量操作任务的ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} taskId **参数解释：** 批量操作任务的ID。 获取方式：通过查询批量任务列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {number} [errorItemLimit] **参数解释：** 分页查询时配置每页返回的失败条目个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
      * @param {number} [errorItemOffset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个失败条目开始查询。 **约束限制：** 不涉及。 **取值范围：** 0~2147483647。 **默认取值：** 0
      * @param {*} [options] Override http request option.
@@ -1621,9 +1627,9 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询公网域名的域名诊断
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} domainName 待诊断记录集的名称。
-     * @param {string} [type] **参数解释：** 待诊断记录集的类型。 **取值范围：** - MX：指定域名对应的邮件服务器。 - CNAME：将域名解析到另一域名，或者多个域名映射到同一域名上。 - TXT：用于对域名进行标识和说明。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} domainName **参数解释：** 待诊断记录集的名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [type] **参数解释：** 待诊断记录集的类型。 **约束限制：** 不涉及。 **取值范围：** - MX：指定域名对应的邮件服务器。 - CNAME：将域名解析到另一域名，或者多个域名映射到同一域名上。 - TXT：用于对域名进行标识和说明。  **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1642,7 +1648,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询租户配额
-     * @param {string} domainId 租户ID。
+     * @param {string} domainId **参数解释：** 租户ID。 获取方式：通过管理控制台或调用IAM服务API获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1664,9 +1670,9 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询公网域名的邮箱域名
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
-     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
+     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 与limit参数配合实现分页查询。 **取值范围：** 0~2147483647。 **默认取值：** 0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1685,7 +1691,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询终端节点
-     * @param {string} endpointId 终端节点ID。
+     * @param {string} endpointId **参数解释：** 终端节点ID。 获取方式：通过查询终端节点列表（ListEndpoints）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1704,7 +1710,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询线路分组
-     * @param {string} linegroupId 线路分组ID。
+     * @param {string} linegroupId **参数解释：** 线路分组ID。 获取方式：通过查询线路分组列表（ListLineGroups）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1723,7 +1729,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询内网域名
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1742,7 +1748,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询内网域名的名称服务器
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1764,7 +1770,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询公网域名
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1786,7 +1792,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询公网域名的名称服务器
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1805,7 +1811,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询解析器访问日志
-     * @param {string} id 访问日志ID。
+     * @param {string} id **参数解释：** 访问日志ID，用于指定要操作的解析器访问日志配置，可用于查询配置详情、更新或删除配置、关联或取消关联VPC等操作。 获取方式：通过查询解析器访问日志配置列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1824,7 +1830,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询解析器转发规则
-     * @param {string} resolverruleId 转发规则ID。
+     * @param {string} resolverruleId **参数解释：** 转发规则ID。 获取方式：通过查询解析器转发规则列表（ListResolverRules）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1844,7 +1850,7 @@ export class DnsClient {
      *
      * @summary 查询指定实例的标签信息
      * @param {string} resourceType **参数解释：** 资源的类型。 **约束限制：** 不涉及。 **取值范围：** - DNS-public_zone：公网域名 - DNS-private_zone：内网域名 - DNS-public_recordset：公网记录集 - DNS-private_recordset：内网记录集 - DNS-ptr_record：反向解析  **默认取值：** 不涉及。
-     * @param {string} resourceId 资源ID。
+     * @param {string} resourceId **参数解释：** 资源ID。 获取方式：通过查询对应资源类型的列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1866,7 +1872,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询公网域名找回
-     * @param {string} name 公网域名。
+     * @param {string} name **参数解释：** 待查询找回的公网域名。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1888,7 +1894,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询公网域名找回结果
-     * @param {string} id 找回请求ID。
+     * @param {string} id **参数解释：** 域名找回请求ID。 获取方式：通过查询公网域名找回（ShowRetrieval）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1910,9 +1916,9 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询公网域名的网站域名
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
-     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
+     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 与limit参数配合实现分页查询。 **取值范围：** 0~2147483647。 **默认取值：** 0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1953,8 +1959,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 修改自定义线路
-     * @param {string} lineId 自定义线路ID。
-     * @param {UpdateCustomLineRequestBody} updateCustomLineRequestBody 更新自定义线路请求。
+     * @param {string} lineId **参数解释：** 自定义线路ID。 获取方式：通过查询自定义线路（ListCustomLine）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {UpdateCustomLineRequestBody} updateCustomLineRequestBody **参数解释：** 更新自定义线路请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1973,8 +1979,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 修改终端节点
-     * @param {string} endpointId 终端节点ID。
-     * @param {UpdateEndpointRequestBody} updateEndpointRequestBody 修改终端节点请求。
+     * @param {string} endpointId **参数解释：** 终端节点ID。 获取方式：通过查询终端节点列表（ListEndpoints）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {UpdateEndpointRequestBody} updateEndpointRequestBody **参数解释：** 修改终端节点请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1993,8 +1999,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 修改线路分组
-     * @param {string} linegroupId 线路分组ID。
-     * @param {UpdateLineGroupsRequestBody} updateLineGroupsRequestBody 更新线路分组请求。
+     * @param {string} linegroupId **参数解释：** 线路分组ID。 获取方式：通过查询线路分组列表（ListLineGroups）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {UpdateLineGroupsRequestBody} updateLineGroupsRequestBody **参数解释：** 更新线路分组请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2013,8 +2019,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 修改内网域名
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {UpdatePrivateZoneInfoReq} updatePrivateZoneInfoReq 修改内网域名请求。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {UpdatePrivateZoneInfoReq} updatePrivateZoneInfoReq **参数解释：** 修改内网域名请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2033,8 +2039,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 设置内网域名状态
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {UpdateZoneStatusRequestBody} updatePrivateZoneStatusRequestBody 设置内网域名状态请求。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {UpdateZoneStatusRequestBody} updatePrivateZoneStatusRequestBody **参数解释：** 设置内网域名状态请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2056,8 +2062,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 修改公网域名
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {UpdatePublicZoneInfo} updatePublicZoneInfo 修改公网域名请求。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {UpdatePublicZoneInfo} updatePublicZoneInfo **参数解释：** 修改公网域名请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2079,8 +2085,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 设置公网域名状态
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {UpdateZoneStatusRequestBody} updatePublicZoneStatusRequestBody 设置公网域名状态请求。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {UpdateZoneStatusRequestBody} updatePublicZoneStatusRequestBody **参数解释：** 设置公网域名状态请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2099,8 +2105,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 修改解析器转发规则
-     * @param {string} resolverruleId 转发规则ID。
-     * @param {UpdateResolverRuleRequestBody} updateResolverRuleRequestBody 修改解析器转发规则请求。
+     * @param {string} resolverruleId **参数解释：** 转发规则ID。 获取方式：通过查询解析器转发规则列表（ListResolverRules）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {UpdateResolverRuleRequestBody} updateResolverRuleRequestBody **参数解释：** 修改解析器转发规则请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2122,7 +2128,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 关闭DNSSEC
-     * @param {string} zoneId 公网域名的ID。
+     * @param {string} zoneId **参数解释：** 公网域名的ID。 获取方式：通过查询公网域名列表（ListPublicZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2144,7 +2150,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 开启DNSSEC
-     * @param {string} zoneId 公网域名的ID。
+     * @param {string} zoneId **参数解释：** 公网域名的ID。 获取方式：通过查询公网域名列表（ListPublicZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2166,7 +2172,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询DNSSEC
-     * @param {string} zoneId 公网域名的ID。
+     * @param {string} zoneId **参数解释：** 公网域名的ID。 获取方式：通过查询公网域名列表（ListPublicZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2185,9 +2191,9 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 设置弹性公网IP的反向解析记录
-     * @param {string} region 租户的区域信息。
-     * @param {string} floatingipId 弹性公网IP（EIP）的ID。
-     * @param {CreatePtrReq} createPtrReq 设置弹性公网IP的反向解析记录请求。
+     * @param {string} region **参数解释：** 租户的区域信息。 获取方式：通过查询区域列表接口或参见地区和终端节点获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} floatingipId **参数解释：** 弹性公网IP（EIP）的ID。 获取方式：通过查询弹性公网IP列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {CreatePtrReq} createPtrReq **参数解释：** 设置弹性公网IP的反向解析记录请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2206,8 +2212,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建记录集
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {CreateRecordSetRequestBody} createRecordSetRequestBody 创建记录集请求。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {CreateRecordSetRequestBody} createRecordSetRequestBody **参数解释：** 创建记录集请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2226,8 +2232,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 删除记录集
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} recordsetId **参数解释：** 记录集ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} recordsetId **参数解释：** 记录集ID。 获取方式：通过查询域名下的记录集列表（ListRecordSetsByZone）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2246,11 +2252,11 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询弹性公网IP的反向解析记录列表
-     * @param {string} [marker] 分页查询起始的资源ID，为空时为查询第一页。  默认值为空。
-     * @param {number} [limit] 分页查询时配置每页返回的资源个数。  取值范围：0~500  取值一般为10，20，50。默认值为500。
-     * @param {number} [offset] 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。  取值范围：0~2147483647  默认值为0。  当设置marker不为空时，以marker为分页起始标识，offset不生效。
-     * @param {string} [enterpriseProjectId] 反向解析关联的企业项目ID，长度不超过36个字符。
-     * @param {string} [tags] 资源标签。  取值格式：key1,value1|key2,value2  多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。
+     * @param {string} [marker] **参数解释：** 分页查询起始的资源ID，为空时为查询第一页。 获取方式：从上一页查询结果中最后一个资源的ID获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500，取值一般为10、20、50。 **默认取值：** 500
+     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
+     * @param {string} [enterpriseProjectId] **参数解释：** 反向解析关联的企业项目ID。 获取方式：通过查询企业项目列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 长度不超过36个字符。 **默认取值：** 不涉及。
+     * @param {string} [tags] **参数解释：** 资源标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。该字段为字符串，按key1,value1|key2,value2格式表示多个标签，每个标签含key（标签键，必选）和value（标签值，可选），用于资源标签的分类管理与筛选。 **约束限制：** 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [status] **参数解释：** 资源状态。 **约束限制：** 不涉及。 **取值范围：** - ACTIVE：正常 - PENDING_CREATE：创建中 - PENDING_UPDATE：更新中 - PENDING_DELETE：删除中 - PENDING_FREEZE：冻结中 - FREEZE：冻结 - ILLEGAL：违规冻结 - POLICE：公安冻结 - ERROR：失败  **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2271,15 +2277,15 @@ export class DnsClient {
      *
      * @summary 查询租户记录集列表
      * @param {string} [zoneType] **参数解释：** 记录集所属域名的类型。 **约束限制：** 不涉及。 **取值范围：** - public：表示查询公网域名的记录集。 - private：表示查询内网域名的记录集。  **默认取值：** public。
-     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 获取方式：从上一页查询结果中最后一个资源的ID获取。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [searchMode] **参数解释：** 查询条件搜索模式。 **约束限制：** 不涉及。 **取值范围：** - like：模糊搜索 - equal：精确搜索  **默认取值：** 不涉及。
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
      * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
-     * @param {string} [tags] **参数解释：** 记录集的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&amp;ast;开头时，则按照&amp;ast;后面的值全模糊匹配。  **取值范围：** 最多可以查询20个标签。 **默认取值：** 不涉及。
+     * @param {string} [tags] **参数解释：** 记录集的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。该字段为字符串，按key1,value1|key2,value2格式表示多个标签，每个标签含key（标签键，必选）和value（标签值，可选），用于资源标签的分类管理与筛选。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&amp;ast;开头时，则按照&amp;ast;后面的值全模糊匹配。 - 最多可以查询20个标签。  **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [status] **参数解释：** 记录集状态。 **约束限制：** 不涉及。 **取值范围：** - ACTIVE：正常 - PENDING_CREATE：创建中 - PENDING_UPDATE：更新中 - PENDING_DELETE：删除中 - PENDING_FREEZE：冻结中 - FREEZE：冻结 - ILLEGAL：违规冻结 - POLICE：公安冻结 - PENDING_DISABLE：暂停中 - DISABLE：暂停 - ERROR：失败  **默认取值：** 不涉及。
      * @param {string} [type] **参数解释：** 记录集的类型。 **约束限制：** 不涉及。 **取值范围：** - A：将域名解析到指定的IPv4地址。 - AAAA：将域名解析到指定的IPv6地址。 - MX：指定域名对应的邮件服务器。 - CNAME：将域名解析到另一域名，或者多个域名映射到同一域名上。 - TXT：用于对域名进行标识和说明。 - SRV：用于记录某台服务器对外提供了哪些服务。 - NS：指定域名的权威DNS服务器。 - SOA：提供域名的基本信息和权威服务器的详细信息。 - CAA：指定为域名颁发HTTPS证书的授权CA机构，仅支持公网域名解析。 - PTR：指定IP地址反向解析记录，仅支持内网域名解析。  **默认取值：** 不涉及。
      * @param {string} [name] **参数解释：** 待查询的记录集的域名中包含此name。 搜索模式默认为模糊搜索。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [id] **参数解释：** 待查询的记录集ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [id] **参数解释：** 待查询的记录集ID。 获取方式：通过查询记录集列表（ListRecordSets）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [records] **参数解释：** 待查询的记录集的值。 搜索模式默认为模糊搜索。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [sortKey] **参数解释：** 查询结果中记录集列表的排序字段。 **约束限制：** 不涉及。 **取值范围：** - name：记录集名称 - type：记录集类型  **默认取值：** 默认值为空，表示不排序。
      * @param {string} [sortDir] **参数解释：** 查询结果中记录集列表的排序方式。 **约束限制：** 不涉及。 **取值范围：** - desc：降序排序 - asc：升序排序  **默认取值：** 默认值为空，表示不排序。
@@ -2301,16 +2307,16 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询域名下的记录集列表
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [searchMode] **参数解释：** 查询条件搜索模式。 **约束限制：** 不涉及。 **取值范围：** - like：模糊搜索 - equal：精确搜索  **默认取值：** 不涉及。
-     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 获取方式：从上一页查询结果中最后一个资源的ID获取。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
      * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
-     * @param {string} [tags] **参数解释：** 记录集的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&amp;ast;开头时，则按照&amp;ast;后面的值全模糊匹配。  **取值范围：** 最多可以查询20个标签。 **默认取值：** 不涉及。
+     * @param {string} [tags] **参数解释：** 记录集的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。该字段为字符串，按key1,value1|key2,value2格式表示多个标签，每个标签含key（标签键，必选）和value（标签值，可选），用于资源标签的分类管理与筛选。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&amp;ast;开头时，则按照&amp;ast;后面的值全模糊匹配。 - 最多可以查询20个标签。  **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [status] **参数解释：** 记录集状态。 **约束限制：** 不涉及。 **取值范围：** - ACTIVE：正常 - PENDING_CREATE：创建中 - PENDING_UPDATE：更新中 - PENDING_DELETE：删除中 - PENDING_FREEZE：冻结中 - FREEZE：冻结 - ILLEGAL：违规冻结 - POLICE：公安冻结 - PENDING_DISABLE：暂停中 - DISABLE：暂停 - ERROR：失败  **默认取值：** 不涉及。
      * @param {string} [type] **参数解释：** 记录集的类型。 **约束限制：** 不涉及。 **取值范围：** - A：将域名解析到指定的IPv4地址。 - AAAA：将域名解析到指定的IPv6地址。 - MX：指定域名对应的邮件服务器。 - CNAME：将域名解析到另一域名，或者多个域名映射到同一域名上。 - TXT：用于对域名进行标识和说明。 - SRV：用于记录某台服务器对外提供了哪些服务。 - NS：指定域名的权威DNS服务器。 - SOA：提供域名的基本信息和权威服务器的详细信息。 - CAA：指定为域名颁发HTTPS证书的授权CA机构，仅支持公网域名解析。 - PTR：指定IP地址反向解析记录，仅支持内网域名解析。  **默认取值：** 不涉及。
      * @param {string} [name] **参数解释：** 待查询的记录集的域名中包含此name。 搜索模式默认为模糊搜索。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [id] **参数解释：** 待查询的记录集ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [id] **参数解释：** 待查询的记录集ID。 获取方式：通过查询记录集列表（ListRecordSetsByZone）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [sortKey] **参数解释：** 查询结果中记录集列表的排序字段。 **约束限制：** 不涉及。 **取值范围：** - name：记录集名称 - type：记录集类型  **默认取值：** 默认值为空，表示不排序。
      * @param {string} [sortDir] **参数解释：** 查询结果中记录集列表的排序方式。 **约束限制：** 不涉及。 **取值范围：** - desc：降序排序 - asc：升序排序  **默认取值：** 默认值为空，表示不排序。
      * @param {*} [options] Override http request option.
@@ -2331,8 +2337,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 将弹性公网IP的反向解析记录恢复为默认值
-     * @param {string} region 域名所属的区域。
-     * @param {string} floatingipId 弹性公网IP（EIP）的ID。
+     * @param {string} region **参数解释：** 域名所属的区域。 获取方式：通过查询区域列表接口或参见地区和终端节点获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} floatingipId **参数解释：** 弹性公网IP（EIP）的ID。 获取方式：通过查询弹性公网IP列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {RestorePtrReq} [restorePtrReq] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2352,8 +2358,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询弹性公网IP的反向解析记录
-     * @param {string} region 租户的区域信息。 
-     * @param {string} floatingipId 弹性公网IP（EIP）的ID。
+     * @param {string} region **参数解释：** 租户的区域信息。 获取方式：通过查询区域列表接口或参见地区和终端节点获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} floatingipId **参数解释：** 弹性公网IP（EIP）的ID。 获取方式：通过查询弹性公网IP列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2372,8 +2378,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询记录集
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} recordsetId **参数解释：** 记录集ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} recordsetId **参数解释：** 记录集ID。 获取方式：通过查询域名下的记录集列表（ListRecordSetsByZone）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2392,8 +2398,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 修改弹性公网IP的反向解析记录
-     * @param {string} region 域名所属的区域。
-     * @param {string} floatingipId 弹性公网IP（EIP）的ID。
+     * @param {string} region **参数解释：** 域名所属的区域。 获取方式：通过查询区域列表接口或参见地区和终端节点获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} floatingipId **参数解释：** 弹性公网IP（EIP）的ID。 获取方式：通过查询弹性公网IP列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {UpdatePtrReq} [updatePtrReq] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2413,9 +2419,9 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 修改记录集
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} recordsetId **参数解释：** 记录集ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {UpdateRecordSetReq} [updateRecordSetReq] 
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} recordsetId **参数解释：** 记录集ID。 获取方式：通过查询域名下的记录集列表（ListRecordSetsByZone）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {UpdateRecordSetReq} [updateRecordSetReq] **参数解释：** 修改记录集请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2434,8 +2440,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量创建记录集
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {BatchCreateRecordSetsTaskRequestBody} batchCreateRecordSetsTaskRequestBody 批量创建记录集请求。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {BatchCreateRecordSetsTaskRequestBody} batchCreateRecordSetsTaskRequestBody **参数解释：** 批量创建记录集请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2456,8 +2462,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量删除域名下的记录集
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {BatchDeleteRecordSetWithLineRequestBody} batchDeleteRecordSetWithLineRequestBody 批量删除域名下的记录集请求。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {BatchDeleteRecordSetWithLineRequestBody} batchDeleteRecordSetWithLineRequestBody **参数解释：** 批量删除域名下的记录集请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2477,8 +2483,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量修改记录集
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {BatchUpdateRecordSetWithLineRequestBody} batchUpdateRecordSetWithLineRequestBody 批量修改记录集请求。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {BatchUpdateRecordSetWithLineRequestBody} batchUpdateRecordSetWithLineRequestBody **参数解释：** 批量修改记录集请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2497,7 +2503,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建弹性公网IP的反向解析记录
-     * @param {CreatePtrRequestBody} createPtrRequestBody 创建弹性公网IP的反向解析记录请求。
+     * @param {CreatePtrRequestBody} createPtrRequestBody **参数解释：** 创建弹性公网IP的反向解析记录请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2516,7 +2522,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 批量线路创建记录集
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {CreateRSetBatchLinesReq} createRSetBatchLinesReq 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2536,8 +2542,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 创建记录集
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {CreateRecordSetWithLineRequestBody} createRecordSetWithLineRequestBody 创建记录集请求。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {CreateRecordSetWithLineRequestBody} createRecordSetWithLineRequestBody **参数解释：** 创建记录集请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2556,7 +2562,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 删除批量创建记录集任务
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2575,7 +2581,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 将弹性公网IP的反向解析记录恢复为默认值
-     * @param {string} ptrId 反向解析ID。
+     * @param {string} ptrId **参数解释：** 反向解析ID。 获取方式：通过查询反向解析列表（ListPtrRecords）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2594,8 +2600,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 删除记录集
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} recordsetId **参数解释：** 记录集ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} recordsetId **参数解释：** 记录集ID。 获取方式：通过查询域名下的记录集列表（ShowRecordSetByZone）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2614,13 +2620,13 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询弹性公网IP的反向解析记录列表
-     * @param {string} [marker] 分页查询起始的资源ID，为空时为查询第一页。 默认值为空。
-     * @param {number} [limit] 分页查询时配置每页返回的资源个数。 取值范围：0~500 取值一般为10，20，50。默认值为500。
-     * @param {number} [offset] 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 取值范围：0~2147483647 默认值为0。 当设置marker不为空时，以marker为分页起始标识，offset不生效。
-     * @param {string} [enterpriseProjectId] 反向解析关联的企业项目ID，长度不超过36个字符。
-     * @param {string} [tags] 资源标签。 取值格式：key1,value1|key2,value2 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。
+     * @param {string} [marker] **参数解释：** 分页查询起始的资源ID，为空时为查询第一页。 获取方式：从上一页查询结果中最后一个资源的ID获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500，取值一般为10、20、50。 **默认取值：** 500
+     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
+     * @param {string} [enterpriseProjectId] **参数解释：** 反向解析关联的企业项目ID。 获取方式：通过查询企业项目列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 长度不超过36个字符。 **默认取值：** 不涉及。
+     * @param {string} [tags] **参数解释：** 资源标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。该字段为字符串，按key1,value1|key2,value2格式表示多个标签，每个标签含key（标签键，必选）和value（标签值，可选），用于资源标签的分类管理与筛选。 **约束限制：** 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [status] **参数解释：** 资源状态。 **约束限制：** 不涉及。 **取值范围：** - ACTIVE：正常 - PENDING_CREATE：创建中 - PENDING_UPDATE：更新中 - PENDING_DELETE：删除中 - PENDING_FREEZE：冻结中 - FREEZE：冻结 - ILLEGAL：违规冻结 - POLICE：公安冻结 - ERROR：失败  **默认取值：** 不涉及。
-     * @param {string} [resourceType] 弹性公网IP类型。  取值范围： publicip：弹性公网IP（EIP）
+     * @param {string} [resourceType] **参数解释：** 弹性公网IP类型。 **约束限制：** 不涉及。 **取值范围：** - publicip：弹性公网IP（EIP）  **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2639,9 +2645,9 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询公网域名的线路列表
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
-     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
+     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 与limit参数配合实现分页查询。 **取值范围：** 0~2147483647。 **默认取值：** 0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2661,16 +2667,16 @@ export class DnsClient {
      *
      * @summary 查询租户记录集列表
      * @param {string} [zoneType] **参数解释：** 记录集所属域名的类型。 **约束限制：** 不涉及。 **取值范围：** - public：表示查询公网域名的记录集。 - private：表示查询内网域名的记录集。  **默认取值：** public。
-     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 获取方式：从上一页查询结果中最后一个资源的ID获取。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
      * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
-     * @param {string} [zoneId] **参数解释：** 域名的ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [lineId] **参数解释：** 解析线路ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [tags] **参数解释：** 记录集的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&amp;ast;开头时，则按照&amp;ast;后面的值全模糊匹配。  **取值范围：** 最多可以查询20个标签。 **默认取值：** 不涉及。
+     * @param {string} [zoneId] **参数解释：** 域名的ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [lineId] **参数解释：** 解析线路ID[，获取线路ID请参见](tag:hws,hws_hk,hws_eu)[[获取线路ID](https://support.huaweicloud.com/api-dns/zh-cn_topic_0085546214.html)](tag:hws)[[获取线路ID](https://support.huaweicloud.com/intl/zh-cn/api-dns/zh-cn_topic_0085546214.html)](tag:hws_hk)[[获取线路ID](https://support.huaweicloud.com/eu/api-dns/en-us_topic_0085546214.html)](tag:hws_eu)[，也可通过查询自定义线路（ListCustomLine）或查询线路分组列表（ListLineGroups）接口获取](tag:hws,hws_hk,hws_eu)。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [tags] **参数解释：** 记录集的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。该字段为字符串，按key1,value1|key2,value2格式表示多个标签，每个标签含key（标签键，必选）和value（标签值，可选），用于资源标签的分类管理与筛选。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&amp;ast;开头时，则按照&amp;ast;后面的值全模糊匹配。 - 最多可以查询20个标签。  **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [status] **参数解释：** 记录集状态。 **约束限制：** 不涉及。 **取值范围：** - ACTIVE：正常 - PENDING_CREATE：创建中 - PENDING_UPDATE：更新中 - PENDING_DELETE：删除中 - PENDING_FREEZE：冻结中 - FREEZE：冻结 - ILLEGAL：违规冻结 - POLICE：公安冻结 - PENDING_DISABLE：暂停中 - DISABLE：暂停 - ERROR：失败  **默认取值：** 不涉及。
      * @param {string} [type] **参数解释：** 记录集的类型。 **约束限制：** 不涉及。 **取值范围：** - A：将域名解析到指定的IPv4地址。 - AAAA：将域名解析到指定的IPv6地址。 - MX：指定域名对应的邮件服务器。 - CNAME：将域名解析到另一域名，或者多个域名映射到同一域名上。 - TXT：用于对域名进行标识和说明。 - SRV：用于记录某台服务器对外提供了哪些服务。 - NS：指定域名的权威DNS服务器。 - SOA：提供域名的基本信息和权威服务器的详细信息。 - CAA：指定为域名颁发HTTPS证书的授权CA机构，仅支持公网域名解析。 - PTR：指定IP地址反向解析记录，仅支持内网域名解析。  **默认取值：** 不涉及。
      * @param {string} [name] **参数解释：** 待查询的记录集的域名中包含此name。 搜索模式默认为模糊搜索。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [id] **参数解释：** 待查询的记录集ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [id] **参数解释：** 待查询的记录集ID。 获取方式：通过查询租户记录集列表（ListRecordSetsWithLine）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [records] **参数解释：** 待查询的记录集的值。 搜索模式默认为模糊搜索。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [sortKey] **参数解释：** 查询结果中记录集列表的排序字段。 **约束限制：** 不涉及。 **取值范围：** - name：记录集名称 - type：记录集类型 - created_at：创建时间 - updated_at：更新时间  **默认取值：** created_at
      * @param {string} [sortDir] **参数解释：** 查询结果中记录集列表的排序方式。 **约束限制：** 不涉及。 **取值范围：** - desc：降序排序 - asc：升序排序  **默认取值：** desc
@@ -2694,9 +2700,9 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询系统线路
-     * @param {string} [locale] **参数解释：** 指定显示语言。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文 - en-us：英语             - es-us：西班牙语 - pt-br：葡萄牙语 **默认取值：** zh-cn
+     * @param {string} [locale] **参数解释：** 指定显示语言。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文 - en-us：英语 - es-us：西班牙语 - pt-br：葡萄牙语  **默认取值：** zh-cn
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~1000。 **默认取值：** 1000
-     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
+     * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 与limit参数配合实现分页查询。 **取值范围：** 0~2147483647。 **默认取值：** 0
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2715,8 +2721,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 设置记录集状态
-     * @param {string} recordsetId **参数解释：** 记录集ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {SetRecordSetsStatusRequestBody} [setRecordSetsStatusRequestBody] 设置记录集状态请求。
+     * @param {string} recordsetId **参数解释：** 记录集ID。 获取方式：通过查询租户记录集列表（ListRecordSetsWithLine）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {SetRecordSetsStatusRequestBody} [setRecordSetsStatusRequestBody] **参数解释：** 设置记录集状态请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2735,7 +2741,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询批量创建记录集任务
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {number} [errorItemLimit] **参数解释：** 分页查询时配置每页返回的失败条目个数。 **约束限制：** 不涉及。 **取值范围：** 0~2000。 **默认取值：** 2000
      * @param {number} [errorItemOffset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个失败条目开始查询。 **约束限制：** 不涉及。 **取值范围：** 0~2000。 **默认取值：** 0
      * @param {*} [options] Override http request option.
@@ -2756,7 +2762,7 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询弹性公网IP的反向解析记录
-     * @param {string} ptrId 反向解析ID。
+     * @param {string} ptrId **参数解释：** 反向解析ID。 获取方式：通过查询反向解析列表（ListPtrRecords）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2775,16 +2781,16 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询域名下的记录集列表
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [marker] **参数解释：** 分页查询的起始资源ID。 获取方式：从上一页查询结果中最后一个资源的ID获取。 - 查询第一页时，设置为空。 - 查询下一页时，设置为上一页最后一条资源的ID。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {number} [limit] **参数解释：** 分页查询时配置每页返回的资源个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500
      * @param {number} [offset] **参数解释：** 分页查询起始偏移量，表示从偏移量的下一个资源开始查询。 **约束限制：** 当设置marker不为空时，以marker为分页起始标识，offset不生效。 **取值范围：** 0~2147483647。 **默认取值：** 0
-     * @param {string} [lineId] **参数解释：** 解析线路ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [tags] **参数解释：** 记录集的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&amp;ast;开头时，则按照&amp;ast;后面的值全模糊匹配。  **取值范围：** 最多可以查询20个标签。 **默认取值：** 不涉及。
+     * @param {string} [lineId] **参数解释：** 解析线路ID[，获取线路ID请参见](tag:hws,hws_hk,hws_eu)[[获取线路ID](https://support.huaweicloud.com/api-dns/zh-cn_topic_0085546214.html)](tag:hws)[[获取线路ID](https://support.huaweicloud.com/intl/zh-cn/api-dns/zh-cn_topic_0085546214.html)](tag:hws_hk)[[获取线路ID](https://support.huaweicloud.com/eu/api-dns/en-us_topic_0085546214.html)](tag:hws_eu)[，也可通过查询自定义线路（ListCustomLine）或查询线路分组列表（ListLineGroups）接口获取](tag:hws,hws_hk,hws_eu)。  **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [tags] **参数解释：** 记录集的标签，包括标签键和标签值。 取值格式：key1,value1|key2,value2。该字段为字符串，按key1,value1|key2,value2格式表示多个标签，每个标签含key（标签键，必选）和value（标签值，可选），用于资源标签的分类管理与筛选。 **约束限制：** - 多个标签之间用“|”分开，每个标签的键值用英文逗号“,”相隔。 - 多个标签之间为“与”的关系。 - 搜索模式为精确搜索。如果资源标签值value是以&amp;ast;开头时，则按照&amp;ast;后面的值全模糊匹配。 - 最多可以查询20个标签。  **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [status] **参数解释：** 记录集状态。 **约束限制：** 不涉及。 **取值范围：** - ACTIVE：正常 - PENDING_CREATE：创建中 - PENDING_UPDATE：更新中 - PENDING_DELETE：删除中 - PENDING_FREEZE：冻结中 - FREEZE：冻结 - ILLEGAL：违规冻结 - POLICE：公安冻结 - PENDING_DISABLE：暂停中 - DISABLE：暂停 - ERROR：失败  **默认取值：** 不涉及。
      * @param {string} [type] **参数解释：** 记录集的类型。 **约束限制：** 不涉及。 **取值范围：** - A：将域名解析到指定的IPv4地址。 - AAAA：将域名解析到指定的IPv6地址。 - MX：指定域名对应的邮件服务器。 - CNAME：将域名解析到另一域名，或者多个域名映射到同一域名上。 - TXT：用于对域名进行标识和说明。 - SRV：用于记录某台服务器对外提供了哪些服务。 - NS：指定域名的权威DNS服务器。 - SOA：提供域名的基本信息和权威服务器的详细信息。 - CAA：指定为域名颁发HTTPS证书的授权CA机构，仅支持公网域名解析。 - PTR：指定IP地址反向解析记录，仅支持内网域名解析。  **默认取值：** 不涉及。
      * @param {string} [name] **参数解释：** 待查询的记录集的域名中包含此name。 搜索模式默认为模糊搜索。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} [id] **参数解释：** 待查询的记录集ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} [id] **参数解释：** 待查询的记录集ID。 获取方式：通过查询域名下的记录集列表（ShowRecordSetByZone）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {string} [sortKey] **参数解释：** 查询结果中记录集列表的排序字段。 **约束限制：** 不涉及。 **取值范围：** - name：记录集名称 - type：记录集类型 - created_at：创建时间 - updated_at：更新时间  **默认取值：** created_at
      * @param {string} [sortDir] **参数解释：** 查询结果中记录集列表的排序方式。 **约束限制：** 不涉及。 **取值范围：** - desc：降序排序 - asc：升序排序  **默认取值：** desc
      * @param {string} [searchMode] **参数解释：** 查询条件搜索模式。 **约束限制：** 不涉及。 **取值范围：** - like：模糊搜索 - equal：精确搜索  **默认取值：** 不涉及。
@@ -2806,8 +2812,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询记录集
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} recordsetId **参数解释：** 记录集ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} recordsetId **参数解释：** 记录集ID。 获取方式：通过查询域名下的记录集列表（ShowRecordSetByZone）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2826,8 +2832,8 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 修改弹性公网IP的反向解析记录
-     * @param {string} ptrId 反向解析ID。
-     * @param {UpdatePtrRequestBody} [updatePtrRequestBody] 修改弹性公网IP的反向解析记录请求。
+     * @param {string} ptrId **参数解释：** 反向解析ID。 获取方式：通过查询反向解析列表（ListPtrRecords）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {UpdatePtrRequestBody} [updatePtrRequestBody] **参数解释：** 修改弹性公网IP的反向解析记录请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2846,9 +2852,9 @@ export class DnsClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 修改记录集
-     * @param {string} zoneId **参数解释：** 域名ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {string} recordsetId **参数解释：** 记录集ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-     * @param {UpdateRecordSetsReq} [updateRecordSetsReq] 
+     * @param {string} zoneId **参数解释：** 域名ID。 获取方式：通过查询公网域名列表（ListPublicZones）或内网域名列表（ListPrivateZones）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {string} recordsetId **参数解释：** 记录集ID。 获取方式：通过查询域名下的记录集列表（ShowRecordSetByZone）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+     * @param {UpdateRecordSetsReq} [updateRecordSetsReq] **参数解释：** 批量修改记录集请求。 **约束限制：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -5003,6 +5009,8 @@ export const ParamCreater = function () {
             let enterpriseProjectId;
             
             let routerId;
+            
+            let sharedStatus;
 
             if (listPrivateZonesRequest !== null && listPrivateZonesRequest !== undefined) {
                 if (listPrivateZonesRequest instanceof ListPrivateZonesRequest) {
@@ -5019,6 +5027,7 @@ export const ParamCreater = function () {
                     sortDir = listPrivateZonesRequest.sortDir;
                     enterpriseProjectId = listPrivateZonesRequest.enterpriseProjectId;
                     routerId = listPrivateZonesRequest.routerId;
+                    sharedStatus = listPrivateZonesRequest.sharedStatus;
                 } else {
                     type = listPrivateZonesRequest['type'];
                     limit = listPrivateZonesRequest['limit'];
@@ -5033,6 +5042,7 @@ export const ParamCreater = function () {
                     sortDir = listPrivateZonesRequest['sort_dir'];
                     enterpriseProjectId = listPrivateZonesRequest['enterprise_project_id'];
                     routerId = listPrivateZonesRequest['router_id'];
+                    sharedStatus = listPrivateZonesRequest['shared_status'];
                 }
             }
 
@@ -5078,6 +5088,9 @@ export const ParamCreater = function () {
             }
             if (routerId !== null && routerId !== undefined) {
                 localVarQueryParameter['router_id'] = routerId;
+            }
+            if (sharedStatus !== null && sharedStatus !== undefined) {
+                localVarQueryParameter['shared_status'] = sharedStatus;
             }
 
             options.queryParams = localVarQueryParameter;
@@ -5283,6 +5296,8 @@ export const ParamCreater = function () {
             let offset;
             
             let marker;
+            
+            let sharedStatus;
 
             if (listResolverRulesRequest !== null && listResolverRulesRequest !== undefined) {
                 if (listResolverRulesRequest instanceof ListResolverRulesRequest) {
@@ -5293,6 +5308,7 @@ export const ParamCreater = function () {
                     limit = listResolverRulesRequest.limit;
                     offset = listResolverRulesRequest.offset;
                     marker = listResolverRulesRequest.marker;
+                    sharedStatus = listResolverRulesRequest.sharedStatus;
                 } else {
                     domainName = listResolverRulesRequest['domain_name'];
                     name = listResolverRulesRequest['name'];
@@ -5301,6 +5317,7 @@ export const ParamCreater = function () {
                     limit = listResolverRulesRequest['limit'];
                     offset = listResolverRulesRequest['offset'];
                     marker = listResolverRulesRequest['marker'];
+                    sharedStatus = listResolverRulesRequest['shared_status'];
                 }
             }
 
@@ -5325,6 +5342,9 @@ export const ParamCreater = function () {
             }
             if (marker !== null && marker !== undefined) {
                 localVarQueryParameter['marker'] = marker;
+            }
+            if (sharedStatus !== null && sharedStatus !== undefined) {
+                localVarQueryParameter['shared_status'] = sharedStatus;
             }
 
             options.queryParams = localVarQueryParameter;
