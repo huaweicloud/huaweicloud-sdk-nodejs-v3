@@ -7,6 +7,7 @@ export class ChangeServerChargeModePrepaidOption {
     private 'period_num'?: string;
     private 'auto_pay'?: boolean;
     private 'auto_renew'?: boolean;
+    private 'fee_install_mode'?: ChangeServerChargeModePrepaidOptionFeeInstallModeEnum | string;
     public constructor(periodType?: string, periodNum?: string) { 
         this['period_type'] = periodType;
         this['period_num'] = periodNum;
@@ -71,4 +72,22 @@ export class ChangeServerChargeModePrepaidOption {
     public get autoRenew(): boolean | undefined {
         return this['auto_renew'];
     }
+    public withFeeInstallMode(feeInstallMode: ChangeServerChargeModePrepaidOptionFeeInstallModeEnum | string): ChangeServerChargeModePrepaidOption {
+        this['fee_install_mode'] = feeInstallMode;
+        return this;
+    }
+    public set feeInstallMode(feeInstallMode: ChangeServerChargeModePrepaidOptionFeeInstallModeEnum | string  | undefined) {
+        this['fee_install_mode'] = feeInstallMode;
+    }
+    public get feeInstallMode(): ChangeServerChargeModePrepaidOptionFeeInstallModeEnum | string | undefined {
+        return this['fee_install_mode'];
+    }
+}
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum ChangeServerChargeModePrepaidOptionFeeInstallModeEnum {
+    ZERO_PAY = 'zero_pay'
 }

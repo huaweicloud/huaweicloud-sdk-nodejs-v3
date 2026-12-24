@@ -13,6 +13,7 @@ export class PoolSpecModelResources {
     public extendParams?: PoolSpecModelExtendParams;
     public os?: Os;
     public dataVolumes?: PoolSpecModelDataVolumes;
+    public variant?: string;
     public volumeGroupConfigs?: PoolSpecModelVolumeGroupConfigs;
     public constructor() { 
     }
@@ -42,6 +43,10 @@ export class PoolSpecModelResources {
     }
     public withDataVolumes(dataVolumes: PoolSpecModelDataVolumes): PoolSpecModelResources {
         this['dataVolumes'] = dataVolumes;
+        return this;
+    }
+    public withVariant(variant: string): PoolSpecModelResources {
+        this['variant'] = variant;
         return this;
     }
     public withVolumeGroupConfigs(volumeGroupConfigs: PoolSpecModelVolumeGroupConfigs): PoolSpecModelResources {

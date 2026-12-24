@@ -159,6 +159,11 @@ import { CoreAgentIdentityConfigurationAuthorizerConfigurationKeyAuth } from './
 import { CoreAgentIdentityConfigurationAuthorizerConfigurationKeyAuthApiKeys } from './model/CoreAgentIdentityConfigurationAuthorizerConfigurationKeyAuthApiKeys';
 import { CoreAgentObservabilityConfiguration } from './model/CoreAgentObservabilityConfiguration';
 import { CoreAgentObservabilityConfigurationLogs } from './model/CoreAgentObservabilityConfigurationLogs';
+import { CoreAgentProjectAgentItem } from './model/CoreAgentProjectAgentItem';
+import { CoreAgentProjectBoundAgentItem } from './model/CoreAgentProjectBoundAgentItem';
+import { CoreAgentProjectModelConfig } from './model/CoreAgentProjectModelConfig';
+import { CoreAgentProjectTaskSubtask } from './model/CoreAgentProjectTaskSubtask';
+import { CoreAgentProjectTaskSubtaskProgress } from './model/CoreAgentProjectTaskSubtaskProgress';
 import { CoreAgentTagItem } from './model/CoreAgentTagItem';
 import { CoreGatewayApiKeyConfiguration } from './model/CoreGatewayApiKeyConfiguration';
 import { CoreGatewayApiKeyCredentialProvider } from './model/CoreGatewayApiKeyCredentialProvider';
@@ -308,6 +313,9 @@ import { CoreToolsWorkloadIdentity } from './model/CoreToolsWorkloadIdentity';
 import { CoreToolsWorkloadIdentityUrn } from './model/CoreToolsWorkloadIdentityUrn';
 import { CreateAgentRequestBody } from './model/CreateAgentRequestBody';
 import { CreateAgentRequestBodyLifecycleConfig } from './model/CreateAgentRequestBodyLifecycleConfig';
+import { CreateCoreAgentProjectTaskRequest } from './model/CreateCoreAgentProjectTaskRequest';
+import { CreateCoreAgentProjectTaskRequestBody } from './model/CreateCoreAgentProjectTaskRequestBody';
+import { CreateCoreAgentProjectTaskResponse } from './model/CreateCoreAgentProjectTaskResponse';
 import { CreateCoreAgentRequest } from './model/CreateCoreAgentRequest';
 import { CreateCoreAgentResponse } from './model/CreateCoreAgentResponse';
 import { CreateCoreBrowserProfileRequest } from './model/CreateCoreBrowserProfileRequest';
@@ -943,6 +951,10 @@ import { RuntimeConfig } from './model/RuntimeConfig';
 import { SearchCoreSpaceMemoriesRequest } from './model/SearchCoreSpaceMemoriesRequest';
 import { SearchCoreSpaceMemoriesRequestBody } from './model/SearchCoreSpaceMemoriesRequestBody';
 import { SearchCoreSpaceMemoriesResponse } from './model/SearchCoreSpaceMemoriesResponse';
+import { ShowCoreAgentProjectRequest } from './model/ShowCoreAgentProjectRequest';
+import { ShowCoreAgentProjectResponse } from './model/ShowCoreAgentProjectResponse';
+import { ShowCoreAgentProjectTaskRequest } from './model/ShowCoreAgentProjectTaskRequest';
+import { ShowCoreAgentProjectTaskResponse } from './model/ShowCoreAgentProjectTaskResponse';
 import { ShowCoreAgentRequest } from './model/ShowCoreAgentRequest';
 import { ShowCoreAgentResponse } from './model/ShowCoreAgentResponse';
 import { ShowCoreAgentVersionRequest } from './model/ShowCoreAgentVersionRequest';
@@ -1148,6 +1160,12 @@ import { TagOpsTraceLabelResponse } from './model/TagOpsTraceLabelResponse';
 import { ToolSessionBasic } from './model/ToolSessionBasic';
 import { UpdateAgentRequestBody } from './model/UpdateAgentRequestBody';
 import { UpdateAgentRequestBodyLifecycleConfig } from './model/UpdateAgentRequestBodyLifecycleConfig';
+import { UpdateCoreAgentProjectTaskRequest } from './model/UpdateCoreAgentProjectTaskRequest';
+import { UpdateCoreAgentProjectTaskRequestBody } from './model/UpdateCoreAgentProjectTaskRequestBody';
+import { UpdateCoreAgentProjectTaskResponse } from './model/UpdateCoreAgentProjectTaskResponse';
+import { UpdateCoreAgentProjectTaskStatusRequest } from './model/UpdateCoreAgentProjectTaskStatusRequest';
+import { UpdateCoreAgentProjectTaskStatusRequestBody } from './model/UpdateCoreAgentProjectTaskStatusRequestBody';
+import { UpdateCoreAgentProjectTaskStatusResponse } from './model/UpdateCoreAgentProjectTaskStatusResponse';
 import { UpdateCoreAgentRequest } from './model/UpdateCoreAgentRequest';
 import { UpdateCoreAgentResponse } from './model/UpdateCoreAgentResponse';
 import { UpdateCoreBrowserRequest } from './model/UpdateCoreBrowserRequest';
@@ -1702,6 +1720,26 @@ export class AgentArtsClient {
      */
     public createCoreAgent(createCoreAgentRequest?: CreateCoreAgentRequest): Promise<CreateCoreAgentResponse> {
         const options = ParamCreater().createCoreAgent(createCoreAgentRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 在项目下创建任务，初始状态 RUNNING。name 与 description 均必填；description 为下发给 Coordinator 的任务指令。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 创建项目任务
+     * @param {string} agentProjectId **参数解释**： 项目ID，用于唯一标识一个项目。可以通过AgentArts智能体运行时控制台的项目列表页或者项目列表接口（ListCoreAgentProjects）获取。 **约束限制**： 不涉及。 **取值范围**： 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件&#x60;^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$&#x60;。 **默认取值**： 不涉及。
+     * @param {CreateCoreAgentProjectTaskRequestBody} createCoreAgentProjectTaskRequestBody 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createCoreAgentProjectTask(createCoreAgentProjectTaskRequest?: CreateCoreAgentProjectTaskRequest): Promise<CreateCoreAgentProjectTaskResponse> {
+        const options = ParamCreater().createCoreAgentProjectTask(createCoreAgentProjectTaskRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -3739,6 +3777,47 @@ export class AgentArtsClient {
     }
 
     /**
+     * 该接口用于查询指定项目的详情，返回项目基本信息、用户标签、已绑定智能体详情，以及关联的知识库和记忆库ID。项目不存在或不属于当前租户时返回404。
+     * **适用场景：**
+     * 项目详情页展示项目基本信息、已绑定智能体详情（含is_coordinator主智能体标识，字段与已绑定智能体列表接口一致）以及关联的知识库和记忆库ID。知识库和记忆库的名称等信息请调用对应的知识库、记忆库查询接口获取。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询项目详情
+     * @param {string} agentProjectId **参数解释**： 项目ID，用于唯一标识一个项目。可以通过AgentArts智能体运行时控制台的项目列表页或者项目列表接口（ListCoreAgentProjects）获取。 **约束限制**： 不涉及。 **取值范围**： 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件&#x60;^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$&#x60;。 **默认取值**： 不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public showCoreAgentProject(showCoreAgentProjectRequest?: ShowCoreAgentProjectRequest): Promise<ShowCoreAgentProjectResponse> {
+        const options = ParamCreater().showCoreAgentProject(showCoreAgentProjectRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 查询指定项目任务的详情。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询任务详情
+     * @param {string} agentProjectId **参数解释**： 项目ID，用于唯一标识一个项目。可以通过AgentArts智能体运行时控制台的项目列表页或者项目列表接口（ListCoreAgentProjects）获取。 **约束限制**： 不涉及。 **取值范围**： 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件&#x60;^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$&#x60;。 **默认取值**： 不涉及。
+     * @param {string} taskId **参数解释**： 任务ID，用于唯一标识一个项目任务。可以通过AgentArts智能体运行时控制台或者项目查询接口获取。 **约束限制**： 不涉及。 **取值范围**： 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件&#x60;^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$&#x60;。 **默认取值**： 不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public showCoreAgentProjectTask(showCoreAgentProjectTaskRequest?: ShowCoreAgentProjectTaskRequest): Promise<ShowCoreAgentProjectTaskResponse> {
+        const options = ParamCreater().showCoreAgentProjectTask(showCoreAgentProjectTaskRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 根据agent_id和version获取智能体某个历史版本的完整配置快照。
      * **适用场景：**
      * 查看某个历史版本的完整配置详情。
@@ -4319,6 +4398,48 @@ export class AgentArtsClient {
      */
     public updateCoreAgent(updateCoreAgentRequest?: UpdateCoreAgentRequest): Promise<UpdateCoreAgentResponse> {
         const options = ParamCreater().updateCoreAgent(updateCoreAgentRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 仅更新任务基础信息（名称、描述），不改变任务状态，也不修改创建时写入的 metadata；任务描述为派发时的原始输入。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 更新任务基础信息
+     * @param {string} agentProjectId **参数解释**： 项目ID，用于唯一标识一个项目。可以通过AgentArts智能体运行时控制台的项目列表页或者项目列表接口（ListCoreAgentProjects）获取。 **约束限制**： 不涉及。 **取值范围**： 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件&#x60;^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$&#x60;。 **默认取值**： 不涉及。
+     * @param {string} taskId **参数解释**： 任务ID，用于唯一标识一个项目任务。可以通过AgentArts智能体运行时控制台或者项目查询接口获取。 **约束限制**： 不涉及。 **取值范围**： 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件&#x60;^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$&#x60;。 **默认取值**： 不涉及。
+     * @param {UpdateCoreAgentProjectTaskRequestBody} updateCoreAgentProjectTaskRequestBody 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateCoreAgentProjectTask(updateCoreAgentProjectTaskRequest?: UpdateCoreAgentProjectTaskRequest): Promise<UpdateCoreAgentProjectTaskResponse> {
+        const options = ParamCreater().updateCoreAgentProjectTask(updateCoreAgentProjectTaskRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 数据面 Agent 与 Console 共用的任务状态上报接口。主 Agent 按 A2A 协议采集子任务状态后，统一上报主任务状态与子任务列表快照。 仅更新状态、异常原因与子任务列表，不修改名称、描述等基础信息与 metadata。 状态迁移必须符合状态机：RUNNING 与 ABNORMAL 可互转；RUNNING/ABNORMAL 可迁移到 COMPLETED/FAILED/STOPPED；终态不可再变更；同状态重复上报幂等成功（ABNORMAL 重复上报可刷新 abnormal_reason）。非法迁移返回 409。 字段为空语义：不传或 null 表示不修改；空数组/空字符串表示清空。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 上报任务状态与子任务
+     * @param {string} agentProjectId **参数解释**： 项目ID，用于唯一标识一个项目。可以通过AgentArts智能体运行时控制台的项目列表页或者项目列表接口（ListCoreAgentProjects）获取。 **约束限制**： 不涉及。 **取值范围**： 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件&#x60;^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$&#x60;。 **默认取值**： 不涉及。
+     * @param {string} taskId **参数解释**： 任务ID，用于唯一标识一个项目任务。可以通过AgentArts智能体运行时控制台或者项目查询接口获取。 **约束限制**： 不涉及。 **取值范围**： 匹配标准的UUID格式（8-4-4-4-12的十六进制数字串，由连字符分隔），符合正则条件&#x60;^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$&#x60;。 **默认取值**： 不涉及。
+     * @param {UpdateCoreAgentProjectTaskStatusRequestBody} updateCoreAgentProjectTaskStatusRequestBody 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateCoreAgentProjectTaskStatus(updateCoreAgentProjectTaskStatusRequest?: UpdateCoreAgentProjectTaskStatusRequest): Promise<UpdateCoreAgentProjectTaskStatusResponse> {
+        const options = ParamCreater().updateCoreAgentProjectTaskStatus(updateCoreAgentProjectTaskStatusRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -9115,6 +9236,52 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 在项目下创建任务，初始状态 RUNNING。name 与 description 均必填；description 为下发给 Coordinator 的任务指令。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        createCoreAgentProjectTask(createCoreAgentProjectTaskRequest?: CreateCoreAgentProjectTaskRequest) {
+            const options = {
+                method: "POST",
+                url: "/v1/core/workspaces/default/agent-projects/{agent_project_id}/tasks",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let agentProjectId;
+
+            if (createCoreAgentProjectTaskRequest !== null && createCoreAgentProjectTaskRequest !== undefined) {
+                if (createCoreAgentProjectTaskRequest instanceof CreateCoreAgentProjectTaskRequest) {
+                    agentProjectId = createCoreAgentProjectTaskRequest.agentProjectId;
+                    body = createCoreAgentProjectTaskRequest.body
+                } else {
+                    agentProjectId = createCoreAgentProjectTaskRequest['agent_project_id'];
+                    body = createCoreAgentProjectTaskRequest['body'];
+                }
+            }
+
+        
+            if (agentProjectId === null || agentProjectId === undefined) {
+            throw new RequiredError('agentProjectId','Required parameter agentProjectId was null or undefined when calling createCoreAgentProjectTask.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'agent_project_id': agentProjectId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 该API用于创建一个浏览器。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -13847,6 +14014,89 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 该接口用于查询指定项目的详情，返回项目基本信息、用户标签、已绑定智能体详情，以及关联的知识库和记忆库ID。项目不存在或不属于当前租户时返回404。
+         * **适用场景：**
+         * 项目详情页展示项目基本信息、已绑定智能体详情（含is_coordinator主智能体标识，字段与已绑定智能体列表接口一致）以及关联的知识库和记忆库ID。知识库和记忆库的名称等信息请调用对应的知识库、记忆库查询接口获取。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        showCoreAgentProject(showCoreAgentProjectRequest?: ShowCoreAgentProjectRequest) {
+            const options = {
+                method: "GET",
+                url: "/v1/core/workspaces/default/agent-projects/{agent_project_id}",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            
+            let agentProjectId;
+
+            if (showCoreAgentProjectRequest !== null && showCoreAgentProjectRequest !== undefined) {
+                if (showCoreAgentProjectRequest instanceof ShowCoreAgentProjectRequest) {
+                    agentProjectId = showCoreAgentProjectRequest.agentProjectId;
+                } else {
+                    agentProjectId = showCoreAgentProjectRequest['agent_project_id'];
+                }
+            }
+
+        
+            if (agentProjectId === null || agentProjectId === undefined) {
+            throw new RequiredError('agentProjectId','Required parameter agentProjectId was null or undefined when calling showCoreAgentProject.');
+            }
+
+            options.pathParams = { 'agent_project_id': agentProjectId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 查询指定项目任务的详情。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        showCoreAgentProjectTask(showCoreAgentProjectTaskRequest?: ShowCoreAgentProjectTaskRequest) {
+            const options = {
+                method: "GET",
+                url: "/v1/core/workspaces/default/agent-projects/{agent_project_id}/tasks/{task_id}",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            
+            let agentProjectId;
+            
+            let taskId;
+
+            if (showCoreAgentProjectTaskRequest !== null && showCoreAgentProjectTaskRequest !== undefined) {
+                if (showCoreAgentProjectTaskRequest instanceof ShowCoreAgentProjectTaskRequest) {
+                    agentProjectId = showCoreAgentProjectTaskRequest.agentProjectId;
+                    taskId = showCoreAgentProjectTaskRequest.taskId;
+                } else {
+                    agentProjectId = showCoreAgentProjectTaskRequest['agent_project_id'];
+                    taskId = showCoreAgentProjectTaskRequest['task_id'];
+                }
+            }
+
+        
+            if (agentProjectId === null || agentProjectId === undefined) {
+            throw new RequiredError('agentProjectId','Required parameter agentProjectId was null or undefined when calling showCoreAgentProjectTask.');
+            }
+            if (taskId === null || taskId === undefined) {
+            throw new RequiredError('taskId','Required parameter taskId was null or undefined when calling showCoreAgentProjectTask.');
+            }
+
+            options.pathParams = { 'agent_project_id': agentProjectId,'task_id': taskId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 根据agent_id和version获取智能体某个历史版本的完整配置快照。
          * **适用场景：**
          * 查看某个历史版本的完整配置详情。
@@ -15033,6 +15283,112 @@ export const ParamCreater = function () {
 
             options.data = body !== undefined ? body : {};
             options.pathParams = { 'agent_id': agentId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 仅更新任务基础信息（名称、描述），不改变任务状态，也不修改创建时写入的 metadata；任务描述为派发时的原始输入。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        updateCoreAgentProjectTask(updateCoreAgentProjectTaskRequest?: UpdateCoreAgentProjectTaskRequest) {
+            const options = {
+                method: "PUT",
+                url: "/v1/core/workspaces/default/agent-projects/{agent_project_id}/tasks/{task_id}",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let agentProjectId;
+            
+            let taskId;
+
+            if (updateCoreAgentProjectTaskRequest !== null && updateCoreAgentProjectTaskRequest !== undefined) {
+                if (updateCoreAgentProjectTaskRequest instanceof UpdateCoreAgentProjectTaskRequest) {
+                    agentProjectId = updateCoreAgentProjectTaskRequest.agentProjectId;
+                    taskId = updateCoreAgentProjectTaskRequest.taskId;
+                    body = updateCoreAgentProjectTaskRequest.body
+                } else {
+                    agentProjectId = updateCoreAgentProjectTaskRequest['agent_project_id'];
+                    taskId = updateCoreAgentProjectTaskRequest['task_id'];
+                    body = updateCoreAgentProjectTaskRequest['body'];
+                }
+            }
+
+        
+            if (agentProjectId === null || agentProjectId === undefined) {
+            throw new RequiredError('agentProjectId','Required parameter agentProjectId was null or undefined when calling updateCoreAgentProjectTask.');
+            }
+            if (taskId === null || taskId === undefined) {
+            throw new RequiredError('taskId','Required parameter taskId was null or undefined when calling updateCoreAgentProjectTask.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'agent_project_id': agentProjectId,'task_id': taskId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 数据面 Agent 与 Console 共用的任务状态上报接口。主 Agent 按 A2A 协议采集子任务状态后，统一上报主任务状态与子任务列表快照。 仅更新状态、异常原因与子任务列表，不修改名称、描述等基础信息与 metadata。 状态迁移必须符合状态机：RUNNING 与 ABNORMAL 可互转；RUNNING/ABNORMAL 可迁移到 COMPLETED/FAILED/STOPPED；终态不可再变更；同状态重复上报幂等成功（ABNORMAL 重复上报可刷新 abnormal_reason）。非法迁移返回 409。 字段为空语义：不传或 null 表示不修改；空数组/空字符串表示清空。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        updateCoreAgentProjectTaskStatus(updateCoreAgentProjectTaskStatusRequest?: UpdateCoreAgentProjectTaskStatusRequest) {
+            const options = {
+                method: "PATCH",
+                url: "/v1/core/workspaces/default/agent-projects/{agent_project_id}/tasks/{task_id}",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let agentProjectId;
+            
+            let taskId;
+
+            if (updateCoreAgentProjectTaskStatusRequest !== null && updateCoreAgentProjectTaskStatusRequest !== undefined) {
+                if (updateCoreAgentProjectTaskStatusRequest instanceof UpdateCoreAgentProjectTaskStatusRequest) {
+                    agentProjectId = updateCoreAgentProjectTaskStatusRequest.agentProjectId;
+                    taskId = updateCoreAgentProjectTaskStatusRequest.taskId;
+                    body = updateCoreAgentProjectTaskStatusRequest.body
+                } else {
+                    agentProjectId = updateCoreAgentProjectTaskStatusRequest['agent_project_id'];
+                    taskId = updateCoreAgentProjectTaskStatusRequest['task_id'];
+                    body = updateCoreAgentProjectTaskStatusRequest['body'];
+                }
+            }
+
+        
+            if (agentProjectId === null || agentProjectId === undefined) {
+            throw new RequiredError('agentProjectId','Required parameter agentProjectId was null or undefined when calling updateCoreAgentProjectTaskStatus.');
+            }
+            if (taskId === null || taskId === undefined) {
+            throw new RequiredError('taskId','Required parameter taskId was null or undefined when calling updateCoreAgentProjectTaskStatus.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'agent_project_id': agentProjectId,'task_id': taskId, };
             options.headers = localVarHeaderParameter;
             return options;
         },

@@ -106,6 +106,7 @@ import { ClusterNodeInformationMetadata } from './model/ClusterNodeInformationMe
 import { ClusterOps } from './model/ClusterOps';
 import { ClusterQuotaResource } from './model/ClusterQuotaResource';
 import { ClusterSpec } from './model/ClusterSpec';
+import { ClusterSpecOidcProvider } from './model/ClusterSpecOidcProvider';
 import { ClusterStatus } from './model/ClusterStatus';
 import { ClusterUpgradeAction } from './model/ClusterUpgradeAction';
 import { ClusterUpgradeResponseAction } from './model/ClusterUpgradeResponseAction';
@@ -383,6 +384,7 @@ import { NodePoolUpdate } from './model/NodePoolUpdate';
 import { NodePoolUpdateExtendParam } from './model/NodePoolUpdateExtendParam';
 import { NodePoolUpgradeSpec } from './model/NodePoolUpgradeSpec';
 import { NodePriority } from './model/NodePriority';
+import { NodeProvisionOptions } from './model/NodeProvisionOptions';
 import { NodePublicIP } from './model/NodePublicIP';
 import { NodeRisks } from './model/NodeRisks';
 import { NodeSelector } from './model/NodeSelector';
@@ -823,7 +825,7 @@ export class CceClient {
      * &gt;集群管理的URL格式为：https://Endpoint/uri。其中uri为资源路径，也即API访问的路径。
      * &gt;按需节点池中的节点转成包年/包月时，需要将集群升级到v1.19.16-r40、v1.21.11-r0、v1.23.9-r0、v1.25.4-r0以及其他更高版本的集群。
      * &gt;当按需节点池中的节点转成包年/包月后，该节点不支持弹性缩容。
-     * &gt;按需计费节点绑定的资源（弹性公网IP）可能不支持同步变更计费模式，详情请参见[弹性云服务器ECS按需转包年/包月说明](https://support.huaweicloud.com/price-ecs/ecs_billing_5002.html)。
+     * &gt;按需计费节点绑定的资源（弹性公网IP）可能不支持同步变更计费模式[，详情请参见[弹性云服务器ECS按需转包年/包月说明](https://support.huaweicloud.com/price-ecs/ecs_billing_5002.html)](tag:hws)[，详情请参见[弹性云服务器ECS按需转包年/包月说明](https://support.huaweicloud.com/intl/zh-cn/price-ecs/ecs_billing_5002.html)](tag:hws_hk)。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -1105,7 +1107,7 @@ export class CceClient {
     /**
      * 该API用于在指定集群下创建节点池。仅支持集群在处于可用、扩容、缩容状态时调用。
      * 
-     * 1.21版本的集群创建节点池时支持绑定安全组，每个节点池最多绑定五个安全组。
+     * 1.19版本及以上的集群创建节点池时支持绑定安全组，每个节点池最多绑定100个安全组。
      * 
      * 更新节点池的安全组后，只针对新创的pod生效，建议驱逐节点上原有的pod。
      * 
@@ -1359,6 +1361,7 @@ export class CceClient {
      * @param {'true'} [tobedeleted] 是否使用包周期集群删除参数预置模式（仅对包周期集群生效）。  需要和其他删除选项参数一起使用，未指定的参数，则使用默认值。  使用该参数，集群不执行真正的删除，仅将本次请求的全部query参数都预置到集群数据库中，用于包周期集群退订时识别用户要删除的资源。  允许重复执行，覆盖预置的删除参数。  枚举取值： - true  (预置模式，仅预置query参数，不执行删除)
      * @param {'delete' | 'reset' | 'retain'} [ondemandNodePolicy] 集群下所有按需节点处理策略， 枚举取值： - delete (删除服务器) - reset (保留服务器并重置服务器，数据不保留) - retain （保留服务器不重置服务器，数据保留）
      * @param {'reset' | 'retain'} [periodicNodePolicy] 集群下所有包周期节点处理策略， 枚举取值： - reset (保留服务器并重置服务器，数据不保留) - retain （保留服务器不重置服务器，数据保留）
+     * @param {'true' | 'block' | 'try' | 'false' | 'skip'} [deleteBackups] **参数解释：** 是否删除集群备份仓库中存储的备份数据。 **约束限制：** 不涉及 **取值范围：** - true或block：执行删除流程，失败则阻塞后续流程。 - try：执行删除流程，失败则忽略，并继续执行后续流程。 - false或skip：跳过删除流程，默认选项。  **默认取值：** false
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1446,7 +1449,6 @@ export class CceClient {
      * @param {string} namespace **参数解释：** 模板实例所在的命名空间。 **约束限制：** 不涉及 **取值范围：** 不涉及 **默认取值：** 不涉及
      * @param {string} contentType **参数解释：** 消息体的类型（格式），默认为application/json，有其他取值时会在具体接口中专门说明。 **约束限制：** GET方法不做校验 **取值范围：** 不涉及 **默认取值：** 不涉及 
      * @param {string} clusterId 集群ID，获取方式请参见[如何获取接口URI中参数](cce_02_0271.xml)。
-     * @param {string} [showResources] **参数解释：** 是否展示模板实例的资源信息。 **约束限制：** 不涉及 **取值范围：** 指定为“true”时展示模板实例的资源信息，不指定该参数时默认不展示。 **默认取值：** 无
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1867,7 +1869,7 @@ export class CceClient {
      *
      * @summary 获取指定项目下的集群
      * @param {string} contentType **参数解释：** 消息体的类型（格式），默认为application/json，有其他取值时会在具体接口中专门说明。 **约束限制：** GET方法不做校验 **取值范围：** 不涉及 **默认取值：** 不涉及 
-     * @param {string} [detail] 查询集群详细信息。  若设置为true，获取集群下节点总数(totalNodesNumber)、正常节点数(activeNodesNumber)、CPU总量(totalNodesCPU)、内存总量(totalNodesMemory)、已安装插件列表(installedAddonInstances)，已安装插件列表中包含名称(addonTemplateName)、版本号(version)、插件的状态信息(status)，放入到annotation中。 
+     * @param {string} [detail] 查询集群详细信息。  若设置为true，获取集群下节点总数(totalNodesNumber)、正常节点数(activeNodesNumber)、故障节点数(faultNodesNumber)、是否支持节点池伸缩组特性(feature:supportNodePoolScaleGroup)、CPU总量(totalNodesCPU)、内存总量(totalNodesMemory)、已安装插件列表(installedAddonInstances)，已安装插件列表中包含名称(addonTemplateName)、版本号(version)、插件的状态信息(status)，放入到annotation中。 
      * @param {'Available' | 'Unavailable' | 'ScalingUp' | 'ScalingDown' | 'Creating' | 'Deleting' | 'Upgrading' | 'Resizing' | 'RollingBack' | 'RollbackFailed' | 'Hibernating' | 'Hibernation' | 'Awaking' | 'Empty'} [status] 集群状态，取值如下 - Available：可用，表示集群处于正常状态。 - Unavailable：不可用，表示集群异常，需手动删除。 - ScalingUp：扩容中，表示集群正处于扩容过程中。 - ScalingDown：缩容中，表示集群正处于缩容过程中。 - Creating：创建中，表示集群正处于创建过程中。 - Deleting：删除中，表示集群正处于删除过程中。 - Upgrading：升级中，表示集群正处于升级过程中。 - Resizing：规格变更中，表示集群正处于变更规格中。 - RollingBack：回滚中，表示集群正处于回滚过程中。 - RollbackFailed：回滚异常，表示集群回滚异常。 - Hibernating：休眠中，表示集群正处于休眠过程中。 - Hibernation：已休眠，表示集群正处于休眠状态。 - Awaking：唤醒中，表示集群正处于从休眠状态唤醒的过程中。 - Empty：集群无任何资源（已废弃）
      * @param {'VirtualMachine' | 'ARM64'} [type] 集群类型： - VirtualMachine：CCE集群 - ARM64：鲲鹏集群
      * @param {string} [version] 集群版本过滤
@@ -2296,7 +2298,7 @@ export class CceClient {
      * 该API用于轮转指定集群的证书
      * 
      * &gt; 只支持1.15.11及以上集群版本
-     * &gt; 操作完成后，用户集群组件的证书有效期会续期5年。
+     * &gt; 操作完成后，用户集群组件的证书会轮转，有效期5年。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
      *
@@ -2431,7 +2433,7 @@ export class CceClient {
      * @summary 获取指定的集群
      * @param {string} clusterId 集群ID，获取方式请参见[如何获取接口URI中参数](cce_02_0271.xml)。
      * @param {string} contentType **参数解释：** 消息体的类型（格式），默认为application/json，有其他取值时会在具体接口中专门说明。 **约束限制：** GET方法不做校验 **取值范围：** 不涉及 **默认取值：** 不涉及 
-     * @param {string} [detail] 查询集群详细信息。  若设置为true，获取集群下节点总数(totalNodesNumber)、正常节点数(activeNodesNumber)、CPU总量(totalNodesCPU)、内存总量(totalNodesMemory)和已安装插件列表(installedAddonInstances)，已安装插件列表中包含名称(addonTemplateName)、版本号(version)、插件的状态信息(status)，放入到annotation中。 
+     * @param {string} [detail] 查询集群详细信息。  若设置为true，获取集群下节点总数(totalNodesNumber)、正常节点数(activeNodesNumber)、故障节点数(faultNodesNumber)、是否支持节点池伸缩组特性(feature:supportNodePoolScaleGroup)、CPU总量(totalNodesCPU)、内存总量(totalNodesMemory)和已安装插件列表(installedAddonInstances)，已安装插件列表中包含名称(addonTemplateName)、版本号(version)、插件的状态信息(status)，放入到annotation中。 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -3203,7 +3205,6 @@ export class CceClient {
      * @param {string} contentType **参数解释：** 消息体的类型（格式），默认为application/json，有其他取值时会在具体接口中专门说明。 **约束限制：** GET方法不做校验 **取值范围：** 不涉及 **默认取值：** 不涉及 
      * @param {string} clusterId 集群ID，获取方式请参见[如何获取接口URI中参数](cce_02_0271.xml)。
      * @param {UpdateReleaseReqBody} updateReleaseRequestBody 更新release的请求体
-     * @param {string} [showResources] **参数解释：** 是否展示模板实例的资源信息。 **约束限制：** 不涉及 **取值范围：** 指定为“true”时展示模板实例的资源信息，不指定该参数时默认不展示。 **默认取值：** 无
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -3612,6 +3613,7 @@ export class CceClient {
      * @param {'true' | 'block' | 'try' | 'false' | 'skip'} [deleteObs] 是否删除obs（对象存储卷）， 枚举取值： - true或block (执行删除流程，失败则阻塞后续流程) - try (执行删除流程，失败则忽略，并继续执行后续流程) - false或skip (跳过删除流程，默认选项)
      * @param {'true' | 'block' | 'try' | 'false' | 'skip'} [deleteSfs30] 是否删除sfs3.0（文件存储卷3.0）， 枚举取值： - true或block (执行删除流程，失败则阻塞后续流程) - try (执行删除流程，失败则忽略，并继续执行后续流程) - false或skip (跳过删除流程，默认选项)
      * @param {'Delete_Log_Group' | 'Delete_Master_Log_Stream' | 'Retain'} [ltsReclaimPolicy] 是否删除LTS资源（日志组/日志流）。 枚举取值： - Delete_Log_Group：删除日志组，失败则忽略，并继续执行后续流程。 - Delete_Master_Log_Stream：删除Master接入日志流，失败则忽略，并继续执行后续流程，默认选项。 - Retain：跳过删除流程。
+     * @param {'true' | 'block' | 'try' | 'false' | 'skip'} [deleteBackups] **参数解释：** 是否删除集群备份仓库中存储的备份数据。 **约束限制：** 不涉及 **取值范围：** - true或block：执行删除流程，失败则阻塞后续流程。 - try：执行删除流程，失败则忽略，并继续执行后续流程。 - false或skip：跳过删除流程，默认选项。  **默认取值：** false
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -4821,7 +4823,7 @@ export const ParamCreater = function () {
          * &gt;集群管理的URL格式为：https://Endpoint/uri。其中uri为资源路径，也即API访问的路径。
          * &gt;按需节点池中的节点转成包年/包月时，需要将集群升级到v1.19.16-r40、v1.21.11-r0、v1.23.9-r0、v1.25.4-r0以及其他更高版本的集群。
          * &gt;当按需节点池中的节点转成包年/包月后，该节点不支持弹性缩容。
-         * &gt;按需计费节点绑定的资源（弹性公网IP）可能不支持同步变更计费模式，详情请参见[弹性云服务器ECS按需转包年/包月说明](https://support.huaweicloud.com/price-ecs/ecs_billing_5002.html)。
+         * &gt;按需计费节点绑定的资源（弹性公网IP）可能不支持同步变更计费模式[，详情请参见[弹性云服务器ECS按需转包年/包月说明](https://support.huaweicloud.com/price-ecs/ecs_billing_5002.html)](tag:hws)[，详情请参见[弹性云服务器ECS按需转包年/包月说明](https://support.huaweicloud.com/intl/zh-cn/price-ecs/ecs_billing_5002.html)](tag:hws_hk)。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
          */
@@ -5466,7 +5468,7 @@ export const ParamCreater = function () {
         /**
          * 该API用于在指定集群下创建节点池。仅支持集群在处于可用、扩容、缩容状态时调用。
          * 
-         * 1.21版本的集群创建节点池时支持绑定安全组，每个节点池最多绑定五个安全组。
+         * 1.19版本及以上的集群创建节点池时支持绑定安全组，每个节点池最多绑定100个安全组。
          * 
          * 更新节点池的安全组后，只针对新创的pod生效，建议驱逐节点上原有的pod。
          * 
@@ -6071,6 +6073,8 @@ export const ParamCreater = function () {
             let ondemandNodePolicy;
             
             let periodicNodePolicy;
+            
+            let deleteBackups;
 
             if (deleteClusterRequest !== null && deleteClusterRequest !== undefined) {
                 if (deleteClusterRequest instanceof DeleteClusterRequest) {
@@ -6087,6 +6091,7 @@ export const ParamCreater = function () {
                     tobedeleted = deleteClusterRequest.tobedeleted;
                     ondemandNodePolicy = deleteClusterRequest.ondemandNodePolicy;
                     periodicNodePolicy = deleteClusterRequest.periodicNodePolicy;
+                    deleteBackups = deleteClusterRequest.deleteBackups;
                 } else {
                     clusterId = deleteClusterRequest['cluster_id'];
                     contentType = deleteClusterRequest['Content-Type'];
@@ -6101,6 +6106,7 @@ export const ParamCreater = function () {
                     tobedeleted = deleteClusterRequest['tobedeleted'];
                     ondemandNodePolicy = deleteClusterRequest['ondemand_node_policy'];
                     periodicNodePolicy = deleteClusterRequest['periodic_node_policy'];
+                    deleteBackups = deleteClusterRequest['delete_backups'];
                 }
             }
 
@@ -6140,6 +6146,9 @@ export const ParamCreater = function () {
             }
             if (periodicNodePolicy !== null && periodicNodePolicy !== undefined) {
                 localVarQueryParameter['periodic_node_policy'] = periodicNodePolicy;
+            }
+            if (deleteBackups !== null && deleteBackups !== undefined) {
+                localVarQueryParameter['delete_backups'] = deleteBackups;
             }
             if (contentType !== undefined && contentType !== null) {
                 localVarHeaderParameter['Content-Type'] = String(contentType);
@@ -6322,7 +6331,7 @@ export const ParamCreater = function () {
                 headers: {}
             };
             const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
+
             
             let name;
             
@@ -6331,8 +6340,6 @@ export const ParamCreater = function () {
             let contentType;
             
             let clusterId;
-            
-            let showResources;
 
             if (deleteReleaseRequest !== null && deleteReleaseRequest !== undefined) {
                 if (deleteReleaseRequest instanceof DeleteReleaseRequest) {
@@ -6340,13 +6347,11 @@ export const ParamCreater = function () {
                     namespace = deleteReleaseRequest.namespace;
                     contentType = deleteReleaseRequest.contentType;
                     clusterId = deleteReleaseRequest.clusterId;
-                    showResources = deleteReleaseRequest.showResources;
                 } else {
                     name = deleteReleaseRequest['name'];
                     namespace = deleteReleaseRequest['namespace'];
                     contentType = deleteReleaseRequest['Content-Type'];
                     clusterId = deleteReleaseRequest['cluster_id'];
-                    showResources = deleteReleaseRequest['show_resources'];
                 }
             }
 
@@ -6360,14 +6365,10 @@ export const ParamCreater = function () {
             if (clusterId === null || clusterId === undefined) {
             throw new RequiredError('clusterId','Required parameter clusterId was null or undefined when calling deleteRelease.');
             }
-            if (showResources !== null && showResources !== undefined) {
-                localVarQueryParameter['show_resources'] = showResources;
-            }
             if (contentType !== undefined && contentType !== null) {
                 localVarHeaderParameter['Content-Type'] = String(contentType);
             }
 
-            options.queryParams = localVarQueryParameter;
             options.pathParams = { 'name': name,'namespace': namespace,'cluster_id': clusterId, };
             options.headers = localVarHeaderParameter;
             return options;
@@ -8267,7 +8268,7 @@ export const ParamCreater = function () {
          * 该API用于轮转指定集群的证书
          * 
          * &gt; 只支持1.15.11及以上集群版本
-         * &gt; 操作完成后，用户集群组件的证书有效期会续期5年。
+         * &gt; 操作完成后，用户集群组件的证书会轮转，有效期5年。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
          */
@@ -10434,7 +10435,7 @@ export const ParamCreater = function () {
                 data: {}
             };
             const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
+
             let body: any;
             
             let name;
@@ -10444,8 +10445,6 @@ export const ParamCreater = function () {
             let contentType;
             
             let clusterId;
-            
-            let showResources;
 
             if (updateReleaseRequest !== null && updateReleaseRequest !== undefined) {
                 if (updateReleaseRequest instanceof UpdateReleaseRequest) {
@@ -10454,14 +10453,12 @@ export const ParamCreater = function () {
                     contentType = updateReleaseRequest.contentType;
                     clusterId = updateReleaseRequest.clusterId;
                     body = updateReleaseRequest.body
-                    showResources = updateReleaseRequest.showResources;
                 } else {
                     name = updateReleaseRequest['name'];
                     namespace = updateReleaseRequest['namespace'];
                     contentType = updateReleaseRequest['Content-Type'];
                     clusterId = updateReleaseRequest['cluster_id'];
                     body = updateReleaseRequest['body'];
-                    showResources = updateReleaseRequest['show_resources'];
                 }
             }
 
@@ -10478,16 +10475,12 @@ export const ParamCreater = function () {
             if (body === null || body === undefined) {
                 throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
             }
-            if (showResources !== null && showResources !== undefined) {
-                localVarQueryParameter['show_resources'] = showResources;
-            }
             if (contentType !== undefined && contentType !== null) {
                 localVarHeaderParameter['Content-Type'] = String(contentType);
             }
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
             options.data = body !== undefined ? body : {};
-            options.queryParams = localVarQueryParameter;
             options.pathParams = { 'name': name,'namespace': namespace,'cluster_id': clusterId, };
             options.headers = localVarHeaderParameter;
             return options;
@@ -11415,6 +11408,8 @@ export const ParamCreater = function () {
             let deleteSfs30;
             
             let ltsReclaimPolicy;
+            
+            let deleteBackups;
 
             if (deleteAutopilotClusterRequest !== null && deleteAutopilotClusterRequest !== undefined) {
                 if (deleteAutopilotClusterRequest instanceof DeleteAutopilotClusterRequest) {
@@ -11426,6 +11421,7 @@ export const ParamCreater = function () {
                     deleteObs = deleteAutopilotClusterRequest.deleteObs;
                     deleteSfs30 = deleteAutopilotClusterRequest.deleteSfs30;
                     ltsReclaimPolicy = deleteAutopilotClusterRequest.ltsReclaimPolicy;
+                    deleteBackups = deleteAutopilotClusterRequest.deleteBackups;
                 } else {
                     clusterId = deleteAutopilotClusterRequest['cluster_id'];
                     contentType = deleteAutopilotClusterRequest['Content-Type'];
@@ -11435,6 +11431,7 @@ export const ParamCreater = function () {
                     deleteObs = deleteAutopilotClusterRequest['delete_obs'];
                     deleteSfs30 = deleteAutopilotClusterRequest['delete_sfs30'];
                     ltsReclaimPolicy = deleteAutopilotClusterRequest['lts_reclaim_policy'];
+                    deleteBackups = deleteAutopilotClusterRequest['delete_backups'];
                 }
             }
 
@@ -11459,6 +11456,9 @@ export const ParamCreater = function () {
             }
             if (ltsReclaimPolicy !== null && ltsReclaimPolicy !== undefined) {
                 localVarQueryParameter['lts_reclaim_policy'] = ltsReclaimPolicy;
+            }
+            if (deleteBackups !== null && deleteBackups !== undefined) {
+                localVarQueryParameter['delete_backups'] = deleteBackups;
             }
             if (contentType !== undefined && contentType !== null) {
                 localVarHeaderParameter['Content-Type'] = String(contentType);

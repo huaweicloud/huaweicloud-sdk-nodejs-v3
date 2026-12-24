@@ -2,7 +2,7 @@
 
 export class UpdateRedirectPoolsConfig {
     private 'pool_id'?: string;
-    public weight?: string;
+    public weight?: number;
     public constructor(poolId?: string) { 
         this['pool_id'] = poolId;
     }
@@ -16,7 +16,7 @@ export class UpdateRedirectPoolsConfig {
     public get poolId(): string | undefined {
         return this['pool_id'];
     }
-    public withWeight(weight: string): UpdateRedirectPoolsConfig {
+    public withWeight(weight: number): UpdateRedirectPoolsConfig {
         this['weight'] = weight;
         return this;
     }

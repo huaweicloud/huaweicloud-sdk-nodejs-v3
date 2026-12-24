@@ -1,6 +1,7 @@
 
 
 export class ListTemplateRulesRequest {
+    private 'X-Language'?: string;
     private 'project_id'?: string;
     private 'ruleset_id'?: string;
     public types?: string;
@@ -12,6 +13,16 @@ export class ListTemplateRulesRequest {
         this['project_id'] = projectId;
         this['ruleset_id'] = rulesetId;
         this['types'] = types;
+    }
+    public withXLanguage(xLanguage: string): ListTemplateRulesRequest {
+        this['X-Language'] = xLanguage;
+        return this;
+    }
+    public set xLanguage(xLanguage: string  | undefined) {
+        this['X-Language'] = xLanguage;
+    }
+    public get xLanguage(): string | undefined {
+        return this['X-Language'];
     }
     public withProjectId(projectId: string): ListTemplateRulesRequest {
         this['project_id'] = projectId;

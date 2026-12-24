@@ -1,6 +1,7 @@
 
 
 export class ShowTaskDefectsRequest {
+    private 'X-Language'?: string;
     private 'task_id'?: string;
     public offset?: number;
     public limit?: number;
@@ -8,6 +9,16 @@ export class ShowTaskDefectsRequest {
     public severity?: string;
     public constructor(taskId?: string) { 
         this['task_id'] = taskId;
+    }
+    public withXLanguage(xLanguage: string): ShowTaskDefectsRequest {
+        this['X-Language'] = xLanguage;
+        return this;
+    }
+    public set xLanguage(xLanguage: string  | undefined) {
+        this['X-Language'] = xLanguage;
+    }
+    public get xLanguage(): string | undefined {
+        return this['X-Language'];
     }
     public withTaskId(taskId: string): ShowTaskDefectsRequest {
         this['task_id'] = taskId;

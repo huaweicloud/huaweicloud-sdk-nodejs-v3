@@ -1,5 +1,5 @@
 import { CloudServer } from './CloudServer';
-import { EndpointsRes } from './EndpointsRes';
+import { ServerEndpoint } from './ServerEndpoint';
 import { ServerHpsInfo } from './ServerHpsInfo';
 import { ServerImageResponse } from './ServerImageResponse';
 import { ServerVolume } from './ServerVolume';
@@ -18,7 +18,7 @@ export class DeleteDevServerResponse extends SdkResponse {
     private 'order_id'?: string;
     public status?: DeleteDevServerResponseStatusEnum | string;
     private 'vpc_id'?: string;
-    public endpoints?: Array<EndpointsRes>;
+    public endpoints?: Array<ServerEndpoint>;
     public volumes?: Array<ServerVolume>;
     public image?: ServerImageResponse;
     public category?: DeleteDevServerResponseCategoryEnum | string;
@@ -113,7 +113,7 @@ export class DeleteDevServerResponse extends SdkResponse {
     public get vpcId(): string | undefined {
         return this['vpc_id'];
     }
-    public withEndpoints(endpoints: Array<EndpointsRes>): DeleteDevServerResponse {
+    public withEndpoints(endpoints: Array<ServerEndpoint>): DeleteDevServerResponse {
         this['endpoints'] = endpoints;
         return this;
     }

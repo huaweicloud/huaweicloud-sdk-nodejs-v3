@@ -1,11 +1,22 @@
 
 
 export class ShowTaskListByProjectIdRequest {
+    private 'X-Language'?: string;
     private 'project_id'?: string;
     public offset?: number;
     public limit?: number;
     public constructor(projectId?: string) { 
         this['project_id'] = projectId;
+    }
+    public withXLanguage(xLanguage: string): ShowTaskListByProjectIdRequest {
+        this['X-Language'] = xLanguage;
+        return this;
+    }
+    public set xLanguage(xLanguage: string  | undefined) {
+        this['X-Language'] = xLanguage;
+    }
+    public get xLanguage(): string | undefined {
+        return this['X-Language'];
     }
     public withProjectId(projectId: string): ShowTaskListByProjectIdRequest {
         this['project_id'] = projectId;

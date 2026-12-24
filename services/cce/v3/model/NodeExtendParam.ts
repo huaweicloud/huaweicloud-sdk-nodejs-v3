@@ -16,6 +16,7 @@ export class NodeExtendParam {
     private 'alpha.cce/preInstall'?: string;
     private 'alpha.cce/postInstall'?: string;
     private 'alpha.cce/NodeImageID'?: string;
+    public enabledCESMonitoring?: boolean;
     public chargingMode?: number;
     public marketType?: NodeExtendParamMarketTypeEnum | string;
     public spotPrice?: string;
@@ -122,6 +123,10 @@ export class NodeExtendParam {
     }
     public get alphaCceNodeImageID(): string | undefined {
         return this['alpha.cce/NodeImageID'];
+    }
+    public withEnabledCESMonitoring(enabledCESMonitoring: boolean): NodeExtendParam {
+        this['enabledCESMonitoring'] = enabledCESMonitoring;
+        return this;
     }
     public withChargingMode(chargingMode: number): NodeExtendParam {
         this['chargingMode'] = chargingMode;

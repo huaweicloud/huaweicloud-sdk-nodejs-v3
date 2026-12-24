@@ -107,6 +107,7 @@ export * from './model/UpgradeEndpointRequest';
 export * from './model/UpgradeEndpointRequestBody';
 export * from './model/UpgradeEndpointResponse';
 export * from './model/UpgradeEndpointServiceRequest';
+export * from './model/UpgradeEndpointServiceRequestBody';
 export * from './model/UpgradeEndpointServiceResponse';
 export * from './model/VersionObject';
 export * from './VpcepRegion';

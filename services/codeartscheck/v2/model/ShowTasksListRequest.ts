@@ -1,6 +1,7 @@
 
 
 export class ShowTasksListRequest {
+    private 'X-Language'?: string;
     public page?: number;
     private 'page_size'?: number;
     public search?: string;
@@ -18,6 +19,16 @@ export class ShowTasksListRequest {
     public branch?: string;
     private 'repo_url_full_match'?: string;
     public constructor() { 
+    }
+    public withXLanguage(xLanguage: string): ShowTasksListRequest {
+        this['X-Language'] = xLanguage;
+        return this;
+    }
+    public set xLanguage(xLanguage: string  | undefined) {
+        this['X-Language'] = xLanguage;
+    }
+    public get xLanguage(): string | undefined {
+        return this['X-Language'];
     }
     public withPage(page: number): ShowTasksListRequest {
         this['page'] = page;

@@ -5,6 +5,7 @@ export class CoreRunInvokeConfig {
     public port?: number;
     public protocol?: CoreRunInvokeConfigProtocolEnum | string;
     private 'file_transfer_config'?: CoreRunFileTransferConfig;
+    private 'url_match_type'?: CoreRunInvokeConfigUrlMatchTypeEnum | string;
     public constructor() { 
     }
     public withPort(port: number): CoreRunInvokeConfig {
@@ -25,6 +26,16 @@ export class CoreRunInvokeConfig {
     public get fileTransferConfig(): CoreRunFileTransferConfig | undefined {
         return this['file_transfer_config'];
     }
+    public withUrlMatchType(urlMatchType: CoreRunInvokeConfigUrlMatchTypeEnum | string): CoreRunInvokeConfig {
+        this['url_match_type'] = urlMatchType;
+        return this;
+    }
+    public set urlMatchType(urlMatchType: CoreRunInvokeConfigUrlMatchTypeEnum | string  | undefined) {
+        this['url_match_type'] = urlMatchType;
+    }
+    public get urlMatchType(): CoreRunInvokeConfigUrlMatchTypeEnum | string | undefined {
+        return this['url_match_type'];
+    }
 }
 
 /**
@@ -34,4 +45,12 @@ export class CoreRunInvokeConfig {
 export enum CoreRunInvokeConfigProtocolEnum {
     HTTP = 'HTTP',
     MCP = 'MCP'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum CoreRunInvokeConfigUrlMatchTypeEnum {
+    ACCURATE_MATCH = 'ACCURATE_MATCH',
+    PREFIX_MATCH = 'PREFIX_MATCH'
 }

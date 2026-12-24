@@ -99,6 +99,8 @@ import { CheckInstanceForUpgradeResponse } from './model/CheckInstanceForUpgrade
 import { CheckWeakPasswordRequest } from './model/CheckWeakPasswordRequest';
 import { CheckWeakpwdRequest } from './model/CheckWeakpwdRequest';
 import { CheckWeakpwdResponse } from './model/CheckWeakpwdResponse';
+import { CloseAutoSqlLimitingRequest } from './model/CloseAutoSqlLimitingRequest';
+import { CloseAutoSqlLimitingResponse } from './model/CloseAutoSqlLimitingResponse';
 import { CollectInstanceStatisticRequest } from './model/CollectInstanceStatisticRequest';
 import { CollectInstanceStatisticResponse } from './model/CollectInstanceStatisticResponse';
 import { CollectPublicationMonitorRequest } from './model/CollectPublicationMonitorRequest';
@@ -656,6 +658,8 @@ import { NotifyReplaceNodeResponse } from './model/NotifyReplaceNodeResponse';
 import { OffSiteBackupForList } from './model/OffSiteBackupForList';
 import { OffSiteBackupPolicy } from './model/OffSiteBackupPolicy';
 import { OffsiteBackupInstance } from './model/OffsiteBackupInstance';
+import { OpenAutoSqlLimitingRequest } from './model/OpenAutoSqlLimitingRequest';
+import { OpenAutoSqlLimitingResponse } from './model/OpenAutoSqlLimitingResponse';
 import { OpenProxyRequest } from './model/OpenProxyRequest';
 import { OperateEventReq } from './model/OperateEventReq';
 import { OperateRecord } from './model/OperateRecord';
@@ -1116,6 +1120,7 @@ import { UnchangeableParam } from './model/UnchangeableParam';
 import { UnlockNodeReadonlyStatusRequest } from './model/UnlockNodeReadonlyStatusRequest';
 import { UnlockNodeReadonlyStatusRequestBody } from './model/UnlockNodeReadonlyStatusRequestBody';
 import { UnlockNodeReadonlyStatusResponse } from './model/UnlockNodeReadonlyStatusResponse';
+import { UpdateAutoSqlLimitingReq } from './model/UpdateAutoSqlLimitingReq';
 import { UpdateBackupUsageAlarmConfigRequest } from './model/UpdateBackupUsageAlarmConfigRequest';
 import { UpdateBackupUsageAlarmConfigRequestBody } from './model/UpdateBackupUsageAlarmConfigRequestBody';
 import { UpdateBackupUsageAlarmConfigResponse } from './model/UpdateBackupUsageAlarmConfigResponse';
@@ -8818,6 +8823,26 @@ export class RdsClient {
     }
 
     /**
+     * 关闭指定实例的自治限流功能。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 关闭自治限流
+     * @param {string} instanceId **参数解释**：  实例ID。  **约束限制**：  不涉及。  **取值范围**：  不涉及。  **默认取值**：  不涉及。
+     * @param {string} [xLanguage] **参数解释**：  请求语言类型。  **约束限制**：  不涉及。  **取值范围**：  - en-us - zh-cn **默认取值**：  en-us。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public closeAutoSqlLimiting(closeAutoSqlLimitingRequest?: CloseAutoSqlLimitingRequest): Promise<CloseAutoSqlLimitingResponse> {
+        const options = ParamCreater().closeAutoSqlLimiting(closeAutoSqlLimitingRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 查询sql统计列表
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -8831,6 +8856,27 @@ export class RdsClient {
      */
     public listSqlStatistics(listSqlStatisticsRequest?: ListSqlStatisticsRequest): Promise<ListSqlStatisticsResponse> {
         const options = ParamCreater().listSqlStatistics(listSqlStatisticsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 设置指定实例的自治限流功能。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 设置自治限流
+     * @param {string} instanceId **参数解释**：  实例ID。  **约束限制**：  不涉及。  **取值范围**：  不涉及。  **默认取值**：  不涉及。
+     * @param {UpdateAutoSqlLimitingReq} updateAutoSqlLimitingRequestBody **参数解释**：  自治限流请求体。  **约束限制**：  不涉及。  **取值范围**：  不涉及。  **默认取值**：  不涉及。
+     * @param {string} [xLanguage] **参数解释**：  请求语言类型。  **约束限制**：  不涉及。  **取值范围**：  - en-us - zh-cn **默认取值**：  en-us。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public openAutoSqlLimiting(openAutoSqlLimitingRequest?: OpenAutoSqlLimitingRequest): Promise<OpenAutoSqlLimitingResponse> {
+        const options = ParamCreater().openAutoSqlLimiting(openAutoSqlLimitingRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -28411,6 +28457,50 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 关闭指定实例的自治限流功能。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        closeAutoSqlLimiting(closeAutoSqlLimitingRequest?: CloseAutoSqlLimitingRequest) {
+            const options = {
+                method: "DELETE",
+                url: "/v3/{project_id}/instances/{instance_id}/ops/auto-sql-limiting",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            
+            let instanceId;
+            
+            let xLanguage;
+
+            if (closeAutoSqlLimitingRequest !== null && closeAutoSqlLimitingRequest !== undefined) {
+                if (closeAutoSqlLimitingRequest instanceof CloseAutoSqlLimitingRequest) {
+                    instanceId = closeAutoSqlLimitingRequest.instanceId;
+                    xLanguage = closeAutoSqlLimitingRequest.xLanguage;
+                } else {
+                    instanceId = closeAutoSqlLimitingRequest['instance_id'];
+                    xLanguage = closeAutoSqlLimitingRequest['X-Language'];
+                }
+            }
+
+        
+            if (instanceId === null || instanceId === undefined) {
+            throw new RequiredError('instanceId','Required parameter instanceId was null or undefined when calling closeAutoSqlLimiting.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
+            }
+
+            options.pathParams = { 'instance_id': instanceId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 查询sql统计列表
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -28457,6 +28547,59 @@ export const ParamCreater = function () {
             }
 
             options.queryParams = localVarQueryParameter;
+            options.pathParams = { 'instance_id': instanceId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 设置指定实例的自治限流功能。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        openAutoSqlLimiting(openAutoSqlLimitingRequest?: OpenAutoSqlLimitingRequest) {
+            const options = {
+                method: "PUT",
+                url: "/v3/{project_id}/instances/{instance_id}/ops/auto-sql-limiting",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let instanceId;
+            
+            let xLanguage;
+
+            if (openAutoSqlLimitingRequest !== null && openAutoSqlLimitingRequest !== undefined) {
+                if (openAutoSqlLimitingRequest instanceof OpenAutoSqlLimitingRequest) {
+                    instanceId = openAutoSqlLimitingRequest.instanceId;
+                    body = openAutoSqlLimitingRequest.body
+                    xLanguage = openAutoSqlLimitingRequest.xLanguage;
+                } else {
+                    instanceId = openAutoSqlLimitingRequest['instance_id'];
+                    body = openAutoSqlLimitingRequest['body'];
+                    xLanguage = openAutoSqlLimitingRequest['X-Language'];
+                }
+            }
+
+        
+            if (instanceId === null || instanceId === undefined) {
+            throw new RequiredError('instanceId','Required parameter instanceId was null or undefined when calling openAutoSqlLimiting.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
             options.pathParams = { 'instance_id': instanceId, };
             options.headers = localVarHeaderParameter;
             return options;

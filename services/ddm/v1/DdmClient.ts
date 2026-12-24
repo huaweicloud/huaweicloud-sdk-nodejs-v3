@@ -22,6 +22,9 @@ import { CancelMigrationRequest } from './model/CancelMigrationRequest';
 import { CancelMigrationResponse } from './model/CancelMigrationResponse';
 import { ChangeDatabaseVersionRequest } from './model/ChangeDatabaseVersionRequest';
 import { ChangeDatabaseVersionResponse } from './model/ChangeDatabaseVersionResponse';
+import { ChangeRelatedDnsReq } from './model/ChangeRelatedDnsReq';
+import { ChangeRelatedDnsRequest } from './model/ChangeRelatedDnsRequest';
+import { ChangeRelatedDnsResponse } from './model/ChangeRelatedDnsResponse';
 import { ChangeStrategyRequest } from './model/ChangeStrategyRequest';
 import { ChangeStrategyResponse } from './model/ChangeStrategyResponse';
 import { ChargeInfo } from './model/ChargeInfo';
@@ -2886,6 +2889,26 @@ export class DdmClient {
      */
     public batchModifyReadWriteStrategy(batchModifyReadWriteStrategyRequest?: BatchModifyReadWriteStrategyRequest): Promise<BatchModifyReadWriteStrategyResponse> {
         const options = ParamCreater().batchModifyReadWriteStrategy(batchModifyReadWriteStrategyRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 更换关联数据节点V3
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 更换关联数据节点V3
+     * @param {string} instanceId **参数解释**：  实例ID，此参数是实例的唯一标识。  **约束限制**：  不涉及。  **取值范围**：  只能由英文字母、数字组成，后缀为in09，长度为36个字符。  **默认取值**：  不涉及。
+     * @param {ChangeRelatedDnsReq} changeRelatedDnsRequestBody **参数解释**：  更换关联数据节点的请求体。  **约束限制**：  不涉及。  **取值范围**：  不涉及。  **默认取值**：  不涉及。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public changeRelatedDns(changeRelatedDnsRequest?: ChangeRelatedDnsRequest): Promise<ChangeRelatedDnsResponse> {
+        const options = ParamCreater().changeRelatedDns(changeRelatedDnsRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -8778,6 +8801,52 @@ export const ParamCreater = function () {
         
             if (instanceId === null || instanceId === undefined) {
             throw new RequiredError('instanceId','Required parameter instanceId was null or undefined when calling batchModifyReadWriteStrategy.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json;charset=UTF-8';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'instance_id': instanceId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 更换关联数据节点V3
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        changeRelatedDns(changeRelatedDnsRequest?: ChangeRelatedDnsRequest) {
+            const options = {
+                method: "POST",
+                url: "/v3/{project_id}/instances/{instance_id}/change-related-dns",
+                contentType: "application/json;charset=UTF-8",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let instanceId;
+
+            if (changeRelatedDnsRequest !== null && changeRelatedDnsRequest !== undefined) {
+                if (changeRelatedDnsRequest instanceof ChangeRelatedDnsRequest) {
+                    instanceId = changeRelatedDnsRequest.instanceId;
+                    body = changeRelatedDnsRequest.body
+                } else {
+                    instanceId = changeRelatedDnsRequest['instance_id'];
+                    body = changeRelatedDnsRequest['body'];
+                }
+            }
+
+        
+            if (instanceId === null || instanceId === undefined) {
+            throw new RequiredError('instanceId','Required parameter instanceId was null or undefined when calling changeRelatedDns.');
             }
             if (body === null || body === undefined) {
                 throw new RequiredError('body','Required parameter body was null or undefined when calling body.');

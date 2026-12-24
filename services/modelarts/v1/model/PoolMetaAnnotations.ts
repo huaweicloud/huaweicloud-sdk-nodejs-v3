@@ -14,6 +14,7 @@ export class PoolMetaAnnotations {
     private 'os.modelarts.pool/scheduler.queue.strategy'?: string;
     private 'os.modelarts.pool/scheduler.queue.strategy.config'?: string;
     private 'os.modelarts.pool/subpools.count'?: string;
+    private 'os.modelarts.io/pool.elastic.quota'?: string;
     private 'os.modelarts/tenant.domain.name'?: string;
     private 'os.modelarts.pool/scope.external.dependency.train'?: string;
     public constructor() { 
@@ -147,6 +148,16 @@ export class PoolMetaAnnotations {
     }
     public get osModelartsPoolSubpoolsCount(): string | undefined {
         return this['os.modelarts.pool/subpools.count'];
+    }
+    public withOsModelartsIoPoolElasticQuota(osModelartsIoPoolElasticQuota: string): PoolMetaAnnotations {
+        this['os.modelarts.io/pool.elastic.quota'] = osModelartsIoPoolElasticQuota;
+        return this;
+    }
+    public set osModelartsIoPoolElasticQuota(osModelartsIoPoolElasticQuota: string  | undefined) {
+        this['os.modelarts.io/pool.elastic.quota'] = osModelartsIoPoolElasticQuota;
+    }
+    public get osModelartsIoPoolElasticQuota(): string | undefined {
+        return this['os.modelarts.io/pool.elastic.quota'];
     }
     public withOsModelartsTenantDomainName(osModelartsTenantDomainName: string): PoolMetaAnnotations {
         this['os.modelarts/tenant.domain.name'] = osModelartsTenantDomainName;

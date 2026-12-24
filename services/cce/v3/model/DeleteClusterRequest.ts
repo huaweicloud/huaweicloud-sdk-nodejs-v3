@@ -14,6 +14,7 @@ export class DeleteClusterRequest {
     public tobedeleted?: DeleteClusterRequestTobedeletedEnum | string;
     private 'ondemand_node_policy'?: DeleteClusterRequestOndemandNodePolicyEnum | string;
     private 'periodic_node_policy'?: DeleteClusterRequestPeriodicNodePolicyEnum | string;
+    private 'delete_backups'?: DeleteClusterRequestDeleteBackupsEnum | string;
     public constructor(clusterId?: string, contentType?: string) { 
         this['cluster_id'] = clusterId;
         this['Content-Type'] = contentType;
@@ -142,6 +143,16 @@ export class DeleteClusterRequest {
     public get periodicNodePolicy(): DeleteClusterRequestPeriodicNodePolicyEnum | string | undefined {
         return this['periodic_node_policy'];
     }
+    public withDeleteBackups(deleteBackups: DeleteClusterRequestDeleteBackupsEnum | string): DeleteClusterRequest {
+        this['delete_backups'] = deleteBackups;
+        return this;
+    }
+    public set deleteBackups(deleteBackups: DeleteClusterRequestDeleteBackupsEnum | string  | undefined) {
+        this['delete_backups'] = deleteBackups;
+    }
+    public get deleteBackups(): DeleteClusterRequestDeleteBackupsEnum | string | undefined {
+        return this['delete_backups'];
+    }
 }
 
 /**
@@ -255,4 +266,15 @@ export enum DeleteClusterRequestOndemandNodePolicyEnum {
 export enum DeleteClusterRequestPeriodicNodePolicyEnum {
     RESET = 'reset',
     RETAIN = 'retain'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum DeleteClusterRequestDeleteBackupsEnum {
+    TRUE = 'true',
+    BLOCK = 'block',
+    TRY = 'try',
+    FALSE = 'false',
+    SKIP = 'skip'
 }

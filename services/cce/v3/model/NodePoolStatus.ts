@@ -10,6 +10,8 @@ export class NodePoolStatus {
     public repairingNode?: number;
     public repairFailedNode?: number;
     public configurationSyncedNodeCount?: number;
+    public postPaidNodeCount?: number;
+    public prePaidNodeCount?: number;
     public phase?: NodePoolStatusPhaseEnum | string;
     public jobId?: string;
     public conditions?: Array<NodePoolCondition>;
@@ -42,6 +44,14 @@ export class NodePoolStatus {
     }
     public withConfigurationSyncedNodeCount(configurationSyncedNodeCount: number): NodePoolStatus {
         this['configurationSyncedNodeCount'] = configurationSyncedNodeCount;
+        return this;
+    }
+    public withPostPaidNodeCount(postPaidNodeCount: number): NodePoolStatus {
+        this['postPaidNodeCount'] = postPaidNodeCount;
+        return this;
+    }
+    public withPrePaidNodeCount(prePaidNodeCount: number): NodePoolStatus {
+        this['prePaidNodeCount'] = prePaidNodeCount;
         return this;
     }
     public withPhase(phase: NodePoolStatusPhaseEnum | string): NodePoolStatus {

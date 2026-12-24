@@ -1,5 +1,5 @@
 import { CloudServer } from './CloudServer';
-import { EndpointsRes } from './EndpointsRes';
+import { ServerEndpoint } from './ServerEndpoint';
 import { ServerHpsInfo } from './ServerHpsInfo';
 import { ServerImageResponse } from './ServerImageResponse';
 import { ServerVolume } from './ServerVolume';
@@ -18,7 +18,7 @@ export class ReinstallDevServerOSResponse extends SdkResponse {
     private 'order_id'?: string;
     public status?: ReinstallDevServerOSResponseStatusEnum | string;
     private 'vpc_id'?: string;
-    public endpoints?: Array<EndpointsRes>;
+    public endpoints?: Array<ServerEndpoint>;
     public volumes?: Array<ServerVolume>;
     public image?: ServerImageResponse;
     public category?: ReinstallDevServerOSResponseCategoryEnum | string;
@@ -114,7 +114,7 @@ export class ReinstallDevServerOSResponse extends SdkResponse {
     public get vpcId(): string | undefined {
         return this['vpc_id'];
     }
-    public withEndpoints(endpoints: Array<EndpointsRes>): ReinstallDevServerOSResponse {
+    public withEndpoints(endpoints: Array<ServerEndpoint>): ReinstallDevServerOSResponse {
         this['endpoints'] = endpoints;
         return this;
     }

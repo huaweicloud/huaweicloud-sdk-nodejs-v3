@@ -5,6 +5,7 @@ export class CustomerModifyAutoEnlargePolicyReq {
     private 'limit_size'?: number;
     private 'trigger_threshold'?: CustomerModifyAutoEnlargePolicyReqTriggerThresholdEnum | number;
     private 'step_percent'?: number;
+    private 'consider_standby_disk'?: boolean;
     public constructor(switchOption?: boolean) { 
         this['switch_option'] = switchOption;
     }
@@ -47,6 +48,16 @@ export class CustomerModifyAutoEnlargePolicyReq {
     }
     public get stepPercent(): number | undefined {
         return this['step_percent'];
+    }
+    public withConsiderStandbyDisk(considerStandbyDisk: boolean): CustomerModifyAutoEnlargePolicyReq {
+        this['consider_standby_disk'] = considerStandbyDisk;
+        return this;
+    }
+    public set considerStandbyDisk(considerStandbyDisk: boolean  | undefined) {
+        this['consider_standby_disk'] = considerStandbyDisk;
+    }
+    public get considerStandbyDisk(): boolean | undefined {
+        return this['consider_standby_disk'];
     }
 }
 

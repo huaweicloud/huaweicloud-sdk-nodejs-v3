@@ -3,9 +3,9 @@
 export class ShowReleaseRequest {
     public name?: string;
     public namespace?: string;
-    private 'show_resources'?: string;
     private 'Content-Type'?: string;
     private 'cluster_id'?: string;
+    private 'show_resources'?: string;
     public constructor(name?: string, namespace?: string, contentType?: string, clusterId?: string) { 
         this['name'] = name;
         this['namespace'] = namespace;
@@ -19,16 +19,6 @@ export class ShowReleaseRequest {
     public withNamespace(namespace: string): ShowReleaseRequest {
         this['namespace'] = namespace;
         return this;
-    }
-    public withShowResources(showResources: string): ShowReleaseRequest {
-        this['show_resources'] = showResources;
-        return this;
-    }
-    public set showResources(showResources: string  | undefined) {
-        this['show_resources'] = showResources;
-    }
-    public get showResources(): string | undefined {
-        return this['show_resources'];
     }
     public withContentType(contentType: string): ShowReleaseRequest {
         this['Content-Type'] = contentType;
@@ -49,5 +39,15 @@ export class ShowReleaseRequest {
     }
     public get clusterId(): string | undefined {
         return this['cluster_id'];
+    }
+    public withShowResources(showResources: string): ShowReleaseRequest {
+        this['show_resources'] = showResources;
+        return this;
+    }
+    public set showResources(showResources: string  | undefined) {
+        this['show_resources'] = showResources;
+    }
+    public get showResources(): string | undefined {
+        return this['show_resources'];
     }
 }

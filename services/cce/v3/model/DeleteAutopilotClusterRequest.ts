@@ -9,6 +9,7 @@ export class DeleteAutopilotClusterRequest {
     private 'delete_obs'?: DeleteAutopilotClusterRequestDeleteObsEnum | string;
     private 'delete_sfs30'?: DeleteAutopilotClusterRequestDeleteSfs30Enum | string;
     private 'lts_reclaim_policy'?: DeleteAutopilotClusterRequestLtsReclaimPolicyEnum | string;
+    private 'delete_backups'?: DeleteAutopilotClusterRequestDeleteBackupsEnum | string;
     public constructor(clusterId?: string, contentType?: string) { 
         this['cluster_id'] = clusterId;
         this['Content-Type'] = contentType;
@@ -93,6 +94,16 @@ export class DeleteAutopilotClusterRequest {
     public get ltsReclaimPolicy(): DeleteAutopilotClusterRequestLtsReclaimPolicyEnum | string | undefined {
         return this['lts_reclaim_policy'];
     }
+    public withDeleteBackups(deleteBackups: DeleteAutopilotClusterRequestDeleteBackupsEnum | string): DeleteAutopilotClusterRequest {
+        this['delete_backups'] = deleteBackups;
+        return this;
+    }
+    public set deleteBackups(deleteBackups: DeleteAutopilotClusterRequestDeleteBackupsEnum | string  | undefined) {
+        this['delete_backups'] = deleteBackups;
+    }
+    public get deleteBackups(): DeleteAutopilotClusterRequestDeleteBackupsEnum | string | undefined {
+        return this['delete_backups'];
+    }
 }
 
 /**
@@ -158,4 +169,15 @@ export enum DeleteAutopilotClusterRequestLtsReclaimPolicyEnum {
     DELETE_LOG_GROUP = 'Delete_Log_Group',
     DELETE_MASTER_LOG_STREAM = 'Delete_Master_Log_Stream',
     RETAIN = 'Retain'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum DeleteAutopilotClusterRequestDeleteBackupsEnum {
+    TRUE = 'true',
+    BLOCK = 'block',
+    TRY = 'try',
+    FALSE = 'false',
+    SKIP = 'skip'
 }

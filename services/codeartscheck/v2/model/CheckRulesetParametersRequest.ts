@@ -1,6 +1,7 @@
 
 
 export class CheckRulesetParametersRequest {
+    private 'X-Language'?: string;
     private 'project_id'?: string;
     private 'task_id'?: string;
     private 'ruleset_id'?: string;
@@ -12,6 +13,16 @@ export class CheckRulesetParametersRequest {
         this['task_id'] = taskId;
         this['ruleset_id'] = rulesetId;
         this['language'] = language;
+    }
+    public withXLanguage(xLanguage: string): CheckRulesetParametersRequest {
+        this['X-Language'] = xLanguage;
+        return this;
+    }
+    public set xLanguage(xLanguage: string  | undefined) {
+        this['X-Language'] = xLanguage;
+    }
+    public get xLanguage(): string | undefined {
+        return this['X-Language'];
     }
     public withProjectId(projectId: string): CheckRulesetParametersRequest {
         this['project_id'] = projectId;

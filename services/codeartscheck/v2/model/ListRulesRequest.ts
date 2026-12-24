@@ -1,11 +1,22 @@
 
 
 export class ListRulesRequest {
+    private 'X-Language'?: string;
     private 'rule_languages'?: string;
     private 'rule_severity'?: string;
     public offset?: number;
     public limit?: number;
     public constructor() { 
+    }
+    public withXLanguage(xLanguage: string): ListRulesRequest {
+        this['X-Language'] = xLanguage;
+        return this;
+    }
+    public set xLanguage(xLanguage: string  | undefined) {
+        this['X-Language'] = xLanguage;
+    }
+    public get xLanguage(): string | undefined {
+        return this['X-Language'];
     }
     public withRuleLanguages(ruleLanguages: string): ListRulesRequest {
         this['rule_languages'] = ruleLanguages;

@@ -7,6 +7,7 @@ export class NodePoolUpdateExtendParam {
     public spotPrice?: string;
     public securityReinforcementType?: NodePoolUpdateExtendParamSecurityReinforcementTypeEnum | string;
     private 'alpha.cce/NodeImageID'?: string;
+    public enabledCESMonitoring?: boolean;
     public constructor() { 
     }
     public withAgencyName(agencyName: string): NodePoolUpdateExtendParam {
@@ -56,6 +57,10 @@ export class NodePoolUpdateExtendParam {
     }
     public get alphaCceNodeImageID(): string | undefined {
         return this['alpha.cce/NodeImageID'];
+    }
+    public withEnabledCESMonitoring(enabledCESMonitoring: boolean): NodePoolUpdateExtendParam {
+        this['enabledCESMonitoring'] = enabledCESMonitoring;
+        return this;
     }
 }
 

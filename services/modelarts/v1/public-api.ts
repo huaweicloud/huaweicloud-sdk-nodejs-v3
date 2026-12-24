@@ -989,6 +989,7 @@ export * from './model/SecretVolumeResponse';
 export * from './model/ServerBindPublicIPRequest';
 export * from './model/ServerCreateRequest';
 export * from './model/ServerDataVolume';
+export * from './model/ServerEndpoint';
 export * from './model/ServerFlavorinstanceResponse';
 export * from './model/ServerHpsClusterCapacity';
 export * from './model/ServerHpsGroupCapacity';

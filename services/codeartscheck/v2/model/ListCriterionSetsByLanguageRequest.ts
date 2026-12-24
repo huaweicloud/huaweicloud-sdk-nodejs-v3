@@ -1,6 +1,7 @@
 
 
 export class ListCriterionSetsByLanguageRequest {
+    private 'X-Language'?: string;
     public language?: string;
     public search?: string;
     private 'page_size'?: number;
@@ -10,6 +11,16 @@ export class ListCriterionSetsByLanguageRequest {
     public constructor(language?: string, projectId?: string) { 
         this['language'] = language;
         this['project_id'] = projectId;
+    }
+    public withXLanguage(xLanguage: string): ListCriterionSetsByLanguageRequest {
+        this['X-Language'] = xLanguage;
+        return this;
+    }
+    public set xLanguage(xLanguage: string  | undefined) {
+        this['X-Language'] = xLanguage;
+    }
+    public get xLanguage(): string | undefined {
+        return this['X-Language'];
     }
     public withLanguage(language: string): ListCriterionSetsByLanguageRequest {
         this['language'] = language;

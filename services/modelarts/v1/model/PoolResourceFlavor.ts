@@ -1,3 +1,4 @@
+import { NodeDriver } from './NodeDriver';
 import { Os } from './Os';
 import { PoolResourceFlavorExtendParams } from './PoolResourceFlavorExtendParams';
 
@@ -8,6 +9,7 @@ export class PoolResourceFlavor {
     public maxCount?: number;
     public extendParams?: PoolResourceFlavorExtendParams;
     public os?: Os;
+    public driver?: NodeDriver;
     public constructor(flavor?: string, count?: number) { 
         this['flavor'] = flavor;
         this['count'] = count;
@@ -30,6 +32,10 @@ export class PoolResourceFlavor {
     }
     public withOs(os: Os): PoolResourceFlavor {
         this['os'] = os;
+        return this;
+    }
+    public withDriver(driver: NodeDriver): PoolResourceFlavor {
+        this['driver'] = driver;
         return this;
     }
 }

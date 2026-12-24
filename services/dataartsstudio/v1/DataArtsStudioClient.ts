@@ -62,6 +62,7 @@ import { ApplyBgEnum } from './model/ApplyBgEnum';
 import { ApplySecurityTableAuthorityRequest } from './model/ApplySecurityTableAuthorityRequest';
 import { ApplySecurityTableAuthorityResponse } from './model/ApplySecurityTableAuthorityResponse';
 import { ApplyTableAuthorityRequestBody } from './model/ApplyTableAuthorityRequestBody';
+import { ApprovalBatchApproveResult } from './model/ApprovalBatchApproveResult';
 import { ApprovalBatchParam } from './model/ApprovalBatchParam';
 import { ApprovalInfoParam } from './model/ApprovalInfoParam';
 import { ApprovalStatusEnum } from './model/ApprovalStatusEnum';
@@ -102,6 +103,9 @@ import { BaselineV2 } from './model/BaselineV2';
 import { BasicInfo } from './model/BasicInfo';
 import { BatchApproveApplyRequest } from './model/BatchApproveApplyRequest';
 import { BatchApproveApplyResponse } from './model/BatchApproveApplyResponse';
+import { BatchApproveApprovalOpenApiRequest } from './model/BatchApproveApprovalOpenApiRequest';
+import { BatchApproveApprovalOpenApiResponse } from './model/BatchApproveApprovalOpenApiResponse';
+import { BatchApproveOrdersBody } from './model/BatchApproveOrdersBody';
 import { BatchApproveRequestBody } from './model/BatchApproveRequestBody';
 import { BatchApproveSecurityApplicationsRequest } from './model/BatchApproveSecurityApplicationsRequest';
 import { BatchApproveSecurityApplicationsResponse } from './model/BatchApproveSecurityApplicationsResponse';
@@ -152,6 +156,9 @@ import { BatchPublishRequest } from './model/BatchPublishRequest';
 import { BatchPublishResponse } from './model/BatchPublishResponse';
 import { BatchPublishResultData } from './model/BatchPublishResultData';
 import { BatchRecommendationRequest } from './model/BatchRecommendationRequest';
+import { BatchRejectApprovalOpenApiRequest } from './model/BatchRejectApprovalOpenApiRequest';
+import { BatchRejectApprovalOpenApiResponse } from './model/BatchRejectApprovalOpenApiResponse';
+import { BatchRejectOrdersBody } from './model/BatchRejectOrdersBody';
 import { BatchRejectSecurityApplicationsRequest } from './model/BatchRejectSecurityApplicationsRequest';
 import { BatchRejectSecurityApplicationsResponse } from './model/BatchRejectSecurityApplicationsResponse';
 import { BatchSyncMetadataRequest } from './model/BatchSyncMetadataRequest';
@@ -1605,6 +1612,26 @@ export class DataArtsStudioClient {
     }
 
     /**
+     * 第三方审批系统批量回调接口。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 批量审批通过工单
+     * @param {string} instance 实例ID，获取方法请参见[实例ID和工作空间ID](dataartsstudio_02_0350.xml)。
+     * @param {BatchApproveOrdersBody} batchApproveApprovalOpenApiRequestBody 批量审批通过工单请求体。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public batchApproveApprovalOpenApi(batchApproveApprovalOpenApiRequest?: BatchApproveApprovalOpenApiRequest): Promise<BatchApproveApprovalOpenApiResponse> {
+        const options = ParamCreater().batchApproveApprovalOpenApi(batchApproveApprovalOpenApiRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 批量审批通过工单
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -1973,6 +2000,26 @@ export class DataArtsStudioClient {
      */
     public batchPublish(batchPublishRequest?: BatchPublishRequest): Promise<BatchPublishResponse> {
         const options = ParamCreater().batchPublish(batchPublishRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 第三方审批系统批量回调接口。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 批量审批拒绝工单
+     * @param {string} instance 实例ID，获取方法请参见[实例ID和工作空间ID](dataartsstudio_02_0350.xml)。
+     * @param {BatchRejectOrdersBody} batchRejectApprovalOpenApiRequestBody 批量审批拒绝工单请求体。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public batchRejectApprovalOpenApi(batchRejectApprovalOpenApiRequest?: BatchRejectApprovalOpenApiRequest): Promise<BatchRejectApprovalOpenApiResponse> {
+        const options = ParamCreater().batchRejectApprovalOpenApi(batchRejectApprovalOpenApiRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -11412,6 +11459,51 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 第三方审批系统批量回调接口。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        batchApproveApprovalOpenApi(batchApproveApprovalOpenApiRequest?: BatchApproveApprovalOpenApiRequest) {
+            const options = {
+                method: "POST",
+                url: "/v1/{project_id}/datamap/approval/batch-approve",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let instance;
+
+            if (batchApproveApprovalOpenApiRequest !== null && batchApproveApprovalOpenApiRequest !== undefined) {
+                if (batchApproveApprovalOpenApiRequest instanceof BatchApproveApprovalOpenApiRequest) {
+                    instance = batchApproveApprovalOpenApiRequest.instance;
+                    body = batchApproveApprovalOpenApiRequest.body
+                } else {
+                    instance = batchApproveApprovalOpenApiRequest['instance'];
+                    body = batchApproveApprovalOpenApiRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (instance !== undefined && instance !== null) {
+                localVarHeaderParameter['instance'] = String(instance);
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 批量审批通过工单
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -12307,6 +12399,51 @@ export const ParamCreater = function () {
                 localVarHeaderParameter['Content-Type'] = String(contentType);
             }
             localVarHeaderParameter['Content-Type'] = 'application/json;charset=UTF-8';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 第三方审批系统批量回调接口。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        batchRejectApprovalOpenApi(batchRejectApprovalOpenApiRequest?: BatchRejectApprovalOpenApiRequest) {
+            const options = {
+                method: "POST",
+                url: "/v1/{project_id}/datamap/approval/batch-reject",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let instance;
+
+            if (batchRejectApprovalOpenApiRequest !== null && batchRejectApprovalOpenApiRequest !== undefined) {
+                if (batchRejectApprovalOpenApiRequest instanceof BatchRejectApprovalOpenApiRequest) {
+                    instance = batchRejectApprovalOpenApiRequest.instance;
+                    body = batchRejectApprovalOpenApiRequest.body
+                } else {
+                    instance = batchRejectApprovalOpenApiRequest['instance'];
+                    body = batchRejectApprovalOpenApiRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (instance !== undefined && instance !== null) {
+                localVarHeaderParameter['instance'] = String(instance);
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
 
             options.data = body !== undefined ? body : {};
             options.headers = localVarHeaderParameter;

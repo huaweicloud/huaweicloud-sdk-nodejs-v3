@@ -6,6 +6,7 @@ export class ShowAutoEnlargePolicyResponse extends SdkResponse {
     private 'limit_size'?: number;
     private 'trigger_threshold'?: number;
     private 'step_percent'?: number;
+    private 'consider_standby_disk'?: boolean;
     public constructor() { 
         super();
     }
@@ -48,5 +49,15 @@ export class ShowAutoEnlargePolicyResponse extends SdkResponse {
     }
     public get stepPercent(): number | undefined {
         return this['step_percent'];
+    }
+    public withConsiderStandbyDisk(considerStandbyDisk: boolean): ShowAutoEnlargePolicyResponse {
+        this['consider_standby_disk'] = considerStandbyDisk;
+        return this;
+    }
+    public set considerStandbyDisk(considerStandbyDisk: boolean  | undefined) {
+        this['consider_standby_disk'] = considerStandbyDisk;
+    }
+    public get considerStandbyDisk(): boolean | undefined {
+        return this['consider_standby_disk'];
     }
 }

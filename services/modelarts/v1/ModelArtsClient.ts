@@ -991,6 +991,7 @@ import { SecretVolumeResponse } from './model/SecretVolumeResponse';
 import { ServerBindPublicIPRequest } from './model/ServerBindPublicIPRequest';
 import { ServerCreateRequest } from './model/ServerCreateRequest';
 import { ServerDataVolume } from './model/ServerDataVolume';
+import { ServerEndpoint } from './model/ServerEndpoint';
 import { ServerFlavorinstanceResponse } from './model/ServerFlavorinstanceResponse';
 import { ServerHpsClusterCapacity } from './model/ServerHpsClusterCapacity';
 import { ServerHpsGroupCapacity } from './model/ServerHpsGroupCapacity';

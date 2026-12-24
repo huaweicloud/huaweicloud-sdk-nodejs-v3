@@ -2,6 +2,7 @@ import { HostnameConfig } from './HostnameConfig';
 import { Login } from './Login';
 import { NodeExtendParam } from './NodeExtendParam';
 import { NodeNicSpec } from './NodeNicSpec';
+import { NodeProvisionOptions } from './NodeProvisionOptions';
 import { NodePublicIP } from './NodePublicIP';
 import { NodeSpecNodeNameTemplate } from './NodeSpecNodeNameTemplate';
 import { Runtime } from './Runtime';
@@ -14,6 +15,7 @@ import { Volume } from './Volume';
 export class NodeSpec {
     public flavor?: string;
     public az?: string;
+    public provisionOptions?: NodeProvisionOptions;
     public os?: string;
     public login?: Login;
     public rootVolume?: Volume;
@@ -36,9 +38,8 @@ export class NodeSpec {
     public serverEnterpriseProjectID?: string;
     public partition?: string;
     public nodeNameTemplate?: NodeSpecNodeNameTemplate;
-    public constructor(flavor?: string, az?: string, rootVolume?: Volume) { 
-        this['flavor'] = flavor;
-        this['az'] = az;
+    public customSecurityGroups?: Array<string>;
+    public constructor(rootVolume?: Volume) { 
         this['rootVolume'] = rootVolume;
     }
     public withFlavor(flavor: string): NodeSpec {
@@ -47,6 +48,10 @@ export class NodeSpec {
     }
     public withAz(az: string): NodeSpec {
         this['az'] = az;
+        return this;
+    }
+    public withProvisionOptions(provisionOptions: NodeProvisionOptions): NodeSpec {
+        this['provisionOptions'] = provisionOptions;
         return this;
     }
     public withOs(os: string): NodeSpec {
@@ -135,6 +140,10 @@ export class NodeSpec {
     }
     public withNodeNameTemplate(nodeNameTemplate: NodeSpecNodeNameTemplate): NodeSpec {
         this['nodeNameTemplate'] = nodeNameTemplate;
+        return this;
+    }
+    public withCustomSecurityGroups(customSecurityGroups: Array<string>): NodeSpec {
+        this['customSecurityGroups'] = customSecurityGroups;
         return this;
     }
 }

@@ -13,7 +13,12 @@ export class CodeArtsCheckRegion {
     public static CN_EAST_3 = new Region("cn-east-3", ["https://codearts-check.cn-east-3.myhuaweicloud.com"]);
     public static LA_NORTH_2 = new Region("la-north-2", ["https://codearts-check.la-north-2.myhuaweicloud.com"]);
     public static SA_BRAZIL_1 = new Region("sa-brazil-1", ["https://codearts-check.sa-brazil-1.myhuaweicloud.com"]);
+    public static LA_SOUTH_2 = new Region("la-south-2", ["https://codearts-check.la-south-2.myhuaweicloud.com"]);
     public static AP_SOUTHEAST_3 = new Region("ap-southeast-3", ["https://codearts-check.ap-southeast-3.myhuaweicloud.com"]);
+    public static TR_WEST_1 = new Region("tr-west-1", ["https://codearts-check.tr-west-1.myhuaweicloud.com"]);
+    public static ME_EAST_1 = new Region("me-east-1", ["https://check.me-east-1.myhuaweicloud.com"]);
+    public static AF_SOUTH_1 = new Region("af-south-1", ["https://check.af-south-1.myhuaweicloud.com"]);
+    public static AF_NORTH_1 = new Region("af-north-1", ["https://check.af-north-1.myhuaweicloud.com"]);
     
 
     private static REGION_MAP: RegionMap = {
@@ -24,7 +29,12 @@ export class CodeArtsCheckRegion {
         "cn-east-3":CodeArtsCheckRegion.CN_EAST_3,
         "la-north-2":CodeArtsCheckRegion.LA_NORTH_2,
         "sa-brazil-1":CodeArtsCheckRegion.SA_BRAZIL_1,
-        "ap-southeast-3":CodeArtsCheckRegion.AP_SOUTHEAST_3
+        "la-south-2":CodeArtsCheckRegion.LA_SOUTH_2,
+        "ap-southeast-3":CodeArtsCheckRegion.AP_SOUTHEAST_3,
+        "tr-west-1":CodeArtsCheckRegion.TR_WEST_1,
+        "me-east-1":CodeArtsCheckRegion.ME_EAST_1,
+        "af-south-1":CodeArtsCheckRegion.AF_SOUTH_1,
+        "af-north-1":CodeArtsCheckRegion.AF_NORTH_1
     };
   
     public static valueOf(regionId: string) {

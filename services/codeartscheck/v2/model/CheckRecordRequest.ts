@@ -1,6 +1,7 @@
 
 
 export class CheckRecordRequest {
+    private 'X-Language'?: string;
     private 'project_id'?: string;
     private 'task_id'?: string;
     public offset?: number;
@@ -10,6 +11,16 @@ export class CheckRecordRequest {
     public constructor(projectId?: string, taskId?: string) { 
         this['project_id'] = projectId;
         this['task_id'] = taskId;
+    }
+    public withXLanguage(xLanguage: string): CheckRecordRequest {
+        this['X-Language'] = xLanguage;
+        return this;
+    }
+    public set xLanguage(xLanguage: string  | undefined) {
+        this['X-Language'] = xLanguage;
+    }
+    public get xLanguage(): string | undefined {
+        return this['X-Language'];
     }
     public withProjectId(projectId: string): CheckRecordRequest {
         this['project_id'] = projectId;

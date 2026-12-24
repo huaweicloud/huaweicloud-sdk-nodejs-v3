@@ -16,6 +16,7 @@ export class PrePaidServerExtendParam {
     private 'interruption_policy'?: PrePaidServerExtendParamInterruptionPolicyEnum | string;
     private 'CB_CSBS_BACKUP'?: string;
     private 'spot_duration_count'?: number;
+    private 'fee_install_mode'?: PrePaidServerExtendParamFeeInstallModeEnum | string;
     public constructor() { 
     }
     public withChargingMode(chargingMode: PrePaidServerExtendParamChargingModeEnum | string): PrePaidServerExtendParam {
@@ -114,6 +115,16 @@ export class PrePaidServerExtendParam {
     public get spotDurationCount(): number | undefined {
         return this['spot_duration_count'];
     }
+    public withFeeInstallMode(feeInstallMode: PrePaidServerExtendParamFeeInstallModeEnum | string): PrePaidServerExtendParam {
+        this['fee_install_mode'] = feeInstallMode;
+        return this;
+    }
+    public set feeInstallMode(feeInstallMode: PrePaidServerExtendParamFeeInstallModeEnum | string  | undefined) {
+        this['fee_install_mode'] = feeInstallMode;
+    }
+    public get feeInstallMode(): PrePaidServerExtendParamFeeInstallModeEnum | string | undefined {
+        return this['fee_install_mode'];
+    }
 }
 
 /**
@@ -154,4 +165,11 @@ export enum PrePaidServerExtendParamIsAutoPayEnum {
     */
 export enum PrePaidServerExtendParamInterruptionPolicyEnum {
     IMMEDIATE = 'immediate'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum PrePaidServerExtendParamFeeInstallModeEnum {
+    ZERO_PAY = 'zero_pay'
 }

@@ -154,6 +154,7 @@ export class CodeArtsCheckClient {
      * @param {string} taskId 任务ID
      * @param {string} rulesetId 规则集ID
      * @param {string} language 规则集语言
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -174,6 +175,7 @@ export class CodeArtsCheckClient {
      * @summary 历史扫描结果查询
      * @param {string} projectId 项目ID
      * @param {string} taskId 任务ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {number} [offset] 分页索引，偏移量
      * @param {number} [limit] 每页显示的数量,每页最多显示1000条
      * @param {string} [startTime] 过滤开始时间,根据任务检查开始时间过滤
@@ -200,6 +202,7 @@ export class CodeArtsCheckClient {
      * @param {string} taskId 任务ID
      * @param {string} rulesetId 规则集ID
      * @param {string} language 规则集语言
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {number} [offset] 分页索引，偏移量，非必填
      * @param {number} [limit] 每页显示的数量，非必填
      * @param {*} [options] Override http request option.
@@ -221,6 +224,7 @@ export class CodeArtsCheckClient {
      *
      * @summary 创建自定义规则集
      * @param {Ruleset} createRulesetRequestBody 创建规则集信息
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -241,6 +245,7 @@ export class CodeArtsCheckClient {
      * @summary 新建检查任务
      * @param {string} projectId 项目ID
      * @param {CreateTaskRequestV2} createTaskV2RequestBody 创建仓库的相关信息,check_type只支持source,language支持cpp,java,js,python,php,css,html,go,typescript,csharp
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -261,6 +266,7 @@ export class CodeArtsCheckClient {
      * @summary 删除自定义规则集
      * @param {string} projectId 项目ID
      * @param {string} rulesetId 规则集ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -280,6 +286,7 @@ export class CodeArtsCheckClient {
      *
      * @summary 删除检查任务
      * @param {string} taskId 检查任务ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -300,6 +307,7 @@ export class CodeArtsCheckClient {
      * @summary 根据语言查询规则集
      * @param {string} language **参数解释:** 规则集语言。 **约束限制:** 不涉及。 **取值范围:** 当前支持的语言有： - ARKTS - C# - CANGJIE - C++ - CSS - GO - HTML - JAVA - JAVASCRIPT - KOTLIN - LUA - PHP - PYTHON - RUST - SCALA - SHELL - SQL - TERRAFORM - TYPESCRIPT - AZURERESOURCEMANAGER - DOCKER - KUBERNETES **默认取值：** 不涉及。
      * @param {string} projectId **参数解释:** 项目的32位UUID，通过[[查询项目列表](https://support.huaweicloud.com/api-projectman/ListProjectsV4.html)](tag:hws)[[查询项目列表](https://support.huaweicloud.com/intl/zh-cn/api-projectman/ListProjectsV4.html)](tag:hws_hk)[查询项目列表](tag:hcs,hcs_sm,hcs_site,hcs_sitesm,fcs)接口获取。 **约束限制:** 不涉及。 **取值范围:** 32位UUID。 **默认取值:** 不涉及。
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {string} [search] **参数解释:** 搜索关键字。 **约束限制:** 不涉及。 **取值范围:** 不涉及。 **默认取值：** 不涉及。
      * @param {number} [pageSize] **参数解释:** 每页规则集数量。 **约束限制:** 不涉及。 **取值范围:** 1~1000 **默认取值:** 1000
      * @param {number} [page] **参数解释:** 规则集页数。 **约束限制:** 不涉及。 **取值范围:** 0-999 **默认取值:** 1
@@ -322,6 +330,7 @@ export class CodeArtsCheckClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 获取规则列表接口
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {string} [ruleLanguages] 规则对应的语言
      * @param {string} [ruleSeverity] 缺陷等级，0致命，1严重，2一般，3提示
      * @param {number} [offset] 分页索引，偏移量
@@ -345,6 +354,7 @@ export class CodeArtsCheckClient {
      *
      * @summary 查询规则集列表
      * @param {string} projectId 项目ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {string} [category] 规则集类别  \&#39;0只查询系统规则集，1只查询当前用户自定义规则集，2只查询其他用户自定义规则集，\&#39;0,1,2\&#39;或\&#39;\&#39;查所有\&#39;
      * @param {number} [offset] 分页索引，偏移量
      * @param {number} [limit] 每页显示的数量
@@ -369,6 +379,7 @@ export class CodeArtsCheckClient {
      * @param {string} projectId 项目ID
      * @param {string} taskId 任务ID
      * @param {ConfigTaskParameterBody} listTaskParameterRequestBody 任务配置检查参数相关信息
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -389,6 +400,7 @@ export class CodeArtsCheckClient {
      * @summary 查询任务的已选规则集列表
      * @param {string} projectId 项目ID
      * @param {string} taskId 任务ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -410,6 +422,7 @@ export class CodeArtsCheckClient {
      * @param {string} projectId 项目ID
      * @param {string} rulesetId 规则集ID
      * @param {string} types 规则状态  \&#39;1查询全部，2已启动，3未启用\&#39;
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {string} [languages] 规则语言
      * @param {string} [tags] 规则所属标签
      * @param {number} [offset] 分页索引，偏移量
@@ -433,6 +446,7 @@ export class CodeArtsCheckClient {
      *
      * @summary 执行检查任务
      * @param {string} taskId 任务ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {RunRequestV2} [runTaskV2RequestBody] 代码仓相关的信息，主要是用于CodeFever临时仓库使用，不填时直接使用创建任务时已经提供的信息
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -455,6 +469,7 @@ export class CodeArtsCheckClient {
      * @param {string} projectId 项目ID
      * @param {string} rulesetId 规则集ID
      * @param {string} language 规则集语言
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -474,6 +489,7 @@ export class CodeArtsCheckClient {
      *
      * @summary 查询任务执行状态
      * @param {string} taskId 任务ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -494,6 +510,7 @@ export class CodeArtsCheckClient {
      * @summary 查询cmertrics缺陷概要
      * @param {string} projectId 项目ID
      * @param {string} taskId 任务ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -513,6 +530,7 @@ export class CodeArtsCheckClient {
      *
      * @summary 查询缺陷详情
      * @param {string} taskId 任务ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {number} [offset] 分页索引，偏移量
      * @param {number} [limit] 每页显示的数量,每页最多显示100条
      * @param {string} [statusIds] 问题状态筛选
@@ -536,6 +554,7 @@ export class CodeArtsCheckClient {
      *
      * @summary 查询缺陷详情的统计
      * @param {string} taskId 任务ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -555,6 +574,7 @@ export class CodeArtsCheckClient {
      *
      * @summary 查询缺陷概要
      * @param {string} taskId 任务ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -574,6 +594,7 @@ export class CodeArtsCheckClient {
      *
      * @summary 根据任务ID查询检查任务
      * @param {string} taskId **参数解释：** 任务ID，即新建检查任务接口的返回值，每个代码检查任务及其下的分支任务、通过API创建的增量任务都有唯一的任务ID。即[[查询任务列表](https://support.huaweicloud.com/api-codecheck/ShowTasksList.html)](tag:hws)[[查询任务列表](https://support.huaweicloud.com/intl/zh-cn/api-codecheck/ShowTasksList.html)](tag:hws_hk)[查询任务列表](tag:hcs,hcs_sm)接口响应中的id字段。 **约束限制：** 不涉及。 **取值范围：** 长度为[1~32]个字符。 **默认取值：** 不涉及。
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {string} [mergeId] **参数解释：** 合并请求ID。 **约束限制：** 不涉及。 **取值范围：** 长度为[1~128]个字符。 **默认取值：** 不涉及。
      * @param {string} [jobId] **参数解释：** 执行记录ID，即每一次执行版本级或门禁级扫描的唯一ID。通过[[执行检查任务](https://support.huaweicloud.com/api-codecheck/RunTaskV2.html)](tag:hws)[[执行检查任务](https://support.huaweicloud.com/intl/zh-cn/api-codecheck/RunTaskV2.html)](tag:hws_hk)[执行检查任务](tag:hcs,hcs_sm,hcs_site,hcs_sitesm,fcs)接口的返回值可获取执行记录ID。 **约束限制：** 不涉及。 **取值范围：** 长度为[1~64]个字符。 **默认取值：** 不涉及。
      * @param {string} [operator] **参数解释：** 操作者。 **约束限制：** 不涉及。 **取值范围：** 长度为[1~128]个字符。 **默认取值：** 不涉及。
@@ -596,6 +617,7 @@ export class CodeArtsCheckClient {
      *
      * @summary 查询任务列表
      * @param {string} projectId 项目ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {number} [offset] 分页索引，偏移量
      * @param {number} [limit] 每页显示的数量,每页最多显示100条
      * @param {*} [options] Override http request option.
@@ -618,6 +640,7 @@ export class CodeArtsCheckClient {
      * @summary 获取任务的目录树
      * @param {string} projectId 项目id
      * @param {string} taskId 任务id
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {string} [currentPath] 目录或文件的路径
      * @param {number} [offset] 分页索引，偏移量
      * @param {number} [limit] 每页显示的数量,每页最多显示1000条
@@ -641,6 +664,7 @@ export class CodeArtsCheckClient {
      * @summary 查询任务的高级选项
      * @param {string} projectId 项目ID
      * @param {string} taskId 任务ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {number} [offset] 分页索引，偏移量，非必填
      * @param {number} [limit] 每页显示的数量，非必填
      * @param {*} [options] Override http request option.
@@ -663,6 +687,7 @@ export class CodeArtsCheckClient {
      * @summary 查询任务检查失败日志
      * @param {string} projectId 项目ID
      * @param {string} taskId 任务ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {string} [executeId] 任务单次的执行ID
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -682,6 +707,7 @@ export class CodeArtsCheckClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询任务列表
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {number} [page] **参数解释：** 分页页码。 **约束限制：** 分页页码≥1。 **取值范围:** 1-2147483647 **默认取值：**  不涉及。
      * @param {number} [pageSize] **参数解释：** 分页大小。 **约束限制：** 数字1-200之间。 **取值范围:** 1-200 **默认取值：** 不涉及。
      * @param {string} [search] **参数解释：** 需要搜索的任务名。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
@@ -718,6 +744,7 @@ export class CodeArtsCheckClient {
      * @summary 查询任务的已选规则集列表
      * @param {string} projectId 项目ID
      * @param {string} taskId 任务ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {number} [offset] 分页索引，偏移量
      * @param {number} [limit] 每页显示的数量,每页最多显示1000条
      * @param {*} [options] Override http request option.
@@ -739,6 +766,7 @@ export class CodeArtsCheckClient {
      *
      * @summary 终止检查任务
      * @param {string} taskId 任务ID
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -758,6 +786,7 @@ export class CodeArtsCheckClient {
      *
      * @summary 更新门禁配置
      * @param {UpdateCodeGateRequestBody} updateCodeGateRequestBody 任务门禁配置
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {string} [operator] **参数解释：** 操作者。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -779,6 +808,7 @@ export class CodeArtsCheckClient {
      * @summary 修改缺陷状态
      * @param {string} taskId 任务id
      * @param {UpdateDefectRequestBody} updateDefectStatusV2RequestBody 缺陷要变更到的状态
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -800,6 +830,7 @@ export class CodeArtsCheckClient {
      * @param {string} projectId 项目ID
      * @param {string} taskId 任务ID
      * @param {UpdateIgnorePathRequestBody} updateIgnorePathRequestBody 任务配置屏蔽目录的相关信息
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -820,6 +851,7 @@ export class CodeArtsCheckClient {
      * @summary 修改任务规则集
      * @param {string} taskId 任务ID
      * @param {Array<UpdateTaskRulesetItem>} updateTaskRulesetRequestBody 修改规则集信息
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -841,6 +873,7 @@ export class CodeArtsCheckClient {
      * @param {string} projectId 项目ID
      * @param {string} taskId 任务ID
      * @param {UpdateTaskSettingsRequestBody} updateTaskSettingsRequestBody 任务配置高级选项的相关信息
+     * @param {string} [xLanguage] **参数解释：** 语言，决定响应以哪种语言返回。 **约束限制：** 不涉及。 **取值范围：** - zh-cn：中文。 - en-us：英文。 **默认取值：** zh-cn。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -881,6 +914,8 @@ export const ParamCreater = function () {
             let rulesetId;
             
             let language;
+            
+            let xLanguage;
 
             if (checkParametersRequest !== null && checkParametersRequest !== undefined) {
                 if (checkParametersRequest instanceof CheckParametersRequest) {
@@ -888,11 +923,13 @@ export const ParamCreater = function () {
                     taskId = checkParametersRequest.taskId;
                     rulesetId = checkParametersRequest.rulesetId;
                     language = checkParametersRequest.language;
+                    xLanguage = checkParametersRequest.xLanguage;
                 } else {
                     projectId = checkParametersRequest['project_id'];
                     taskId = checkParametersRequest['task_id'];
                     rulesetId = checkParametersRequest['ruleset_id'];
                     language = checkParametersRequest['language'];
+                    xLanguage = checkParametersRequest['X-Language'];
                 }
             }
 
@@ -911,6 +948,9 @@ export const ParamCreater = function () {
             }
             if (language !== null && language !== undefined) {
                 localVarQueryParameter['language'] = language;
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.queryParams = localVarQueryParameter;
@@ -940,6 +980,8 @@ export const ParamCreater = function () {
             
             let taskId;
             
+            let xLanguage;
+            
             let offset;
             
             let limit;
@@ -952,6 +994,7 @@ export const ParamCreater = function () {
                 if (checkRecordRequest instanceof CheckRecordRequest) {
                     projectId = checkRecordRequest.projectId;
                     taskId = checkRecordRequest.taskId;
+                    xLanguage = checkRecordRequest.xLanguage;
                     offset = checkRecordRequest.offset;
                     limit = checkRecordRequest.limit;
                     startTime = checkRecordRequest.startTime;
@@ -959,6 +1002,7 @@ export const ParamCreater = function () {
                 } else {
                     projectId = checkRecordRequest['project_id'];
                     taskId = checkRecordRequest['task_id'];
+                    xLanguage = checkRecordRequest['X-Language'];
                     offset = checkRecordRequest['offset'];
                     limit = checkRecordRequest['limit'];
                     startTime = checkRecordRequest['start_time'];
@@ -984,6 +1028,9 @@ export const ParamCreater = function () {
             }
             if (endTime !== null && endTime !== undefined) {
                 localVarQueryParameter['end_time'] = endTime;
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.queryParams = localVarQueryParameter;
@@ -1017,6 +1064,8 @@ export const ParamCreater = function () {
             
             let language;
             
+            let xLanguage;
+            
             let offset;
             
             let limit;
@@ -1027,6 +1076,7 @@ export const ParamCreater = function () {
                     taskId = checkRulesetParametersRequest.taskId;
                     rulesetId = checkRulesetParametersRequest.rulesetId;
                     language = checkRulesetParametersRequest.language;
+                    xLanguage = checkRulesetParametersRequest.xLanguage;
                     offset = checkRulesetParametersRequest.offset;
                     limit = checkRulesetParametersRequest.limit;
                 } else {
@@ -1034,6 +1084,7 @@ export const ParamCreater = function () {
                     taskId = checkRulesetParametersRequest['task_id'];
                     rulesetId = checkRulesetParametersRequest['ruleset_id'];
                     language = checkRulesetParametersRequest['language'];
+                    xLanguage = checkRulesetParametersRequest['X-Language'];
                     offset = checkRulesetParametersRequest['offset'];
                     limit = checkRulesetParametersRequest['limit'];
                 }
@@ -1061,6 +1112,9 @@ export const ParamCreater = function () {
             if (limit !== null && limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
             }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
+            }
 
             options.queryParams = localVarQueryParameter;
             options.pathParams = { 'project_id': projectId,'task_id': taskId,'ruleset_id': rulesetId, };
@@ -1086,18 +1140,25 @@ export const ParamCreater = function () {
             const localVarHeaderParameter = {} as any;
 
             let body: any;
+            
+            let xLanguage;
 
             if (createRulesetRequest !== null && createRulesetRequest !== undefined) {
                 if (createRulesetRequest instanceof CreateRulesetRequest) {
                     body = createRulesetRequest.body
+                    xLanguage = createRulesetRequest.xLanguage;
                 } else {
                     body = createRulesetRequest['body'];
+                    xLanguage = createRulesetRequest['X-Language'];
                 }
             }
 
         
             if (body === null || body === undefined) {
                 throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
@@ -1126,14 +1187,18 @@ export const ParamCreater = function () {
             let body: any;
             
             let projectId;
+            
+            let xLanguage;
 
             if (createTaskRequest !== null && createTaskRequest !== undefined) {
                 if (createTaskRequest instanceof CreateTaskRequest) {
                     projectId = createTaskRequest.projectId;
                     body = createTaskRequest.body
+                    xLanguage = createTaskRequest.xLanguage;
                 } else {
                     projectId = createTaskRequest['project_id'];
                     body = createTaskRequest['body'];
+                    xLanguage = createTaskRequest['X-Language'];
                 }
             }
 
@@ -1143,6 +1208,9 @@ export const ParamCreater = function () {
             }
             if (body === null || body === undefined) {
                 throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
@@ -1172,14 +1240,18 @@ export const ParamCreater = function () {
             let projectId;
             
             let rulesetId;
+            
+            let xLanguage;
 
             if (deleteRulesetRequest !== null && deleteRulesetRequest !== undefined) {
                 if (deleteRulesetRequest instanceof DeleteRulesetRequest) {
                     projectId = deleteRulesetRequest.projectId;
                     rulesetId = deleteRulesetRequest.rulesetId;
+                    xLanguage = deleteRulesetRequest.xLanguage;
                 } else {
                     projectId = deleteRulesetRequest['project_id'];
                     rulesetId = deleteRulesetRequest['ruleset_id'];
+                    xLanguage = deleteRulesetRequest['X-Language'];
                 }
             }
 
@@ -1189,6 +1261,9 @@ export const ParamCreater = function () {
             }
             if (rulesetId === null || rulesetId === undefined) {
             throw new RequiredError('rulesetId','Required parameter rulesetId was null or undefined when calling deleteRuleset.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.pathParams = { 'project_id': projectId,'ruleset_id': rulesetId, };
@@ -1214,18 +1289,25 @@ export const ParamCreater = function () {
 
             
             let taskId;
+            
+            let xLanguage;
 
             if (deleteTaskRequest !== null && deleteTaskRequest !== undefined) {
                 if (deleteTaskRequest instanceof DeleteTaskRequest) {
                     taskId = deleteTaskRequest.taskId;
+                    xLanguage = deleteTaskRequest.xLanguage;
                 } else {
                     taskId = deleteTaskRequest['task_id'];
+                    xLanguage = deleteTaskRequest['X-Language'];
                 }
             }
 
         
             if (taskId === null || taskId === undefined) {
             throw new RequiredError('taskId','Required parameter taskId was null or undefined when calling deleteTask.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.pathParams = { 'task_id': taskId, };
@@ -1254,6 +1336,8 @@ export const ParamCreater = function () {
             
             let projectId;
             
+            let xLanguage;
+            
             let search;
             
             let pageSize;
@@ -1266,6 +1350,7 @@ export const ParamCreater = function () {
                 if (listCriterionSetsByLanguageRequest instanceof ListCriterionSetsByLanguageRequest) {
                     language = listCriterionSetsByLanguageRequest.language;
                     projectId = listCriterionSetsByLanguageRequest.projectId;
+                    xLanguage = listCriterionSetsByLanguageRequest.xLanguage;
                     search = listCriterionSetsByLanguageRequest.search;
                     pageSize = listCriterionSetsByLanguageRequest.pageSize;
                     page = listCriterionSetsByLanguageRequest.page;
@@ -1273,6 +1358,7 @@ export const ParamCreater = function () {
                 } else {
                     language = listCriterionSetsByLanguageRequest['language'];
                     projectId = listCriterionSetsByLanguageRequest['project_id'];
+                    xLanguage = listCriterionSetsByLanguageRequest['X-Language'];
                     search = listCriterionSetsByLanguageRequest['search'];
                     pageSize = listCriterionSetsByLanguageRequest['page_size'];
                     page = listCriterionSetsByLanguageRequest['page'];
@@ -1305,6 +1391,9 @@ export const ParamCreater = function () {
             if (isReliable !== null && isReliable !== undefined) {
                 localVarQueryParameter['is_reliable'] = isReliable;
             }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
+            }
 
             options.queryParams = localVarQueryParameter;
             options.headers = localVarHeaderParameter;
@@ -1328,6 +1417,8 @@ export const ParamCreater = function () {
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
             
+            let xLanguage;
+            
             let ruleLanguages;
             
             let ruleSeverity;
@@ -1338,11 +1429,13 @@ export const ParamCreater = function () {
 
             if (listRulesRequest !== null && listRulesRequest !== undefined) {
                 if (listRulesRequest instanceof ListRulesRequest) {
+                    xLanguage = listRulesRequest.xLanguage;
                     ruleLanguages = listRulesRequest.ruleLanguages;
                     ruleSeverity = listRulesRequest.ruleSeverity;
                     offset = listRulesRequest.offset;
                     limit = listRulesRequest.limit;
                 } else {
+                    xLanguage = listRulesRequest['X-Language'];
                     ruleLanguages = listRulesRequest['rule_languages'];
                     ruleSeverity = listRulesRequest['rule_severity'];
                     offset = listRulesRequest['offset'];
@@ -1362,6 +1455,9 @@ export const ParamCreater = function () {
             }
             if (limit !== null && limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.queryParams = localVarQueryParameter;
@@ -1388,6 +1484,8 @@ export const ParamCreater = function () {
             
             let projectId;
             
+            let xLanguage;
+            
             let category;
             
             let offset;
@@ -1397,11 +1495,13 @@ export const ParamCreater = function () {
             if (listRulesetsRequest !== null && listRulesetsRequest !== undefined) {
                 if (listRulesetsRequest instanceof ListRulesetsRequest) {
                     projectId = listRulesetsRequest.projectId;
+                    xLanguage = listRulesetsRequest.xLanguage;
                     category = listRulesetsRequest.category;
                     offset = listRulesetsRequest.offset;
                     limit = listRulesetsRequest.limit;
                 } else {
                     projectId = listRulesetsRequest['project_id'];
+                    xLanguage = listRulesetsRequest['X-Language'];
                     category = listRulesetsRequest['category'];
                     offset = listRulesetsRequest['offset'];
                     limit = listRulesetsRequest['limit'];
@@ -1420,6 +1520,9 @@ export const ParamCreater = function () {
             }
             if (limit !== null && limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.queryParams = localVarQueryParameter;
@@ -1450,16 +1553,20 @@ export const ParamCreater = function () {
             let projectId;
             
             let taskId;
+            
+            let xLanguage;
 
             if (listTaskParameterRequest !== null && listTaskParameterRequest !== undefined) {
                 if (listTaskParameterRequest instanceof ListTaskParameterRequest) {
                     projectId = listTaskParameterRequest.projectId;
                     taskId = listTaskParameterRequest.taskId;
                     body = listTaskParameterRequest.body
+                    xLanguage = listTaskParameterRequest.xLanguage;
                 } else {
                     projectId = listTaskParameterRequest['project_id'];
                     taskId = listTaskParameterRequest['task_id'];
                     body = listTaskParameterRequest['body'];
+                    xLanguage = listTaskParameterRequest['X-Language'];
                 }
             }
 
@@ -1472,6 +1579,9 @@ export const ParamCreater = function () {
             }
             if (body === null || body === undefined) {
                 throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
@@ -1501,14 +1611,18 @@ export const ParamCreater = function () {
             let projectId;
             
             let taskId;
+            
+            let xLanguage;
 
             if (listTaskRulesetRequest !== null && listTaskRulesetRequest !== undefined) {
                 if (listTaskRulesetRequest instanceof ListTaskRulesetRequest) {
                     projectId = listTaskRulesetRequest.projectId;
                     taskId = listTaskRulesetRequest.taskId;
+                    xLanguage = listTaskRulesetRequest.xLanguage;
                 } else {
                     projectId = listTaskRulesetRequest['project_id'];
                     taskId = listTaskRulesetRequest['task_id'];
+                    xLanguage = listTaskRulesetRequest['X-Language'];
                 }
             }
 
@@ -1518,6 +1632,9 @@ export const ParamCreater = function () {
             }
             if (taskId === null || taskId === undefined) {
             throw new RequiredError('taskId','Required parameter taskId was null or undefined when calling listTaskRuleset.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.pathParams = { 'project_id': projectId,'task_id': taskId, };
@@ -1548,6 +1665,8 @@ export const ParamCreater = function () {
             
             let types;
             
+            let xLanguage;
+            
             let languages;
             
             let tags;
@@ -1561,6 +1680,7 @@ export const ParamCreater = function () {
                     projectId = listTemplateRulesRequest.projectId;
                     rulesetId = listTemplateRulesRequest.rulesetId;
                     types = listTemplateRulesRequest.types;
+                    xLanguage = listTemplateRulesRequest.xLanguage;
                     languages = listTemplateRulesRequest.languages;
                     tags = listTemplateRulesRequest.tags;
                     offset = listTemplateRulesRequest.offset;
@@ -1569,6 +1689,7 @@ export const ParamCreater = function () {
                     projectId = listTemplateRulesRequest['project_id'];
                     rulesetId = listTemplateRulesRequest['ruleset_id'];
                     types = listTemplateRulesRequest['types'];
+                    xLanguage = listTemplateRulesRequest['X-Language'];
                     languages = listTemplateRulesRequest['languages'];
                     tags = listTemplateRulesRequest['tags'];
                     offset = listTemplateRulesRequest['offset'];
@@ -1601,6 +1722,9 @@ export const ParamCreater = function () {
             if (limit !== null && limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
             }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
+            }
 
             options.queryParams = localVarQueryParameter;
             options.pathParams = { 'project_id': projectId,'ruleset_id': rulesetId, };
@@ -1628,13 +1752,17 @@ export const ParamCreater = function () {
             let body: any;
             
             let taskId;
+            
+            let xLanguage;
 
             if (runTaskRequest !== null && runTaskRequest !== undefined) {
                 if (runTaskRequest instanceof RunTaskRequest) {
                     taskId = runTaskRequest.taskId;
+                    xLanguage = runTaskRequest.xLanguage;
                     body = runTaskRequest.body
                 } else {
                     taskId = runTaskRequest['task_id'];
+                    xLanguage = runTaskRequest['X-Language'];
                     body = runTaskRequest['body'];
                 }
             }
@@ -1642,6 +1770,9 @@ export const ParamCreater = function () {
         
             if (taskId === null || taskId === undefined) {
             throw new RequiredError('taskId','Required parameter taskId was null or undefined when calling runTask.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
@@ -1673,16 +1804,20 @@ export const ParamCreater = function () {
             let rulesetId;
             
             let language;
+            
+            let xLanguage;
 
             if (setDefaulTemplateRequest !== null && setDefaulTemplateRequest !== undefined) {
                 if (setDefaulTemplateRequest instanceof SetDefaulTemplateRequest) {
                     projectId = setDefaulTemplateRequest.projectId;
                     rulesetId = setDefaulTemplateRequest.rulesetId;
                     language = setDefaulTemplateRequest.language;
+                    xLanguage = setDefaulTemplateRequest.xLanguage;
                 } else {
                     projectId = setDefaulTemplateRequest['project_id'];
                     rulesetId = setDefaulTemplateRequest['ruleset_id'];
                     language = setDefaulTemplateRequest['language'];
+                    xLanguage = setDefaulTemplateRequest['X-Language'];
                 }
             }
 
@@ -1695,6 +1830,9 @@ export const ParamCreater = function () {
             }
             if (language === null || language === undefined) {
             throw new RequiredError('language','Required parameter language was null or undefined when calling setDefaulTemplate.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.pathParams = { 'project_id': projectId,'ruleset_id': rulesetId,'language': language, };
@@ -1720,18 +1858,25 @@ export const ParamCreater = function () {
 
             
             let taskId;
+            
+            let xLanguage;
 
             if (showProgressDetailRequest !== null && showProgressDetailRequest !== undefined) {
                 if (showProgressDetailRequest instanceof ShowProgressDetailRequest) {
                     taskId = showProgressDetailRequest.taskId;
+                    xLanguage = showProgressDetailRequest.xLanguage;
                 } else {
                     taskId = showProgressDetailRequest['task_id'];
+                    xLanguage = showProgressDetailRequest['X-Language'];
                 }
             }
 
         
             if (taskId === null || taskId === undefined) {
             throw new RequiredError('taskId','Required parameter taskId was null or undefined when calling showProgressDetail.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.pathParams = { 'task_id': taskId, };
@@ -1759,14 +1904,18 @@ export const ParamCreater = function () {
             let projectId;
             
             let taskId;
+            
+            let xLanguage;
 
             if (showTaskCmetricsRequest !== null && showTaskCmetricsRequest !== undefined) {
                 if (showTaskCmetricsRequest instanceof ShowTaskCmetricsRequest) {
                     projectId = showTaskCmetricsRequest.projectId;
                     taskId = showTaskCmetricsRequest.taskId;
+                    xLanguage = showTaskCmetricsRequest.xLanguage;
                 } else {
                     projectId = showTaskCmetricsRequest['project_id'];
                     taskId = showTaskCmetricsRequest['task_id'];
+                    xLanguage = showTaskCmetricsRequest['X-Language'];
                 }
             }
 
@@ -1776,6 +1925,9 @@ export const ParamCreater = function () {
             }
             if (taskId === null || taskId === undefined) {
             throw new RequiredError('taskId','Required parameter taskId was null or undefined when calling showTaskCmetrics.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.pathParams = { 'project_id': projectId,'task_id': taskId, };
@@ -1802,6 +1954,8 @@ export const ParamCreater = function () {
             
             let taskId;
             
+            let xLanguage;
+            
             let offset;
             
             let limit;
@@ -1813,12 +1967,14 @@ export const ParamCreater = function () {
             if (showTaskDefectsRequest !== null && showTaskDefectsRequest !== undefined) {
                 if (showTaskDefectsRequest instanceof ShowTaskDefectsRequest) {
                     taskId = showTaskDefectsRequest.taskId;
+                    xLanguage = showTaskDefectsRequest.xLanguage;
                     offset = showTaskDefectsRequest.offset;
                     limit = showTaskDefectsRequest.limit;
                     statusIds = showTaskDefectsRequest.statusIds;
                     severity = showTaskDefectsRequest.severity;
                 } else {
                     taskId = showTaskDefectsRequest['task_id'];
+                    xLanguage = showTaskDefectsRequest['X-Language'];
                     offset = showTaskDefectsRequest['offset'];
                     limit = showTaskDefectsRequest['limit'];
                     statusIds = showTaskDefectsRequest['status_ids'];
@@ -1841,6 +1997,9 @@ export const ParamCreater = function () {
             }
             if (severity !== null && severity !== undefined) {
                 localVarQueryParameter['severity'] = severity;
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.queryParams = localVarQueryParameter;
@@ -1867,18 +2026,25 @@ export const ParamCreater = function () {
 
             
             let taskId;
+            
+            let xLanguage;
 
             if (showTaskDefectsStatisticRequest !== null && showTaskDefectsStatisticRequest !== undefined) {
                 if (showTaskDefectsStatisticRequest instanceof ShowTaskDefectsStatisticRequest) {
                     taskId = showTaskDefectsStatisticRequest.taskId;
+                    xLanguage = showTaskDefectsStatisticRequest.xLanguage;
                 } else {
                     taskId = showTaskDefectsStatisticRequest['task_id'];
+                    xLanguage = showTaskDefectsStatisticRequest['X-Language'];
                 }
             }
 
         
             if (taskId === null || taskId === undefined) {
             throw new RequiredError('taskId','Required parameter taskId was null or undefined when calling showTaskDefectsStatistic.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.pathParams = { 'task_id': taskId, };
@@ -1904,18 +2070,25 @@ export const ParamCreater = function () {
 
             
             let taskId;
+            
+            let xLanguage;
 
             if (showTaskDetailRequest !== null && showTaskDetailRequest !== undefined) {
                 if (showTaskDetailRequest instanceof ShowTaskDetailRequest) {
                     taskId = showTaskDetailRequest.taskId;
+                    xLanguage = showTaskDetailRequest.xLanguage;
                 } else {
                     taskId = showTaskDetailRequest['task_id'];
+                    xLanguage = showTaskDetailRequest['X-Language'];
                 }
             }
 
         
             if (taskId === null || taskId === undefined) {
             throw new RequiredError('taskId','Required parameter taskId was null or undefined when calling showTaskDetail.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.pathParams = { 'task_id': taskId, };
@@ -1942,6 +2115,8 @@ export const ParamCreater = function () {
             
             let taskId;
             
+            let xLanguage;
+            
             let mergeId;
             
             let jobId;
@@ -1951,11 +2126,13 @@ export const ParamCreater = function () {
             if (showTaskInfoByIdRequest !== null && showTaskInfoByIdRequest !== undefined) {
                 if (showTaskInfoByIdRequest instanceof ShowTaskInfoByIdRequest) {
                     taskId = showTaskInfoByIdRequest.taskId;
+                    xLanguage = showTaskInfoByIdRequest.xLanguage;
                     mergeId = showTaskInfoByIdRequest.mergeId;
                     jobId = showTaskInfoByIdRequest.jobId;
                     operator = showTaskInfoByIdRequest.operator;
                 } else {
                     taskId = showTaskInfoByIdRequest['task_id'];
+                    xLanguage = showTaskInfoByIdRequest['X-Language'];
                     mergeId = showTaskInfoByIdRequest['merge_id'];
                     jobId = showTaskInfoByIdRequest['job_id'];
                     operator = showTaskInfoByIdRequest['operator'];
@@ -1971,6 +2148,9 @@ export const ParamCreater = function () {
             }
             if (jobId !== null && jobId !== undefined) {
                 localVarQueryParameter['job_id'] = jobId;
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
             if (operator !== undefined && operator !== null) {
                 localVarHeaderParameter['operator'] = String(operator);
@@ -2001,6 +2181,8 @@ export const ParamCreater = function () {
             
             let projectId;
             
+            let xLanguage;
+            
             let offset;
             
             let limit;
@@ -2008,10 +2190,12 @@ export const ParamCreater = function () {
             if (showTaskListByProjectIdRequest !== null && showTaskListByProjectIdRequest !== undefined) {
                 if (showTaskListByProjectIdRequest instanceof ShowTaskListByProjectIdRequest) {
                     projectId = showTaskListByProjectIdRequest.projectId;
+                    xLanguage = showTaskListByProjectIdRequest.xLanguage;
                     offset = showTaskListByProjectIdRequest.offset;
                     limit = showTaskListByProjectIdRequest.limit;
                 } else {
                     projectId = showTaskListByProjectIdRequest['project_id'];
+                    xLanguage = showTaskListByProjectIdRequest['X-Language'];
                     offset = showTaskListByProjectIdRequest['offset'];
                     limit = showTaskListByProjectIdRequest['limit'];
                 }
@@ -2026,6 +2210,9 @@ export const ParamCreater = function () {
             }
             if (limit !== null && limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.queryParams = localVarQueryParameter;
@@ -2055,6 +2242,8 @@ export const ParamCreater = function () {
             
             let taskId;
             
+            let xLanguage;
+            
             let currentPath;
             
             let offset;
@@ -2065,12 +2254,14 @@ export const ParamCreater = function () {
                 if (showTaskPathTreeRequest instanceof ShowTaskPathTreeRequest) {
                     projectId = showTaskPathTreeRequest.projectId;
                     taskId = showTaskPathTreeRequest.taskId;
+                    xLanguage = showTaskPathTreeRequest.xLanguage;
                     currentPath = showTaskPathTreeRequest.currentPath;
                     offset = showTaskPathTreeRequest.offset;
                     limit = showTaskPathTreeRequest.limit;
                 } else {
                     projectId = showTaskPathTreeRequest['project_id'];
                     taskId = showTaskPathTreeRequest['task_id'];
+                    xLanguage = showTaskPathTreeRequest['X-Language'];
                     currentPath = showTaskPathTreeRequest['current_path'];
                     offset = showTaskPathTreeRequest['offset'];
                     limit = showTaskPathTreeRequest['limit'];
@@ -2092,6 +2283,9 @@ export const ParamCreater = function () {
             }
             if (limit !== null && limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.queryParams = localVarQueryParameter;
@@ -2121,6 +2315,8 @@ export const ParamCreater = function () {
             
             let taskId;
             
+            let xLanguage;
+            
             let offset;
             
             let limit;
@@ -2129,11 +2325,13 @@ export const ParamCreater = function () {
                 if (showTaskSettingsRequest instanceof ShowTaskSettingsRequest) {
                     projectId = showTaskSettingsRequest.projectId;
                     taskId = showTaskSettingsRequest.taskId;
+                    xLanguage = showTaskSettingsRequest.xLanguage;
                     offset = showTaskSettingsRequest.offset;
                     limit = showTaskSettingsRequest.limit;
                 } else {
                     projectId = showTaskSettingsRequest['project_id'];
                     taskId = showTaskSettingsRequest['task_id'];
+                    xLanguage = showTaskSettingsRequest['X-Language'];
                     offset = showTaskSettingsRequest['offset'];
                     limit = showTaskSettingsRequest['limit'];
                 }
@@ -2151,6 +2349,9 @@ export const ParamCreater = function () {
             }
             if (limit !== null && limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.queryParams = localVarQueryParameter;
@@ -2180,16 +2381,20 @@ export const ParamCreater = function () {
             
             let taskId;
             
+            let xLanguage;
+            
             let executeId;
 
             if (showTasklogRequest !== null && showTasklogRequest !== undefined) {
                 if (showTasklogRequest instanceof ShowTasklogRequest) {
                     projectId = showTasklogRequest.projectId;
                     taskId = showTasklogRequest.taskId;
+                    xLanguage = showTasklogRequest.xLanguage;
                     executeId = showTasklogRequest.executeId;
                 } else {
                     projectId = showTasklogRequest['project_id'];
                     taskId = showTasklogRequest['task_id'];
+                    xLanguage = showTasklogRequest['X-Language'];
                     executeId = showTasklogRequest['execute_id'];
                 }
             }
@@ -2203,6 +2408,9 @@ export const ParamCreater = function () {
             }
             if (executeId !== null && executeId !== undefined) {
                 localVarQueryParameter['execute_id'] = executeId;
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.queryParams = localVarQueryParameter;
@@ -2227,6 +2435,8 @@ export const ParamCreater = function () {
             };
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+            
+            let xLanguage;
             
             let page;
             
@@ -2262,6 +2472,7 @@ export const ParamCreater = function () {
 
             if (showTasksListRequest !== null && showTasksListRequest !== undefined) {
                 if (showTasksListRequest instanceof ShowTasksListRequest) {
+                    xLanguage = showTasksListRequest.xLanguage;
                     page = showTasksListRequest.page;
                     pageSize = showTasksListRequest.pageSize;
                     search = showTasksListRequest.search;
@@ -2279,6 +2490,7 @@ export const ParamCreater = function () {
                     branch = showTasksListRequest.branch;
                     repoUrlFullMatch = showTasksListRequest.repoUrlFullMatch;
                 } else {
+                    xLanguage = showTasksListRequest['X-Language'];
                     page = showTasksListRequest['page'];
                     pageSize = showTasksListRequest['page_size'];
                     search = showTasksListRequest['search'];
@@ -2344,6 +2556,9 @@ export const ParamCreater = function () {
             if (repoUrlFullMatch !== null && repoUrlFullMatch !== undefined) {
                 localVarQueryParameter['repo_url_full_match'] = repoUrlFullMatch;
             }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
+            }
             if (operator !== undefined && operator !== null) {
                 localVarHeaderParameter['operator'] = String(operator);
             }
@@ -2374,6 +2589,8 @@ export const ParamCreater = function () {
             
             let taskId;
             
+            let xLanguage;
+            
             let offset;
             
             let limit;
@@ -2382,11 +2599,13 @@ export const ParamCreater = function () {
                 if (showTasksRulesetsRequest instanceof ShowTasksRulesetsRequest) {
                     projectId = showTasksRulesetsRequest.projectId;
                     taskId = showTasksRulesetsRequest.taskId;
+                    xLanguage = showTasksRulesetsRequest.xLanguage;
                     offset = showTasksRulesetsRequest.offset;
                     limit = showTasksRulesetsRequest.limit;
                 } else {
                     projectId = showTasksRulesetsRequest['project_id'];
                     taskId = showTasksRulesetsRequest['task_id'];
+                    xLanguage = showTasksRulesetsRequest['X-Language'];
                     offset = showTasksRulesetsRequest['offset'];
                     limit = showTasksRulesetsRequest['limit'];
                 }
@@ -2404,6 +2623,9 @@ export const ParamCreater = function () {
             }
             if (limit !== null && limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.queryParams = localVarQueryParameter;
@@ -2430,18 +2652,25 @@ export const ParamCreater = function () {
 
             
             let taskId;
+            
+            let xLanguage;
 
             if (stopTaskByIdRequest !== null && stopTaskByIdRequest !== undefined) {
                 if (stopTaskByIdRequest instanceof StopTaskByIdRequest) {
                     taskId = stopTaskByIdRequest.taskId;
+                    xLanguage = stopTaskByIdRequest.xLanguage;
                 } else {
                     taskId = stopTaskByIdRequest['task_id'];
+                    xLanguage = stopTaskByIdRequest['X-Language'];
                 }
             }
 
         
             if (taskId === null || taskId === undefined) {
             throw new RequiredError('taskId','Required parameter taskId was null or undefined when calling stopTaskById.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
 
             options.pathParams = { 'task_id': taskId, };
@@ -2468,14 +2697,18 @@ export const ParamCreater = function () {
 
             let body: any;
             
+            let xLanguage;
+            
             let operator;
 
             if (updateCodeGateRequest !== null && updateCodeGateRequest !== undefined) {
                 if (updateCodeGateRequest instanceof UpdateCodeGateRequest) {
                     body = updateCodeGateRequest.body
+                    xLanguage = updateCodeGateRequest.xLanguage;
                     operator = updateCodeGateRequest.operator;
                 } else {
                     body = updateCodeGateRequest['body'];
+                    xLanguage = updateCodeGateRequest['X-Language'];
                     operator = updateCodeGateRequest['operator'];
                 }
             }
@@ -2483,6 +2716,9 @@ export const ParamCreater = function () {
         
             if (body === null || body === undefined) {
                 throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
             if (operator !== undefined && operator !== null) {
                 localVarHeaderParameter['operator'] = String(operator);
@@ -2514,14 +2750,18 @@ export const ParamCreater = function () {
             let body: any;
             
             let taskId;
+            
+            let xLanguage;
 
             if (updateDefectStatusRequest !== null && updateDefectStatusRequest !== undefined) {
                 if (updateDefectStatusRequest instanceof UpdateDefectStatusRequest) {
                     taskId = updateDefectStatusRequest.taskId;
                     body = updateDefectStatusRequest.body
+                    xLanguage = updateDefectStatusRequest.xLanguage;
                 } else {
                     taskId = updateDefectStatusRequest['task_id'];
                     body = updateDefectStatusRequest['body'];
+                    xLanguage = updateDefectStatusRequest['X-Language'];
                 }
             }
 
@@ -2531,6 +2771,9 @@ export const ParamCreater = function () {
             }
             if (body === null || body === undefined) {
                 throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
@@ -2562,16 +2805,20 @@ export const ParamCreater = function () {
             let projectId;
             
             let taskId;
+            
+            let xLanguage;
 
             if (updateIgnorePathRequest !== null && updateIgnorePathRequest !== undefined) {
                 if (updateIgnorePathRequest instanceof UpdateIgnorePathRequest) {
                     projectId = updateIgnorePathRequest.projectId;
                     taskId = updateIgnorePathRequest.taskId;
                     body = updateIgnorePathRequest.body
+                    xLanguage = updateIgnorePathRequest.xLanguage;
                 } else {
                     projectId = updateIgnorePathRequest['project_id'];
                     taskId = updateIgnorePathRequest['task_id'];
                     body = updateIgnorePathRequest['body'];
+                    xLanguage = updateIgnorePathRequest['X-Language'];
                 }
             }
 
@@ -2584,6 +2831,9 @@ export const ParamCreater = function () {
             }
             if (body === null || body === undefined) {
                 throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
@@ -2613,14 +2863,18 @@ export const ParamCreater = function () {
             let body: any;
             
             let taskId;
+            
+            let xLanguage;
 
             if (updateTaskRulesetRequest !== null && updateTaskRulesetRequest !== undefined) {
                 if (updateTaskRulesetRequest instanceof UpdateTaskRulesetRequest) {
                     taskId = updateTaskRulesetRequest.taskId;
                     body = updateTaskRulesetRequest.body
+                    xLanguage = updateTaskRulesetRequest.xLanguage;
                 } else {
                     taskId = updateTaskRulesetRequest['task_id'];
                     body = updateTaskRulesetRequest['body'];
+                    xLanguage = updateTaskRulesetRequest['X-Language'];
                 }
             }
 
@@ -2630,6 +2884,9 @@ export const ParamCreater = function () {
             }
             if (body === null || body === undefined) {
                 throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
@@ -2661,16 +2918,20 @@ export const ParamCreater = function () {
             let projectId;
             
             let taskId;
+            
+            let xLanguage;
 
             if (updateTaskSettingsRequest !== null && updateTaskSettingsRequest !== undefined) {
                 if (updateTaskSettingsRequest instanceof UpdateTaskSettingsRequest) {
                     projectId = updateTaskSettingsRequest.projectId;
                     taskId = updateTaskSettingsRequest.taskId;
                     body = updateTaskSettingsRequest.body
+                    xLanguage = updateTaskSettingsRequest.xLanguage;
                 } else {
                     projectId = updateTaskSettingsRequest['project_id'];
                     taskId = updateTaskSettingsRequest['task_id'];
                     body = updateTaskSettingsRequest['body'];
+                    xLanguage = updateTaskSettingsRequest['X-Language'];
                 }
             }
 
@@ -2683,6 +2944,9 @@ export const ParamCreater = function () {
             }
             if (body === null || body === undefined) {
                 throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            if (xLanguage !== undefined && xLanguage !== null) {
+                localVarHeaderParameter['X-Language'] = String(xLanguage);
             }
             localVarHeaderParameter['Content-Type'] = 'application/json';
 

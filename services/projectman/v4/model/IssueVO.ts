@@ -63,7 +63,7 @@ export class IssueVO {
     public category?: string;
     private 'collaborative_status'?: Array<string>;
     public project?: DomainVO;
-    private 'child_issues'?: { [key: string]: IssueVO; };
+    private 'child_issues'?: Array<IssueVO>;
     private 'activate_times'?: string;
     public baseline?: OptionVO;
     private 'business_domain'?: OptionVO;
@@ -565,14 +565,14 @@ export class IssueVO {
         this['project'] = project;
         return this;
     }
-    public withChildIssues(childIssues: { [key: string]: IssueVO; }): IssueVO {
+    public withChildIssues(childIssues: Array<IssueVO>): IssueVO {
         this['child_issues'] = childIssues;
         return this;
     }
-    public set childIssues(childIssues: { [key: string]: IssueVO; }  | undefined) {
+    public set childIssues(childIssues: Array<IssueVO>  | undefined) {
         this['child_issues'] = childIssues;
     }
-    public get childIssues(): { [key: string]: IssueVO; } | undefined {
+    public get childIssues(): Array<IssueVO> | undefined {
         return this['child_issues'];
     }
     public withActivateTimes(activateTimes: string): IssueVO {

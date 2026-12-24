@@ -2,6 +2,7 @@ import { Authentication } from './Authentication';
 import { CertificateAuthority } from './CertificateAuthority';
 import { ClusterExtendParam } from './ClusterExtendParam';
 import { ClusterOps } from './ClusterOps';
+import { ClusterSpecOidcProvider } from './ClusterSpecOidcProvider';
 import { ContainerNetwork } from './ContainerNetwork';
 import { EncryptionConfig } from './EncryptionConfig';
 import { EniNetwork } from './EniNetwork';
@@ -44,6 +45,7 @@ export class ClusterSpec {
     public deletionProtection?: boolean;
     public configurationsOverride?: Array<PackageConfiguration>;
     public clusterOps?: ClusterOps;
+    public oidcProvider?: ClusterSpecOidcProvider;
     public encryptionConfig?: EncryptionConfig;
     public certificateAuthority?: CertificateAuthority;
     public secretConfig?: SecretConfig;
@@ -165,6 +167,10 @@ export class ClusterSpec {
     }
     public withClusterOps(clusterOps: ClusterOps): ClusterSpec {
         this['clusterOps'] = clusterOps;
+        return this;
+    }
+    public withOidcProvider(oidcProvider: ClusterSpecOidcProvider): ClusterSpec {
+        this['oidcProvider'] = oidcProvider;
         return this;
     }
     public withEncryptionConfig(encryptionConfig: EncryptionConfig): ClusterSpec {

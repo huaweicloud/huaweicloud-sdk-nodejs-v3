@@ -1,8 +1,10 @@
+import { UpgradeEndpointServiceRequestBody } from './UpgradeEndpointServiceRequestBody';
 
 
 export class UpgradeEndpointServiceRequest {
     private 'Content-Type'?: string;
     private 'vpc_endpoint_service_id'?: string;
+    public body?: UpgradeEndpointServiceRequestBody;
     public constructor(vpcEndpointServiceId?: string) { 
         this['vpc_endpoint_service_id'] = vpcEndpointServiceId;
     }
@@ -25,5 +27,9 @@ export class UpgradeEndpointServiceRequest {
     }
     public get vpcEndpointServiceId(): string | undefined {
         return this['vpc_endpoint_service_id'];
+    }
+    public withBody(body: UpgradeEndpointServiceRequestBody): UpgradeEndpointServiceRequest {
+        this['body'] = body;
+        return this;
     }
 }

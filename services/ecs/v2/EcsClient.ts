@@ -69,6 +69,8 @@ import { BatchUpdateServersNameRequest } from './model/BatchUpdateServersNameReq
 import { BatchUpdateServersNameRequestBody } from './model/BatchUpdateServersNameRequestBody';
 import { BatchUpdateServersNameResponse } from './model/BatchUpdateServersNameResponse';
 import { BlockDeviceAttachableQuantity } from './model/BlockDeviceAttachableQuantity';
+import { CancelScheduledEventRequest } from './model/CancelScheduledEventRequest';
+import { CancelScheduledEventResponse } from './model/CancelScheduledEventResponse';
 import { CapacityReservationSpecification } from './model/CapacityReservationSpecification';
 import { ChangeServerChargeModePrepaidOption } from './model/ChangeServerChargeModePrepaidOption';
 import { ChangeServerChargeModeRequest } from './model/ChangeServerChargeModeRequest';
@@ -97,9 +99,15 @@ import { CpuOptions } from './model/CpuOptions';
 import { CreateLaunchTemplateRequest } from './model/CreateLaunchTemplateRequest';
 import { CreateLaunchTemplateRequestBody } from './model/CreateLaunchTemplateRequestBody';
 import { CreateLaunchTemplateResponse } from './model/CreateLaunchTemplateResponse';
+import { CreateLaunchTemplateVersionRequest } from './model/CreateLaunchTemplateVersionRequest';
+import { CreateLaunchTemplateVersionRequestBody } from './model/CreateLaunchTemplateVersionRequestBody';
+import { CreateLaunchTemplateVersionRequestBodyLaunchTemplateVersion } from './model/CreateLaunchTemplateVersionRequestBodyLaunchTemplateVersion';
+import { CreateLaunchTemplateVersionResponse } from './model/CreateLaunchTemplateVersionResponse';
 import { CreatePostPaidServersRequest } from './model/CreatePostPaidServersRequest';
 import { CreatePostPaidServersRequestBody } from './model/CreatePostPaidServersRequestBody';
 import { CreatePostPaidServersResponse } from './model/CreatePostPaidServersResponse';
+import { CreateScheduledEventRequest } from './model/CreateScheduledEventRequest';
+import { CreateScheduledEventResponse } from './model/CreateScheduledEventResponse';
 import { CreateServerGroupOption } from './model/CreateServerGroupOption';
 import { CreateServerGroupRequest } from './model/CreateServerGroupRequest';
 import { CreateServerGroupRequestBody } from './model/CreateServerGroupRequestBody';
@@ -109,6 +117,8 @@ import { CreateServerNicAllowedAddressPairs } from './model/CreateServerNicAllow
 import { CreateServersRequest } from './model/CreateServersRequest';
 import { CreateServersRequestBody } from './model/CreateServersRequestBody';
 import { CreateServersResponse } from './model/CreateServersResponse';
+import { DeleteLaunchTemplateVersionsRequest } from './model/DeleteLaunchTemplateVersionsRequest';
+import { DeleteLaunchTemplateVersionsResponse } from './model/DeleteLaunchTemplateVersionsResponse';
 import { DeleteLaunchTemplatesRequest } from './model/DeleteLaunchTemplatesRequest';
 import { DeleteLaunchTemplatesResponse } from './model/DeleteLaunchTemplatesResponse';
 import { DeleteRecycleBinServerRequest } from './model/DeleteRecycleBinServerRequest';
@@ -132,6 +142,8 @@ import { DisassociateServerVirtualIpRequest } from './model/DisassociateServerVi
 import { DisassociateServerVirtualIpRequestBody } from './model/DisassociateServerVirtualIpRequestBody';
 import { DisassociateServerVirtualIpResponse } from './model/DisassociateServerVirtualIpResponse';
 import { EnclaveOptions } from './model/EnclaveOptions';
+import { Event } from './model/Event';
+import { EventExecuteOptions } from './model/EventExecuteOptions';
 import { EventResponse } from './model/EventResponse';
 import { EventResponseExecuteOptions } from './model/EventResponseExecuteOptions';
 import { EventResponseSource } from './model/EventResponseSource';
@@ -429,6 +441,9 @@ import { TemplateSpotOptions } from './model/TemplateSpotOptions';
 import { TemplateTag } from './model/TemplateTag';
 import { TemplateTagOptions } from './model/TemplateTagOptions';
 import { TemplateVersion } from './model/TemplateVersion';
+import { UpdateLaunchTemplateDefaultVersionRequest } from './model/UpdateLaunchTemplateDefaultVersionRequest';
+import { UpdateLaunchTemplateDefaultVersionRequestBody } from './model/UpdateLaunchTemplateDefaultVersionRequestBody';
+import { UpdateLaunchTemplateDefaultVersionResponse } from './model/UpdateLaunchTemplateDefaultVersionResponse';
 import { UpdateMetadataOptionsRequest } from './model/UpdateMetadataOptionsRequest';
 import { UpdateMetadataOptionsResponse } from './model/UpdateMetadataOptionsResponse';
 import { UpdateNicInfoRequestBody } from './model/UpdateNicInfoRequestBody';
@@ -848,6 +863,24 @@ export class EcsClient {
     }
 
     /**
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 取消计划事件操作
+     * @param {string} id resource id
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public cancelScheduledEvent(cancelScheduledEventRequest?: CancelScheduledEventRequest): Promise<CancelScheduledEventResponse> {
+        const options = ParamCreater().cancelScheduledEvent(cancelScheduledEventRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = ['X-Request-Id'];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 更换云服务器的计费模式
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -971,6 +1004,25 @@ export class EcsClient {
     }
 
     /**
+     * 创建启动模板版本。将在指定的一个模板下创建一个全新的版本，版本号自动递增。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 创建模板版本
+     * @param {CreateLaunchTemplateVersionRequestBody} createLaunchTemplateVersionRequestBody 创建模板版本请求体
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createLaunchTemplateVersion(createLaunchTemplateVersionRequest?: CreateLaunchTemplateVersionRequest): Promise<CreateLaunchTemplateVersionResponse> {
+        const options = ParamCreater().createLaunchTemplateVersion(createLaunchTemplateVersionRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = ['X-Request-Id'];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 创建一台或多台[按需付费](https://support.huaweicloud.com/productdesc-ecs/ecs_01_0065.html)方式的云服务器。
      * 
      * 弹性云服务器的登录鉴权方式包括两种：密钥对、密码。为安全起见，推荐使用密钥对方式。
@@ -999,6 +1051,26 @@ export class EcsClient {
 
          // @ts-ignore
         options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 创建计划事件
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 创建计划事件
+     * @param {string} instanceId 实例ID
+     * @param {Event} event 创建计划事件请求体
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createScheduledEvent(createScheduledEventRequest?: CreateScheduledEventRequest): Promise<CreateScheduledEventResponse> {
+        const options = ParamCreater().createScheduledEvent(createScheduledEventRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = ['X-Request-Id'];
 
         return this.hcClient.sendRequest(options);
     }
@@ -1062,6 +1134,25 @@ export class EcsClient {
 
          // @ts-ignore
         options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 删除一个指定的启动模板下的一个指定版本。不能删除默认版本
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 删除模板版本
+     * @param {string} templateVersionId 模板版本ID。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public deleteLaunchTemplateVersions(deleteLaunchTemplateVersionsRequest?: DeleteLaunchTemplateVersionsRequest): Promise<DeleteLaunchTemplateVersionsResponse> {
+        const options = ParamCreater().deleteLaunchTemplateVersions(deleteLaunchTemplateVersionsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = ['X-Request-Id'];
 
         return this.hcClient.sendRequest(options);
     }
@@ -2488,6 +2579,26 @@ export class EcsClient {
     }
 
     /**
+     * 修改启动模板默认版本。通过该接口，可以将指定模板下的某个版本指定为默认版本。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 修改模板默认版本
+     * @param {string} launchTemplateId 模板ID。
+     * @param {UpdateLaunchTemplateDefaultVersionRequestBody} updateLaunchTemplateDefaultVersionRequestBody 修改模板默认版本请求体
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateLaunchTemplateDefaultVersion(updateLaunchTemplateDefaultVersionRequest?: UpdateLaunchTemplateDefaultVersionRequest): Promise<UpdateLaunchTemplateDefaultVersionResponse> {
+        const options = ParamCreater().updateLaunchTemplateDefaultVersion(updateLaunchTemplateDefaultVersionRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = ['X-Request-Id'];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 更新云服务器元数据配置，通过本接口，您可以选择启用或关闭IMDS服务，也可以选择IMDS服务的版本。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -3555,6 +3666,42 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        cancelScheduledEvent(cancelScheduledEventRequest?: CancelScheduledEventRequest) {
+            const options = {
+                method: "POST",
+                url: "/v3/{project_id}/instance-scheduled-events/{id}/actions/cancel",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            
+            let id;
+
+            if (cancelScheduledEventRequest !== null && cancelScheduledEventRequest !== undefined) {
+                if (cancelScheduledEventRequest instanceof CancelScheduledEventRequest) {
+                    id = cancelScheduledEventRequest.id;
+                } else {
+                    id = cancelScheduledEventRequest['id'];
+                }
+            }
+
+        
+            if (id === null || id === undefined) {
+            throw new RequiredError('id','Required parameter id was null or undefined when calling cancelScheduledEvent.');
+            }
+
+            options.pathParams = { 'id': id, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 更换云服务器的计费模式
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -3826,6 +3973,44 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 创建启动模板版本。将在指定的一个模板下创建一个全新的版本，版本号自动递增。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        createLaunchTemplateVersion(createLaunchTemplateVersionRequest?: CreateLaunchTemplateVersionRequest) {
+            const options = {
+                method: "POST",
+                url: "/v3/{project_id}/launch-template-versions",
+                contentType: "application/json;charset=UTF-8",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (createLaunchTemplateVersionRequest !== null && createLaunchTemplateVersionRequest !== undefined) {
+                if (createLaunchTemplateVersionRequest instanceof CreateLaunchTemplateVersionRequest) {
+                    body = createLaunchTemplateVersionRequest.body
+                } else {
+                    body = createLaunchTemplateVersionRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json;charset=UTF-8';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 创建一台或多台[按需付费](https://support.huaweicloud.com/productdesc-ecs/ecs_01_0065.html)方式的云服务器。
          * 
          * 弹性云服务器的登录鉴权方式包括两种：密钥对、密码。为安全起见，推荐使用密钥对方式。
@@ -3879,6 +4064,52 @@ export const ParamCreater = function () {
             localVarHeaderParameter['Content-Type'] = 'application/json;charset=UTF-8';
 
             options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 创建计划事件
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        createScheduledEvent(createScheduledEventRequest?: CreateScheduledEventRequest) {
+            const options = {
+                method: "POST",
+                url: "/v3/{project_id}/instances/{instance_id}/scheduled-events",
+                contentType: "application/json;charset=UTF-8",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let instanceId;
+
+            if (createScheduledEventRequest !== null && createScheduledEventRequest !== undefined) {
+                if (createScheduledEventRequest instanceof CreateScheduledEventRequest) {
+                    instanceId = createScheduledEventRequest.instanceId;
+                    body = createScheduledEventRequest.body
+                } else {
+                    instanceId = createScheduledEventRequest['instance_id'];
+                    body = createScheduledEventRequest['body'];
+                }
+            }
+
+        
+            if (instanceId === null || instanceId === undefined) {
+            throw new RequiredError('instanceId','Required parameter instanceId was null or undefined when calling createScheduledEvent.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json;charset=UTF-8';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'instance_id': instanceId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -3986,6 +4217,43 @@ export const ParamCreater = function () {
             localVarHeaderParameter['Content-Type'] = 'application/json;charset=UTF-8';
 
             options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 删除一个指定的启动模板下的一个指定版本。不能删除默认版本
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        deleteLaunchTemplateVersions(deleteLaunchTemplateVersionsRequest?: DeleteLaunchTemplateVersionsRequest) {
+            const options = {
+                method: "DELETE",
+                url: "/v3/{project_id}/launch-template-versions/{template_version_id}",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            
+            let templateVersionId;
+
+            if (deleteLaunchTemplateVersionsRequest !== null && deleteLaunchTemplateVersionsRequest !== undefined) {
+                if (deleteLaunchTemplateVersionsRequest instanceof DeleteLaunchTemplateVersionsRequest) {
+                    templateVersionId = deleteLaunchTemplateVersionsRequest.templateVersionId;
+                } else {
+                    templateVersionId = deleteLaunchTemplateVersionsRequest['template_version_id'];
+                }
+            }
+
+        
+            if (templateVersionId === null || templateVersionId === undefined) {
+            throw new RequiredError('templateVersionId','Required parameter templateVersionId was null or undefined when calling deleteLaunchTemplateVersions.');
+            }
+
+            options.pathParams = { 'template_version_id': templateVersionId, };
             options.headers = localVarHeaderParameter;
             return options;
         },
@@ -7315,6 +7583,52 @@ export const ParamCreater = function () {
             }
 
             options.pathParams = { 'server_id': serverId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 修改启动模板默认版本。通过该接口，可以将指定模板下的某个版本指定为默认版本。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        updateLaunchTemplateDefaultVersion(updateLaunchTemplateDefaultVersionRequest?: UpdateLaunchTemplateDefaultVersionRequest) {
+            const options = {
+                method: "PUT",
+                url: "/v3/{project_id}/launch-templates/{launch_template_id}",
+                contentType: "application/json;charset=UTF-8",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+            
+            let launchTemplateId;
+
+            if (updateLaunchTemplateDefaultVersionRequest !== null && updateLaunchTemplateDefaultVersionRequest !== undefined) {
+                if (updateLaunchTemplateDefaultVersionRequest instanceof UpdateLaunchTemplateDefaultVersionRequest) {
+                    launchTemplateId = updateLaunchTemplateDefaultVersionRequest.launchTemplateId;
+                    body = updateLaunchTemplateDefaultVersionRequest.body
+                } else {
+                    launchTemplateId = updateLaunchTemplateDefaultVersionRequest['launch_template_id'];
+                    body = updateLaunchTemplateDefaultVersionRequest['body'];
+                }
+            }
+
+        
+            if (launchTemplateId === null || launchTemplateId === undefined) {
+            throw new RequiredError('launchTemplateId','Required parameter launchTemplateId was null or undefined when calling updateLaunchTemplateDefaultVersion.');
+            }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json;charset=UTF-8';
+
+            options.data = body !== undefined ? body : {};
+            options.pathParams = { 'launch_template_id': launchTemplateId, };
             options.headers = localVarHeaderParameter;
             return options;
         },

@@ -109,6 +109,7 @@ import { UpgradeEndpointRequest } from './model/UpgradeEndpointRequest';
 import { UpgradeEndpointRequestBody } from './model/UpgradeEndpointRequestBody';
 import { UpgradeEndpointResponse } from './model/UpgradeEndpointResponse';
 import { UpgradeEndpointServiceRequest } from './model/UpgradeEndpointServiceRequest';
+import { UpgradeEndpointServiceRequestBody } from './model/UpgradeEndpointServiceRequestBody';
 import { UpgradeEndpointServiceResponse } from './model/UpgradeEndpointServiceResponse';
 import { VersionObject } from './model/VersionObject';
 
@@ -757,6 +758,7 @@ export class VpcepClient {
      *
      * @summary 升级终端节点服务
      * @param {string} vpcEndpointServiceId 终端节点服务的ID。
+     * @param {UpgradeEndpointServiceRequestBody} upgradeEndpointServiceRequestBody 升级终端节点服务接口请求体
      * @param {string} [contentType] 发送的实体的MIME类型。推荐用户默认使用application/json， 如果API是对象、镜像上传等接口，媒体类型可按照流类型的不同进行确定。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -777,7 +779,7 @@ export class VpcepClient {
      *
      * @summary 升级终端节点
      * @param {string} vpcEndpointId 终端节点的ID。
-     * @param {UpgradeEndpointRequestBody} updateEndpointRequestBody 更新终端节点白名单接口请求体
+     * @param {UpgradeEndpointRequestBody} upgradeEndpointRequestBody 升级终端节点接口请求体
      * @param {string} [contentType] 发送的实体的MIME类型。推荐用户默认使用application/json， 如果API是对象、镜像上传等接口，媒体类型可按照流类型的不同进行确定。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2438,13 +2440,15 @@ export const ParamCreater = function () {
             const options = {
                 method: "POST",
                 url: "/v2/{project_id}/vpc-endpoint-services/{vpc_endpoint_service_id}/upgrade",
-                contentType: "application/json",
+                contentType: "application/json;charset=UTF-8",
                 queryParams: {},
                 pathParams: {},
-                headers: {}
+                headers: {},
+                data: {}
             };
             const localVarHeaderParameter = {} as any;
 
+            let body: any;
             
             let vpcEndpointServiceId;
             
@@ -2453,9 +2457,11 @@ export const ParamCreater = function () {
             if (upgradeEndpointServiceRequest !== null && upgradeEndpointServiceRequest !== undefined) {
                 if (upgradeEndpointServiceRequest instanceof UpgradeEndpointServiceRequest) {
                     vpcEndpointServiceId = upgradeEndpointServiceRequest.vpcEndpointServiceId;
+                    body = upgradeEndpointServiceRequest.body
                     contentType = upgradeEndpointServiceRequest.contentType;
                 } else {
                     vpcEndpointServiceId = upgradeEndpointServiceRequest['vpc_endpoint_service_id'];
+                    body = upgradeEndpointServiceRequest['body'];
                     contentType = upgradeEndpointServiceRequest['Content-Type'];
                 }
             }
@@ -2464,10 +2470,15 @@ export const ParamCreater = function () {
             if (vpcEndpointServiceId === null || vpcEndpointServiceId === undefined) {
             throw new RequiredError('vpcEndpointServiceId','Required parameter vpcEndpointServiceId was null or undefined when calling upgradeEndpointService.');
             }
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
             if (contentType !== undefined && contentType !== null) {
                 localVarHeaderParameter['Content-Type'] = String(contentType);
             }
+            localVarHeaderParameter['Content-Type'] = 'application/json;charset=UTF-8';
 
+            options.data = body !== undefined ? body : {};
             options.pathParams = { 'vpc_endpoint_service_id': vpcEndpointServiceId, };
             options.headers = localVarHeaderParameter;
             return options;
