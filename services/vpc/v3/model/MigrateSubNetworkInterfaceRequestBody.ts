@@ -3,8 +3,8 @@ import { MigrateSubNetworkInterfaceOption } from './MigrateSubNetworkInterfaceOp
 
 export class MigrateSubNetworkInterfaceRequestBody {
     private 'dry_run'?: boolean;
-    private 'migration_info'?: MigrateSubNetworkInterfaceOption;
-    public constructor(migrationInfo?: MigrateSubNetworkInterfaceOption) { 
+    private 'migration_info'?: Array<MigrateSubNetworkInterfaceOption>;
+    public constructor(migrationInfo?: Array<MigrateSubNetworkInterfaceOption>) { 
         this['migration_info'] = migrationInfo;
     }
     public withDryRun(dryRun: boolean): MigrateSubNetworkInterfaceRequestBody {
@@ -17,14 +17,14 @@ export class MigrateSubNetworkInterfaceRequestBody {
     public get dryRun(): boolean | undefined {
         return this['dry_run'];
     }
-    public withMigrationInfo(migrationInfo: MigrateSubNetworkInterfaceOption): MigrateSubNetworkInterfaceRequestBody {
+    public withMigrationInfo(migrationInfo: Array<MigrateSubNetworkInterfaceOption>): MigrateSubNetworkInterfaceRequestBody {
         this['migration_info'] = migrationInfo;
         return this;
     }
-    public set migrationInfo(migrationInfo: MigrateSubNetworkInterfaceOption  | undefined) {
+    public set migrationInfo(migrationInfo: Array<MigrateSubNetworkInterfaceOption>  | undefined) {
         this['migration_info'] = migrationInfo;
     }
-    public get migrationInfo(): MigrateSubNetworkInterfaceOption | undefined {
+    public get migrationInfo(): Array<MigrateSubNetworkInterfaceOption> | undefined {
         return this['migration_info'];
     }
 }

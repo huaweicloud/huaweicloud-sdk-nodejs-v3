@@ -160,6 +160,8 @@ import { CreateTagRequest } from './model/CreateTagRequest';
 import { CreateTagResponse } from './model/CreateTagResponse';
 import { CreateTenantKmsGrantRequest } from './model/CreateTenantKmsGrantRequest';
 import { CreateTenantKmsGrantResponse } from './model/CreateTenantKmsGrantResponse';
+import { CreateUsersImpersonationBearerTokenRequest } from './model/CreateUsersImpersonationBearerTokenRequest';
+import { CreateUsersImpersonationBearerTokenResponse } from './model/CreateUsersImpersonationBearerTokenResponse';
 import { CustomEvaluationDto } from './model/CustomEvaluationDto';
 import { DateTitleDto } from './model/DateTitleDto';
 import { DefEntryDto } from './model/DefEntryDto';
@@ -465,6 +467,8 @@ import { ListUserGpgKeysRequest } from './model/ListUserGpgKeysRequest';
 import { ListUserGpgKeysResponse } from './model/ListUserGpgKeysResponse';
 import { ListUserKeysRequest } from './model/ListUserKeysRequest';
 import { ListUserKeysResponse } from './model/ListUserKeysResponse';
+import { ListUsersImpersonationBearerTokensRequest } from './model/ListUsersImpersonationBearerTokensRequest';
+import { ListUsersImpersonationBearerTokensResponse } from './model/ListUsersImpersonationBearerTokensResponse';
 import { LiteMergeRequestDto } from './model/LiteMergeRequestDto';
 import { LockRepositoryRequest } from './model/LockRepositoryRequest';
 import { LockRepositoryResponse } from './model/LockRepositoryResponse';
@@ -807,6 +811,7 @@ import { TenantCMKDto } from './model/TenantCMKDto';
 import { TenantRepoEncryptionSettingRequestDto } from './model/TenantRepoEncryptionSettingRequestDto';
 import { TenantRepositoryDto } from './model/TenantRepositoryDto';
 import { TenantTrustedIpAddressDto } from './model/TenantTrustedIpAddressDto';
+import { TokenParams } from './model/TokenParams';
 import { TransferGroupRequest } from './model/TransferGroupRequest';
 import { TransferGroupResponse } from './model/TransferGroupResponse';
 import { TransferRepositoryRequest } from './model/TransferRepositoryRequest';
@@ -7158,6 +7163,25 @@ export class CodeArtsRepoClient {
     }
 
     /**
+     * 创建用户个人的临时访问令牌
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 创建用户个人的临时访问令牌
+     * @param {TokenParams} tokenParams 创建令牌参数
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createUsersImpersonationBearerToken(createUsersImpersonationBearerTokenRequest?: CreateUsersImpersonationBearerTokenRequest): Promise<CreateUsersImpersonationBearerTokenResponse> {
+        const options = ParamCreater().createUsersImpersonationBearerToken(createUsersImpersonationBearerTokenRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 删除ssh公钥
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -7231,6 +7255,28 @@ export class CodeArtsRepoClient {
      */
     public listUserKeys(listUserKeysRequest?: ListUserKeysRequest): Promise<ListUserKeysResponse> {
         const options = ParamCreater().listUserKeys(listUserKeysRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 获取用户个人的临时访问令牌
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 获取用户个人的临时访问令牌
+     * @param {'all' | 'active' | 'inactive'} [state] **参数解释：** 状态 all 所有状态 active 活跃，未过期 inactive 非活跃，失效的。
+     * @param {string} [search] **参数解释：** 检索内容
+     * @param {number} [offset] **参数解释：** 偏移量，从0开始。
+     * @param {number} [limit] **参数解释：** 返回数量。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listUsersImpersonationBearerTokens(listUsersImpersonationBearerTokensRequest?: ListUsersImpersonationBearerTokensRequest): Promise<ListUsersImpersonationBearerTokensResponse> {
+        const options = ParamCreater().listUsersImpersonationBearerTokens(listUsersImpersonationBearerTokensRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -23592,6 +23638,44 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 创建用户个人的临时访问令牌
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        createUsersImpersonationBearerToken(createUsersImpersonationBearerTokenRequest?: CreateUsersImpersonationBearerTokenRequest) {
+            const options = {
+                method: "POST",
+                url: "/v4/users/impersonation-bearer-tokens",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {},
+                data: {}
+            };
+            const localVarHeaderParameter = {} as any;
+
+            let body: any;
+
+            if (createUsersImpersonationBearerTokenRequest !== null && createUsersImpersonationBearerTokenRequest !== undefined) {
+                if (createUsersImpersonationBearerTokenRequest instanceof CreateUsersImpersonationBearerTokenRequest) {
+                    body = createUsersImpersonationBearerTokenRequest.body
+                } else {
+                    body = createUsersImpersonationBearerTokenRequest['body'];
+                }
+            }
+
+        
+            if (body === null || body === undefined) {
+                throw new RequiredError('body','Required parameter body was null or undefined when calling body.');
+            }
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            options.data = body !== undefined ? body : {};
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 删除ssh公钥
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -23767,6 +23851,64 @@ export const ParamCreater = function () {
             }
             if (query !== null && query !== undefined) {
                 localVarQueryParameter['query'] = query;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 获取用户个人的临时访问令牌
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        listUsersImpersonationBearerTokens(listUsersImpersonationBearerTokensRequest?: ListUsersImpersonationBearerTokensRequest) {
+            const options = {
+                method: "GET",
+                url: "/v4/users/impersonation-bearer-tokens",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let state;
+            
+            let search;
+            
+            let offset;
+            
+            let limit;
+
+            if (listUsersImpersonationBearerTokensRequest !== null && listUsersImpersonationBearerTokensRequest !== undefined) {
+                if (listUsersImpersonationBearerTokensRequest instanceof ListUsersImpersonationBearerTokensRequest) {
+                    state = listUsersImpersonationBearerTokensRequest.state;
+                    search = listUsersImpersonationBearerTokensRequest.search;
+                    offset = listUsersImpersonationBearerTokensRequest.offset;
+                    limit = listUsersImpersonationBearerTokensRequest.limit;
+                } else {
+                    state = listUsersImpersonationBearerTokensRequest['state'];
+                    search = listUsersImpersonationBearerTokensRequest['search'];
+                    offset = listUsersImpersonationBearerTokensRequest['offset'];
+                    limit = listUsersImpersonationBearerTokensRequest['limit'];
+                }
+            }
+
+        
+            if (state !== null && state !== undefined) {
+                localVarQueryParameter['state'] = state;
+            }
+            if (search !== null && search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
             }
 
             options.queryParams = localVarQueryParameter;

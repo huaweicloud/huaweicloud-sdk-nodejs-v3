@@ -6,6 +6,7 @@ export class SpecResource {
     private 'node_count'?: number;
     private 'pool_id'?: string;
     private 'pool_group_id'?: string;
+    private 'pool_resource_flavor'?: string;
     private 'main_container_customized_flavor'?: MainContainerCustomizedFlavor;
     public constructor(nodeCount?: number) { 
         this['node_count'] = nodeCount;
@@ -49,6 +50,16 @@ export class SpecResource {
     }
     public get poolGroupId(): string | undefined {
         return this['pool_group_id'];
+    }
+    public withPoolResourceFlavor(poolResourceFlavor: string): SpecResource {
+        this['pool_resource_flavor'] = poolResourceFlavor;
+        return this;
+    }
+    public set poolResourceFlavor(poolResourceFlavor: string  | undefined) {
+        this['pool_resource_flavor'] = poolResourceFlavor;
+    }
+    public get poolResourceFlavor(): string | undefined {
+        return this['pool_resource_flavor'];
     }
     public withMainContainerCustomizedFlavor(mainContainerCustomizedFlavor: MainContainerCustomizedFlavor): SpecResource {
         this['main_container_customized_flavor'] = mainContainerCustomizedFlavor;

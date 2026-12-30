@@ -1234,19 +1234,20 @@ export class VpcClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询流量镜像筛选规则列表
-     * @param {string} [id] 使用规则ID过滤或排序
-     * @param {string} [description] 使用规则描述过滤
-     * @param {string} [trafficMirrorFilterId] 使用筛选条件ID过滤
-     * @param {string} [direction] 使用规则方向过滤
-     * @param {string} [protocol] 使用规则协议过滤
-     * @param {string} [sourceCidrBlock] 使用规则源网段过滤
-     * @param {string} [destinationCidrBlock] 使用规则目的网段过滤
-     * @param {string} [sourcePortRange] 使用规则源端口范围过滤
-     * @param {string} [destinationPortRange] 使用规则目的端口范围过滤
-     * @param {string} [action] 使用规则action过滤
-     * @param {string} [priority] 使用规则优先级过滤
+     * @param {Array<string>} [id] 使用规则ID过滤或排序
+     * @param {Array<string>} [description] 使用规则描述过滤
+     * @param {Array<string>} [trafficMirrorFilterId] 使用筛选条件ID过滤
+     * @param {Array<string>} [direction] 使用规则方向过滤
+     * @param {Array<string>} [protocol] 使用规则协议过滤
+     * @param {Array<string>} [sourceCidrBlock] 使用规则源网段过滤
+     * @param {Array<string>} [destinationCidrBlock] 使用规则目的网段过滤
+     * @param {Array<string>} [sourcePortRange] 使用规则源端口范围过滤
+     * @param {Array<string>} [destinationPortRange] 使用规则目的端口范围过滤
+     * @param {Array<string>} [action] 使用规则action过滤
+     * @param {Array<number>} [priority] 使用规则优先级过滤
      * @param {number} [limit] 功能说明：每页返回的个数 取值范围：0-2000
      * @param {string} [marker] 分页查询起始的资源ID，为空时查询第一页
+     * @param {Array<string>} [type] **参数解释**： 镜像源类型，可以通过此字段过滤流量镜像筛选规则，支持传入多个类型进行过滤。 **取值范围**： - eni：弹性网卡  **约束限制**： 不涉及。 **默认取值**： 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1265,11 +1266,12 @@ export class VpcClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询流量镜像筛选条件列表
-     * @param {string} [id] 使用ID过滤查询或排序
-     * @param {string} [name] 使用name过滤或排序
-     * @param {string} [description] 使用description过滤查询
+     * @param {Array<string>} [id] 使用ID过滤查询或排序
+     * @param {Array<string>} [name] 使用name过滤或排序
+     * @param {Array<string>} [description] 使用description过滤查询
      * @param {number} [limit] 功能说明：每页返回的个数 取值范围：0-2000
      * @param {string} [marker] 分页查询起始的资源ID，为空时查询第一页
+     * @param {Array<string>} [type] **参数解释**： 流量镜像筛选条件的镜像源类型，可以通过此字段过滤流量镜像筛选条件，支持传入多个类型过滤。 **约束限制**： 不涉及。 **取值范围**： - eni：弹性网卡  **默认取值**： 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1288,17 +1290,17 @@ export class VpcClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询流量镜像会话列表
-     * @param {string} [id] 使用镜像会话ID过滤或排序
-     * @param {string} [name] 使用镜像会话名称过滤或排序
-     * @param {string} [description] 使用镜像会话描述过滤
-     * @param {string} [trafficMirrorFilterId] 使用筛选条件ID过滤
-     * @param {string} [trafficMirrorTargetId] 使用镜像目的ID过滤
-     * @param {string} [trafficMirrorTargetType] 使用镜像目的类型过滤
-     * @param {string} [virtualNetworkId] 使用VNI过滤
-     * @param {string} [packetLength] 使用最大传输单元MTU过滤
-     * @param {string} [priority] 使用镜像会话优先级过滤
-     * @param {string} [enabled] 使用enabled过滤
-     * @param {string} [type] 使用镜像源类型过滤
+     * @param {Array<string>} [id] 使用镜像会话ID过滤或排序
+     * @param {Array<string>} [name] 使用镜像会话名称过滤或排序
+     * @param {Array<string>} [description] 使用镜像会话描述过滤
+     * @param {Array<string>} [trafficMirrorFilterId] 使用筛选条件ID过滤
+     * @param {Array<string>} [trafficMirrorTargetId] 使用镜像目的ID过滤
+     * @param {Array<string>} [trafficMirrorTargetType] 使用镜像目的类型过滤
+     * @param {Array<number>} [virtualNetworkId] 使用VNI过滤
+     * @param {Array<number>} [packetLength] 使用最大传输单元MTU过滤
+     * @param {Array<number>} [priority] 使用镜像会话优先级过滤
+     * @param {boolean} [enabled] 使用enabled过滤
+     * @param {Array<string>} [type] 使用镜像源类型过滤
      * @param {number} [limit] 功能说明：每页返回的个数 取值范围：0-2000
      * @param {string} [marker] 分页查询起始的资源ID，为空时查询第一页
      * @param {*} [options] Override http request option.
@@ -2005,6 +2007,7 @@ export class VpcClient {
      * @param {'ACTIVE' | 'INACTIVE'} [status] ACL的状态
      * @param {boolean} [adminStateUp] ACL是否启用
      * @param {Array<string>} [enterpriseProjectId] 功能说明：企业项目ID。可以使用该字段过滤某个企业项目下的ACL。  取值范围：最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。若需要查询当前用户所有企业项目绑定的ACL，请传参all_granted_eps。
+     * @param {string} [type] **参数解释**： 网络ACL支持关联的子网类型，填写后按照支持关联子网类型进行过滤。 **取值范围**： - normal：过滤出支持关联普通子网的网络ACL。 - CloudDCN：过滤出支持关联CloudDCN子网的网络ACL。 **约束限制**： 不涉及。 **默认取值**： 不涉及。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -4776,6 +4779,8 @@ export const ParamCreater = function () {
             let limit;
             
             let marker;
+            
+            let type;
 
             if (listTrafficMirrorFilterRulesRequest !== null && listTrafficMirrorFilterRulesRequest !== undefined) {
                 if (listTrafficMirrorFilterRulesRequest instanceof ListTrafficMirrorFilterRulesRequest) {
@@ -4792,6 +4797,7 @@ export const ParamCreater = function () {
                     priority = listTrafficMirrorFilterRulesRequest.priority;
                     limit = listTrafficMirrorFilterRulesRequest.limit;
                     marker = listTrafficMirrorFilterRulesRequest.marker;
+                    type = listTrafficMirrorFilterRulesRequest.type;
                 } else {
                     id = listTrafficMirrorFilterRulesRequest['id'];
                     description = listTrafficMirrorFilterRulesRequest['description'];
@@ -4806,6 +4812,7 @@ export const ParamCreater = function () {
                     priority = listTrafficMirrorFilterRulesRequest['priority'];
                     limit = listTrafficMirrorFilterRulesRequest['limit'];
                     marker = listTrafficMirrorFilterRulesRequest['marker'];
+                    type = listTrafficMirrorFilterRulesRequest['type'];
                 }
             }
 
@@ -4849,6 +4856,9 @@ export const ParamCreater = function () {
             if (marker !== null && marker !== undefined) {
                 localVarQueryParameter['marker'] = marker;
             }
+            if (type !== null && type !== undefined) {
+                localVarQueryParameter['type'] = type;
+            }
 
             options.queryParams = localVarQueryParameter;
             options.headers = localVarHeaderParameter;
@@ -4881,6 +4891,8 @@ export const ParamCreater = function () {
             let limit;
             
             let marker;
+            
+            let type;
 
             if (listTrafficMirrorFiltersRequest !== null && listTrafficMirrorFiltersRequest !== undefined) {
                 if (listTrafficMirrorFiltersRequest instanceof ListTrafficMirrorFiltersRequest) {
@@ -4889,12 +4901,14 @@ export const ParamCreater = function () {
                     description = listTrafficMirrorFiltersRequest.description;
                     limit = listTrafficMirrorFiltersRequest.limit;
                     marker = listTrafficMirrorFiltersRequest.marker;
+                    type = listTrafficMirrorFiltersRequest.type;
                 } else {
                     id = listTrafficMirrorFiltersRequest['id'];
                     name = listTrafficMirrorFiltersRequest['name'];
                     description = listTrafficMirrorFiltersRequest['description'];
                     limit = listTrafficMirrorFiltersRequest['limit'];
                     marker = listTrafficMirrorFiltersRequest['marker'];
+                    type = listTrafficMirrorFiltersRequest['type'];
                 }
             }
 
@@ -4913,6 +4927,9 @@ export const ParamCreater = function () {
             }
             if (marker !== null && marker !== undefined) {
                 localVarQueryParameter['marker'] = marker;
+            }
+            if (type !== null && type !== undefined) {
+                localVarQueryParameter['type'] = type;
             }
 
             options.queryParams = localVarQueryParameter;
@@ -6540,6 +6557,8 @@ export const ParamCreater = function () {
             let adminStateUp;
             
             let enterpriseProjectId;
+            
+            let type;
 
             if (listFirewallRequest !== null && listFirewallRequest !== undefined) {
                 if (listFirewallRequest instanceof ListFirewallRequest) {
@@ -6550,6 +6569,7 @@ export const ParamCreater = function () {
                     status = listFirewallRequest.status;
                     adminStateUp = listFirewallRequest.adminStateUp;
                     enterpriseProjectId = listFirewallRequest.enterpriseProjectId;
+                    type = listFirewallRequest.type;
                 } else {
                     limit = listFirewallRequest['limit'];
                     marker = listFirewallRequest['marker'];
@@ -6558,6 +6578,7 @@ export const ParamCreater = function () {
                     status = listFirewallRequest['status'];
                     adminStateUp = listFirewallRequest['admin_state_up'];
                     enterpriseProjectId = listFirewallRequest['enterprise_project_id'];
+                    type = listFirewallRequest['type'];
                 }
             }
 
@@ -6582,6 +6603,9 @@ export const ParamCreater = function () {
             }
             if (enterpriseProjectId !== null && enterpriseProjectId !== undefined) {
                 localVarQueryParameter['enterprise_project_id'] = enterpriseProjectId;
+            }
+            if (type !== null && type !== undefined) {
+                localVarQueryParameter['type'] = type;
             }
 
             options.queryParams = localVarQueryParameter;

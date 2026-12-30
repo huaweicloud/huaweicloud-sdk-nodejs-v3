@@ -1503,7 +1503,7 @@ export class EcsClient {
      * @param {string} [name] 
      * @param {string} [offset] 
      * @param {Array<string>} [tags] 
-     * @param {Array<string>} [tagsKey] 
+     * @param {Array<string>} [sortKey] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -5152,7 +5152,7 @@ export const ParamCreater = function () {
             
             let tags;
             
-            let tagsKey;
+            let sortKey;
 
             if (listRecycleBinServersRequest !== null && listRecycleBinServersRequest !== undefined) {
                 if (listRecycleBinServersRequest instanceof ListRecycleBinServersRequest) {
@@ -5165,7 +5165,7 @@ export const ParamCreater = function () {
                     name = listRecycleBinServersRequest.name;
                     offset = listRecycleBinServersRequest.offset;
                     tags = listRecycleBinServersRequest.tags;
-                    tagsKey = listRecycleBinServersRequest.tagsKey;
+                    sortKey = listRecycleBinServersRequest.sortKey;
                 } else {
                     allTenants = listRecycleBinServersRequest['all_tenants'];
                     availabilityZone = listRecycleBinServersRequest['availability_zone'];
@@ -5176,7 +5176,7 @@ export const ParamCreater = function () {
                     name = listRecycleBinServersRequest['name'];
                     offset = listRecycleBinServersRequest['offset'];
                     tags = listRecycleBinServersRequest['tags'];
-                    tagsKey = listRecycleBinServersRequest['tags_key'];
+                    sortKey = listRecycleBinServersRequest['sort_key'];
                 }
             }
 
@@ -5208,8 +5208,8 @@ export const ParamCreater = function () {
             if (tags !== null && tags !== undefined) {
                 localVarQueryParameter['tags'] = tags;
             }
-            if (tagsKey !== null && tagsKey !== undefined) {
-                localVarQueryParameter['tags_key'] = tagsKey;
+            if (sortKey !== null && sortKey !== undefined) {
+                localVarQueryParameter['sort_key'] = sortKey;
             }
 
             options.queryParams = localVarQueryParameter;

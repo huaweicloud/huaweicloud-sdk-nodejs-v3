@@ -912,7 +912,7 @@ export class VpcClient {
      * @param {string} [logTopicId] 日志主题ID 请在云日志服务中获取，详情请参见《云日志服务用户指南》。
      * @param {'lts'} [logStoreType] 功能说明：流日志存储类型 取值范围：     lts：存储类型为云日志服务（LTS）。
      * @param {'ACTIVE' | 'DOWN' | 'ERROR'} [status] 功能说明：流日志状态 取值范围：     ACTIVE：开启     DOWN：关闭     ERROR：异常故障
-     * @param {string} [limit] 功能说明：每页返回的个数 取值范围：0 ~ intmax
+     * @param {number} [limit] 功能说明：每页返回的个数 取值范围：0 ~ intmax
      * @param {string} [marker] 分页查询起始的资源ID，为空时为查询第一页
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1031,6 +1031,7 @@ export class VpcClient {
      * @param {string} [marker] 分页查询起始的资源ID，为空时查询第一页
      * @param {string} [vpcId] 按照vpc_id过滤查询
      * @param {string} [enterpriseProjectId] 功能说明：企业项目ID。可以使用该字段过滤某个企业项目下的安全组。  取值范围：最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。若需要查询当前用户所有企业项目绑定的安全组，或者企业项目子账号需要进行安全组列表展示，请传参all_granted_eps。
+     * @param {string} [remoteAddressGroupId] 功能说明：远端IP地址组ID。您可以登录管理控制台，在IP地址组页面查看该ID。 约束：和remote_ip_prefix，remote_group_id功能互斥。
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -4373,6 +4374,8 @@ export const ParamCreater = function () {
             let vpcId;
             
             let enterpriseProjectId;
+            
+            let remoteAddressGroupId;
 
             if (listSecurityGroupsRequest !== null && listSecurityGroupsRequest !== undefined) {
                 if (listSecurityGroupsRequest instanceof ListSecurityGroupsRequest) {
@@ -4380,11 +4383,13 @@ export const ParamCreater = function () {
                     marker = listSecurityGroupsRequest.marker;
                     vpcId = listSecurityGroupsRequest.vpcId;
                     enterpriseProjectId = listSecurityGroupsRequest.enterpriseProjectId;
+                    remoteAddressGroupId = listSecurityGroupsRequest.remoteAddressGroupId;
                 } else {
                     limit = listSecurityGroupsRequest['limit'];
                     marker = listSecurityGroupsRequest['marker'];
                     vpcId = listSecurityGroupsRequest['vpc_id'];
                     enterpriseProjectId = listSecurityGroupsRequest['enterprise_project_id'];
+                    remoteAddressGroupId = listSecurityGroupsRequest['remote_address_group_id'];
                 }
             }
 
@@ -4400,6 +4405,9 @@ export const ParamCreater = function () {
             }
             if (enterpriseProjectId !== null && enterpriseProjectId !== undefined) {
                 localVarQueryParameter['enterprise_project_id'] = enterpriseProjectId;
+            }
+            if (remoteAddressGroupId !== null && remoteAddressGroupId !== undefined) {
+                localVarQueryParameter['remote_address_group_id'] = remoteAddressGroupId;
             }
 
             options.queryParams = localVarQueryParameter;

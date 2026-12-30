@@ -8,6 +8,7 @@ export class ListFirewallRequest {
     public status?: ListFirewallRequestStatusEnum | string;
     private 'admin_state_up'?: boolean;
     private 'enterprise_project_id'?: Array<string>;
+    public type?: string;
     public constructor() { 
     }
     public withLimit(limit: number): ListFirewallRequest {
@@ -49,6 +50,10 @@ export class ListFirewallRequest {
     }
     public get enterpriseProjectId(): Array<string> | undefined {
         return this['enterprise_project_id'];
+    }
+    public withType(type: string): ListFirewallRequest {
+        this['type'] = type;
+        return this;
     }
 }
 

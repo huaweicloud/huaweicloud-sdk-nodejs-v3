@@ -1,14 +1,14 @@
 
 
 export class QuotaHostStatistics {
-    public version?: string;
+    public version?: QuotaHostStatisticsVersionEnum | string;
     private 'total_num'?: number;
     private 'about_to_expire_num'?: number;
     private 'idle_num'?: number;
     private 'host_num'?: number;
     public constructor() { 
     }
-    public withVersion(version: string): QuotaHostStatistics {
+    public withVersion(version: QuotaHostStatisticsVersionEnum | string): QuotaHostStatistics {
         this['version'] = version;
         return this;
     }
@@ -52,4 +52,18 @@ export class QuotaHostStatistics {
     public get hostNum(): number | undefined {
         return this['host_num'];
     }
+}
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum QuotaHostStatisticsVersionEnum {
+    HSS_VERSION_BASIC = 'hss.version.basic',
+    HSS_VERSION_ADVANCED = 'hss.version.advanced',
+    HSS_VERSION_ENTERPRISE = 'hss.version.enterprise',
+    HSS_VERSION_PREMIUM = 'hss.version.premium',
+    HSS_VERSION_CONTAINER_ENTERPRISE = 'hss.version.container.enterprise',
+    HSS_VERSION_WTP = 'hss.version.wtp',
+    HSS_VERSION_CONTAINER_WTP = 'hss.version.container.wtp'
 }

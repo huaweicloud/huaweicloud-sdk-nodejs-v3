@@ -8,6 +8,7 @@ export class ListImageWeakPwdUsersRequest {
     private 'image_type'?: string;
     public namespace?: string;
     private 'image_name'?: string;
+    private 'image_version'?: string;
     private 'tag_name'?: string;
     private 'image_id'?: string;
     private 'user_name'?: string;
@@ -60,6 +61,16 @@ export class ListImageWeakPwdUsersRequest {
     }
     public get imageName(): string | undefined {
         return this['image_name'];
+    }
+    public withImageVersion(imageVersion: string): ListImageWeakPwdUsersRequest {
+        this['image_version'] = imageVersion;
+        return this;
+    }
+    public set imageVersion(imageVersion: string  | undefined) {
+        this['image_version'] = imageVersion;
+    }
+    public get imageVersion(): string | undefined {
+        return this['image_version'];
     }
     public withTagName(tagName: string): ListImageWeakPwdUsersRequest {
         this['tag_name'] = tagName;

@@ -2410,7 +2410,7 @@ export class HssClient {
      *
      * @summary 批量添加账号
      * @param {BatchAddAccountsRequestInfo} batchAddAccountsRequestBody Batch add Accounts
-     * @param {string} [xSecurityToken] 如果正在使用临时安全凭据，则此header是必需的，该值是临时安全凭据的安全令牌（会话令牌）。
+     * @param {string} [xSecurityToken] **参数解释**: 如果正在使用临时安全凭据，则此 header 是必需的，该值是临时安全凭据的安全令牌（会话令牌）。通过IAM服务的获取临时访问密钥接口获取临时安全凭据。 **约束限制**: 不涉及 **取值范围**: 不涉及字符类型限制。 最小长度0、最大长度32768。 **默认取值**: 不涉及 
      * @param {string} [region] Region ID
      * @param {string} [enterpriseProjectId] 主机所属的企业项目ID。 开通企业项目功能后才需要配置企业项目。 企业项目ID默认取值为“0”，表示默认企业项目。如果需要查询所有企业项目下的主机，请传参“all_granted_eps”。如果您只有某个企业项目的权限，则需要传递该企业项目ID，查询该企业项目下的主机，否则会因权限不足而报错。
      * @param {*} [options] Override http request option.
@@ -2744,7 +2744,7 @@ export class HssClient {
      *
      * @summary 删除账号
      * @param {DeleteAccountRequestInfo} deleteAccountRequestBody Delete Account
-     * @param {string} [xSecurityToken] 如果正在使用临时安全凭据，则此header是必需的，该值是临时安全凭据的安全令牌（会话令牌）。
+     * @param {string} [xSecurityToken] **参数解释**: 如果正在使用临时安全凭据，则此 header 是必需的，该值是临时安全凭据的安全令牌（会话令牌）。通过IAM服务的获取临时访问密钥接口获取临时安全凭据。 **约束限制**: 不涉及 **取值范围**: 不涉及字符类型限制。 最小长度0、最大长度32768。 **默认取值**: 不涉及 
      * @param {string} [region] Region ID
      * @param {string} [enterpriseProjectId] 主机所属的企业项目ID。 开通企业项目功能后才需要配置企业项目。 企业项目ID默认取值为“0”，表示默认企业项目。如果需要查询所有企业项目下的主机，请传参“all_granted_eps”。如果您只有某个企业项目的权限，则需要传递该企业项目ID，查询该企业项目下的主机，否则会因权限不足而报错。
      * @param {*} [options] Override http request option.
@@ -2949,7 +2949,7 @@ export class HssClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 开启可信服务
-     * @param {string} [xSecurityToken] 如果正在使用临时安全凭据，则此header是必需的，该值是临时安全凭据的安全令牌（会话令牌）。
+     * @param {string} [xSecurityToken] **参数解释**: 如果正在使用临时安全凭据，则此 header 是必需的，该值是临时安全凭据的安全令牌（会话令牌）。通过IAM服务的获取临时访问密钥接口获取临时安全凭据。 **约束限制**: 不涉及 **取值范围**: 不涉及字符类型限制。 最小长度0、最大长度32768。 **默认取值**: 不涉及 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -3005,8 +3005,8 @@ export class HssClient {
      * @param {Array<number>} [eventTypes] **参数解释**： 事件类型 **取值范围**：   - 1001：通用恶意软件   - 1002：病毒   - 1003：蠕虫   - 1004：木马   - 1005：僵尸网络   - 1006：后门   - 1010：Rootkit   - 1011：勒索软件   - 1012：黑客工具   - 1015：Webshell   - 1016：挖矿   - 1017：反弹Shell   - 2001：一般漏洞利用   - 2012：远程代码执行   - 2047：Redis漏洞利用   - 2048：Hadoop漏洞利用   - 2049：MySQL漏洞利用   - 3002：文件提权   - 3003：进程提权   - 3004：关键文件变更   - 3005：文件/目录变更   - 3007：进程异常行为   - 3015：高危命令执行   - 3018：异常Shell   - 3026：crontab提权   - 3027：Crontab可疑任务   - 3029：系统安全防护被禁用   - 3030：备份删除   - 3031：异常注册表操作   - 3036：容器镜像阻断   - 4002：暴力破解   - 4004：异常登录   - 4006：非法系统账号   - 4014：用户账号添加   - 4020：用户密码窃取   - 6002：端口扫描   - 6003：主机扫描   - 13001：Kubernetes事件删除   - 13002：Pod异常行为   - 13003：枚举用户信息   - 13004：绑定集群用户角色   - 2006：XSS攻击   - 2007：SQL注入   - 2008：XML注入   - 2009：代码注入   - 2010：命令注入   - 2011：命令执行   - 2042：漏洞逃逸攻击   - 2044：文件逃逸攻击   - 2046：JNDI注入   - 3008：容器进程异常   - 3009：容器异常启动   - 3016：高危系统调用   - 3021：敏感文件访问   - 3023：异常命令执行   - 3025：可疑异常   - 3038：系统日志删除   - 3039：可疑命令执行   - 3040：可疑进程运行   - 3041：可疑进程文件访问   - 3043：运行时异常行为   - 3044：内核模块加载   - 4016：用户账号变更   - 5001：未知网络访问   - 5003：异常外联行为   - 5014：端口转发   - 5015：可疑的下载请求   - 5016：可疑的HTTP请求   - 8005：目录遍历   - 11001：高级威胁事件   - 12001：进程注入   - 12002：动态库注入进程   - 12005：内存文件进程   - 12006：vdso劫持   - 12007：利用Windows工具攻击   - 12008：注册表恶意注入   - 60001：直接提示词注入   - 60002：恶意指令与越狱   - 61001：间接提示词注入   - 61002：数据投毒与误导   - 62001：工具反馈污染   - 62002：工具描述/接口注入   - 63001：越权操作攻击   - 63002：资源耗尽攻击   - 64001：未授权操作   - 64002：权限提升尝试   - 64003：角色访问违规   - 64004：策略约束违规   - 65001：未授权信息输出   - 65002：API密钥/凭证泄露   - 65003：内部业务数据泄露   - 65004：策略约束违规输出   - 65005：隐私信息泄露   - 66001：智能体高危命令执行   - 66002：智能体敏感文件访问   - 67001：其他类告警   - 68001：记忆投毒   - 68002：RAG异常调用   - 68003：工具参数注入   - 68004：工具循环调用   - 68005：上下文资源滥用 
      * @param {string} [handleStatus] **参数解释**: 处置状态 **约束限制**: 不涉及 **取值范围**: - unhandled：未处理 - handled：已处理  **默认取值**: 不涉及 
      * @param {string} [severity] **参数解释**: 威胁等级 **约束限制**: 不涉及 **取值范围**: - Security：安全 - Low：低危 - Medium：中危 - High：高危 - Critical：危急  **默认取值**: 不涉及 
-     * @param {number} [beginTime] **参数解释**： 自定义查询时间，与查询时间范围天数互斥，查询时间段的起始时间，毫秒级时间戳，end_time减去begin_time小于等于2天，与查询时间范围天数互斥 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
-     * @param {number} [endTime] **参数解释**： 自定义时间，查询时间段的终止时间，毫秒级时间戳，end_time减去begin_time小于等于2天，与查询时间范围天数互斥 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
+     * @param {number} [beginTime] **参数解释**： 自定义查询时间，与查询时间范围天数互斥，查询时间段的起始时间，毫秒级时间戳，end_time减去begin_time小于等于30天，与查询时间范围天数互斥 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
+     * @param {number} [endTime] **参数解释**： 自定义时间，查询时间段的终止时间，毫秒级时间戳，end_time减去begin_time小于等于30天，与查询时间范围天数互斥 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
      * @param {Array<string>} [eventClassIds] **参数解释**： 事件标识 **约束限制**： 不涉及 **取值范围**： - container_1001：容器命名空间 - container_1002：容器开放端口 - container_1003：容器安全选项 - container_1004：容器挂载目录 - containerescape_0001：容器高危系统调用 - containerescape_0002：Shocker攻击 - containerescape_0003：DirtCow攻击 - containerescape_0004：容器文件逃逸攻击 - dockerfile_001：用户自定义容器保护文件被修改 - dockerfile_002：容器文件系统可执行文件被修改 - dockerproc_001：容器进程异常事件上报 - fileprotect_0001：文件提权 - fileprotect_0002：关键文件变更 - fileprotect_0003：关键文件路径变更 - fileprotect_0004：文件/目录变更 - av_1002：病毒 - av_1003：蠕虫 - av_1004：木马 - av_1005：僵尸网络 - av_1006：后门 - av_1007：间谍软件 - av_1008：恶意广告软件 - av_1009：钓鱼 - av_1010：Rootkit - av_1011：勒索软件 - av_1012：黑客工具 - av_1013：灰色软件 - av_1015：Webshell - av_1016：挖矿软件 - login_0001：尝试暴力破解 - login_0002：爆破成功 - login_1001：登录成功 - login_1002：异地登录 - login_1003：弱口令 - malware_0001：shell变更事件上报 - malware_0002：反弹shell事件上报 - malware_1001：恶意程序 - procdet_0001：进程异常行为检测 - procdet_0002：进程提权 - procreport_0001：危险命令 - user_1001：账号变更 - user_1002：风险账号 - vmescape_0001：虚拟机敏感命令执行 - vmescape_0002：虚拟化进程访问敏感文件 - vmescape_0003：虚拟机异常端口访问 - webshell_0001：网站后门 - network_1001：恶意挖矿 - network_1002：对外DDoS攻击 - network_1003：恶意扫描 - network_1004：敏感区域攻击 - ransomware_0001：勒索攻击 - ransomware_0002：勒索攻击 - ransomware_0003：勒索攻击 - fileless_0001：进程注入 - fileless_0002：动态库注入进程 - fileless_0003：关键配置变更 - fileless_0004：环境变量变更 - fileless_0005：内存文件进程 - fileless_0006：vdso劫持 - crontab_1001：Crontab可疑任务 - vul_exploit_0001：Redis漏洞利用攻击 - vul_exploit_0002：Hadoop漏洞利用攻击 - vul_exploit_0003：MySQL漏洞利用攻击 - rootkit_0001：可疑rootkit文件 - rootkit_0002：可疑内核模块 - RASP_0004：上传Webshell - RASP_0018：无文件Webshell - blockexec_001：已知勒索攻击 - hips_0001：Windows Defender防护被禁用 - hips_0002：可疑的黑客工具 - hips_0003：可疑的勒索加密行为 - hips_0004：隐藏账号创建 - hips_0005：读取用户密码凭据 - hips_0006：可疑的SAM文件导出 - hips_0007：可疑shadow copy删除操作 - hips_0008：备份文件删除 - hips_0009：可疑勒索病毒操作注册表 - hips_0010：可疑的异常进程行为 - hips_0011：可疑的扫描探测 - hips_0012：可疑的勒索病毒脚本运行 - hips_0013：可疑的挖矿命令执行 - hips_0014：可疑的禁用windows安全中心 - hips_0015：可疑的停止防火墙服务行为 - hips_0016：可疑的系统自动恢复禁用 - hips_0017：Office 创建可执行文件 - hips_0018：带宏Office文件异常创建 - hips_0019：可疑的注册表操作 - hips_0020：Confluence远程代码执行 - hips_0021：MSDT远程代码执行 - portscan_0001：通用端口扫描 - portscan_0002：秘密端口扫描 - k8s_1001：Kubernetes事件删除 - k8s_1002：创建特权Pod - k8s_1003：Pod中使用交互式shell - k8s_1004：创建敏感目录Pod - k8s_1005：创建主机网络的Pod - k8s_1006：创建主机Pid空间的Pod - k8s_1007：普通pod访问APIserver认证失败 - k8s_1008：普通Pod通过Curl访问APIServer - k8s_1009：系统管理空间执行exec - k8s_1010：系统管理空间创建Pod - k8s_1011：创建静态Pod - k8s_1012：创建DaemonSet - k8s_1013：创建集群计划任务 - k8s_1014：Secrets操作 - k8s_1015：枚举用户可执行的操作 - k8s_1016：高权限RoleBinding或ClusterRoleBinding - k8s_1017：ServiceAccount创建 - k8s_1018：创建Cronjob - k8s_1019：Pod中exec使用交互式shell - k8s_1020：无权限访问Apiserver - k8s_1021：使用curl访问APIServer - k8s_1022：Ingress漏洞 - k8s_1023：中间人攻击 - k8s_1024：蠕虫挖矿木马 - k8s_1025：K8s事件删除 - k8s_1026：SelfSubjectRulesReview场景 - imgblock_0001：镜像白名单阻断 - imgblock_0002：镜像黑名单阻断 - imgblock_0003：镜像标签白名单阻断 - imgblock_0004：镜像标签黑名单阻断 - imgblock_0005：创建容器白名单阻断 - imgblock_0006：创建容器黑名单阻断 - imgblock_0007：容器mount proc阻断 - imgblock_0008：容器seccomp unconfined阻断 - imgblock_0009：容器特权阻断 - imgblock_0010：容器capabilities阻断 - honeypot_0001：可疑的蜜罐异常访问  **默认取值**： 不涉及
      * @param {Array<string>} [severityList] **参数解释**: 威胁等级 **约束限制**: 不涉及 **取值范围**: - Security：安全 - Low：低危 - Medium：中危 - High：高危 - Critical：危急  **默认取值**: 不涉及 
      * @param {string} [attackTag] **参数解释**: 攻击标识 **约束限制**: 不涉及 **取值范围**: - attack_success：攻击成功 - attack_attempt：攻击尝试 - attack_blocked：攻击被阻断 - abnormal_behavior：异常行为 - collapsible_host：主机失陷 - system_vulnerability：系统脆弱性  **默认取值**: 不涉及 
@@ -3036,7 +3036,7 @@ export class HssClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询多账号列表
-     * @param {string} [xSecurityToken] **参数解释**: 如果正在使用临时安全凭据，则此header是必需的，该值是临时安全凭据的安全令牌（会话令牌）。 **约束限制**: 不涉及 **取值范围**: 字符长度1-2048位 **默认取值**: 不涉及 
+     * @param {string} [xSecurityToken] **参数解释**: 如果正在使用临时安全凭据，则此 header 是必需的，该值是临时安全凭据的安全令牌（会话令牌）。通过IAM服务的获取临时访问密钥接口获取临时安全凭据。 **约束限制**: 不涉及 **取值范围**: 不涉及字符类型限制。 最小长度0、最大长度32768。 **默认取值**: 不涉及 
      * @param {string} [region] **参数解释**: 区域ID，用于查询目的区域内的资产。获取方式请参见[获取区域ID](hss_02_0026.xml)。 **约束限制**: 不涉及 **取值范围**: 字符长度1-128位 **默认取值**: 不涉及 
      * @param {number} [limit] **参数解释**: 每页显示个数 **约束限制**: 不涉及 **取值范围**: 取值10-200 **默认取值**: 10 
      * @param {number} [offset] **参数解释**: 偏移量：指定返回记录的开始位置 **约束限制**: 不涉及 **取值范围**: 最小值0，最大值2000000 **默认取值**: 默认为0 
@@ -3703,7 +3703,7 @@ export class HssClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询已委托账号树形结构
-     * @param {string} [xSecurityToken] 如果正在使用临时安全凭据，则此header是必需的，该值是临时安全凭据的安全令牌（会话令牌）。
+     * @param {string} [xSecurityToken] **参数解释**: 如果正在使用临时安全凭据，则此 header 是必需的，该值是临时安全凭据的安全令牌（会话令牌）。通过IAM服务的获取临时访问密钥接口获取临时安全凭据。 **约束限制**: 不涉及 **取值范围**: 不涉及字符类型限制。 最小长度0、最大长度32768。 **默认取值**: 不涉及 
      * @param {string} [region] **参数解释**: 区域ID，用于查询目的区域内的资产。获取方式请参见[获取区域ID](hss_02_0026.xml)。 **约束限制**: 不涉及 **取值范围**: 字符长度1-128位 **默认取值**: 不涉及 
      * @param {boolean} [refresh] **参数解释**: 是否强制从organization同步组织信息 **约束限制**: 不涉及 **取值范围**: - true：强制从organization同步组织信息 - false：使用本地缓存的组织信息  **默认取值**: false 
      * @param {*} [options] Override http request option.
@@ -3923,46 +3923,6 @@ export class HssClient {
      */
     public listEventType(listEventTypeRequest?: ListEventTypeRequest): Promise<ListEventTypeResponse> {
         const options = ParamCreater().listEventType(listEventTypeRequest);
-
-         // @ts-ignore
-        options['responseHeaders'] = [''];
-
-        return this.hcClient.sendRequest(options);
-    }
-
-    /**
-     * 查询已忽略的服务器列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @summary 查询已忽略的服务器列表
-     * @param {string} [enterpriseProjectId] **参数解释**: 企业项目ID，用于过滤不同企业项目下的资产。获取方式请参见[获取企业项目ID](hss_02_0027.xml)。 如需查询所有企业项目下的资产请传参“all_granted_eps”。 **约束限制**: 开通企业项目功能后才需要配置企业项目ID参数。 **取值范围**: 字符长度1-256位 **默认取值**: 0，表示默认企业项目（default）。 
-     * @param {string} [version] **参数解释**： 主机开通的版本 **约束限制**: 不涉及 **取值范围**： 包含如下7种输入。 - hss.version.null ：无。 - hss.version.basic ：基础版。 - hss.version.advanced ：专业版。 - hss.version.enterprise ：企业版。 - hss.version.premium ：旗舰版。 - hss.version.wtp ：网页防篡改版。 - hss.version.container.enterprise：容器版。 - hss.version.container.wtp：容器网页防篡改增值项。  **默认取值**: 不涉及
-     * @param {string} [agentStatus] **参数解释**： Agent状态 **约束限制**: 不涉及 **取值范围**： - installed：已安装 - not_installed：未安装 - online：在线 - offline：离线 - install_failed：安装失败 - installing：安装中  **默认取值**: 不涉及 
-     * @param {string} [detectResult] **参数解释**: 检测结果 **约束限制**: 不涉及 **取值范围**: 包含如下4种： - undetected：未检测 - clean：无风险 - risk：有风险 - scanning：检测中  **默认取值**: 不涉及 
-     * @param {string} [hostName] **参数解释**: 服务器名称 **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
-     * @param {string} [hostId] **参数解释**: 服务器的唯一标识ID **约束限制**: 不涉及 **取值范围**: 字符长度1-64位 **默认取值**: 不涉及 
-     * @param {string} [hostStatus] **参数解释**: 主机状态 **约束限制**: 不涉及 **取值范围**: 包含如下4种： - ACTIVE：正在运行 - SHUTOFF：关机 - BUILDING：创建中 - ERROR：故障  **默认取值**: 不涉及 
-     * @param {string} [osType] **参数解释**: 操作系统类型。 **约束限制**: 不涉及 **取值范围**: - Linux：Linux操作系统。 - Windows：Windows操作系统。  **默认取值**: 无 
-     * @param {string} [privateIp] **参数解释**: 服务器私有IP **约束限制**: 不涉及 **取值范围**: 字符长度1-128位 **默认取值**: 不涉及 
-     * @param {string} [publicIp] **参数解释**: 服务器弹性IP地址 **约束限制**: 不涉及 **取值范围**: IPv4格式（长度7-15位）、IPv6格式（长度15-39位） **默认取值**: 无 
-     * @param {string} [ipAddr] **参数解释**: 公网或私网IP **约束限制**: 不涉及 **取值范围**: 字符长度1-128位 **默认取值**: 不涉及 
-     * @param {string} [protectStatus] **参数解释**: 防护状态 **约束限制**: 不涉及 **取值范围**: 包含如下3种： - closed：关闭 - opened：开启 - protection_exception：防护异常  **默认取值**: 不涉及 
-     * @param {string} [groupId] **参数解释**: 服务器组的唯一标识ID **约束限制**: 不涉及 **取值范围**: 字符长度1-64位 **默认取值**: 不涉及 
-     * @param {string} [groupName] **参数解释**: 服务器组名称。 **约束限制**: 不涉及 **取值范围**: 字符长度1-64位 **默认取值**: 无 
-     * @param {string} [policyGroupId] **参数解释**: 策略组ID **约束限制**: 不涉及 **取值范围**: 字符长度1-128位 **默认取值**: 不涉及 
-     * @param {string} [policyGroupName] **参数解释**: 策略组名称 **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
-     * @param {string} [chargingMode] **参数解释**： 收费模式 **约束限制**: 不涉及 **取值范围**: - packet_cycle ：包年/包月。 - on_demand ：按需。  **默认取值**: 不涉及
-     * @param {string} [assetValue] **参数解释**: 资产重要性 **约束限制**: 不涉及 **取值范围**： - important：重要资产 - common：一般资产 - test：测试资产  **默认取值**: 不涉及 
-     * @param {string} [label] **参数解释**: 服务器标签，格式为\&quot;key:value\&quot; **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
-     * @param {boolean} [hasIntrusion] **参数解释**: 存在告警事件 **约束限制**: 不涉及 **取值范围**: true或者false **默认取值**: 不涉及 
-     * @param {number} [offset] **参数解释**: 偏移量：指定返回记录的开始位置 **约束限制**: 不涉及 **取值范围**: 最小值0，最大值2000000 **默认取值**: 默认为0 
-     * @param {number} [limit] **参数解释**: 每页显示个数 **约束限制**: 不涉及 **取值范围**: 取值10-200 **默认取值**: 10 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public listIgnoreHosts(listIgnoreHostsRequest?: ListIgnoreHostsRequest): Promise<ListIgnoreHostsResponse> {
-        const options = ParamCreater().listIgnoreHosts(listIgnoreHostsRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -4287,7 +4247,7 @@ export class HssClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 查询账号组织
-     * @param {string} [xSecurityToken] **参数解释**: 如果正在使用临时安全凭据，则此header是必需的，该值是临时安全凭据的安全令牌（会话令牌）。 **约束限制**: 不涉及 **取值范围**: 字符长度1-2048位 **默认取值**: 不涉及 
+     * @param {string} [xSecurityToken] **参数解释**: 如果正在使用临时安全凭据，则此 header 是必需的，该值是临时安全凭据的安全令牌（会话令牌）。通过IAM服务的获取临时访问密钥接口获取临时安全凭据。 **约束限制**: 不涉及 **取值范围**: 不涉及字符类型限制。 最小长度0、最大长度32768。 **默认取值**: 不涉及 
      * @param {string} [region] **参数解释**: 区域ID，用于查询目的区域内的资产。获取方式请参见[获取区域ID](hss_02_0026.xml)。 **约束限制**: 不涉及 **取值范围**: 字符长度1-128位 **默认取值**: 不涉及 
      * @param {string} [enterpriseProjectId] **参数解释**: 企业项目ID，用于过滤不同企业项目下的资产。获取方式请参见[获取企业项目ID](hss_02_0027.xml)。 如需查询所有企业项目下的资产请传参“all_granted_eps”。 **约束限制**: 开通企业项目功能后才需要配置企业项目ID参数。 **取值范围**: 字符长度1-256位 **默认取值**: 0，表示默认企业项目（default）。 
      * @param {boolean} [isRefresh] **参数解释**: 控制是否忽略本地缓存，强制从组织服务同步最新的组织树信息； **约束限制**: 无特殊约束，按需选择是否强制同步； **取值范围**: true（强制同步）、false（使用本地缓存，默认） **默认取值**: false 
@@ -4319,34 +4279,6 @@ export class HssClient {
      */
     public listPluginInstallScript(listPluginInstallScriptRequest?: ListPluginInstallScriptRequest): Promise<ListPluginInstallScriptResponse> {
         const options = ParamCreater().listPluginInstallScript(listPluginInstallScriptRequest);
-
-         // @ts-ignore
-        options['responseHeaders'] = [''];
-
-        return this.hcClient.sendRequest(options);
-    }
-
-    /**
-     * 查询主机或容器上的进程列表。
-     * 
-     * Please refer to HUAWEI cloud API Explorer for details.
-     *
-     * @summary 查询进程列表
-     * @param {string} hostId **参数解释**: 服务器ID **约束限制**: 不涉及 **取值范围**: 字符长度1-64位 **默认取值**: 不涉及 
-     * @param {string} [enterpriseProjectId] **参数解释**: 企业项目ID，用于过滤不同企业项目下的资产。获取方式请参见[获取企业项目ID](hss_02_0027.xml)。 如需查询所有企业项目下的资产请传参“all_granted_eps”。 **约束限制**: 开通企业项目功能后才需要配置企业项目ID参数。 **取值范围**: 字符长度1-256位 **默认取值**: 0，表示默认企业项目（default）。 
-     * @param {string} [hostName] **参数解释**: 服务器名称 **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
-     * @param {string} [hostIp] **参数解释**: 服务器IP **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
-     * @param {string} [user] **参数解释**: 进程启动用户 **约束限制**: 不涉及 **取值范围**: 字符长度1-64位 **默认取值**: 不涉及 
-     * @param {string} [path] **参数解释**: 进程可执行文件路径 **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
-     * @param {string} [launchParams] **参数解释**: 进程启动参数 **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
-     * @param {string} [category] **参数解释**: 类别 **约束限制**: 不涉及 **取值范围**: - host：主机 - container：容器 - serverless：无服务器  **默认取值**: host 
-     * @param {number} [offset] **参数解释**: 偏移量：指定返回记录的开始位置 **约束限制**: 不涉及 **取值范围**: 最小值0，最大值2000000 **默认取值**: 默认为0 
-     * @param {number} [limit] **参数解释**: 每页显示个数 **约束限制**: 不涉及 **取值范围**: 取值10-200 **默认取值**: 10 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public listProcesses(listProcessesRequest?: ListProcessesRequest): Promise<ListProcessesResponse> {
-        const options = ParamCreater().listProcesses(listProcessesRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -4679,7 +4611,7 @@ export class HssClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 获取可信服务状态
-     * @param {string} [xSecurityToken] 如果正在使用临时安全凭据，则此header是必需的，该值是临时安全凭据的安全令牌（会话令牌）。
+     * @param {string} [xSecurityToken] **参数解释**: 如果正在使用临时安全凭据，则此 header 是必需的，该值是临时安全凭据的安全令牌（会话令牌）。通过IAM服务的获取临时访问密钥接口获取临时安全凭据。 **约束限制**: 不涉及 **取值范围**: 不涉及字符类型限制。 最小长度0、最大长度32768。 **默认取值**: 不涉及 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -5080,9 +5012,9 @@ export class HssClient {
      *
      * @summary 查询告警事件统计
      * @param {string} [enterpriseProjectId] **参数解释**: 企业项目ID，用于过滤不同企业项目下的资产。获取方式请参见[获取企业项目ID](hss_02_0027.xml)。 如需查询所有企业项目下的资产请传参“all_granted_eps”。 **约束限制**: 开通企业项目功能后才需要配置企业项目ID参数。 **取值范围**: 字符长度1-256位 **默认取值**: 0，表示默认企业项目（default）。 
-     * @param {number} [lastDays] **参数解释**: 查询时间范围天数 **约束限制**: 与begin_time、end_time互斥，不可同时传参，优先按last_days筛选 **取值范围**: 最小值1，最大值90（支持查询近90天内任务） **默认取值**: 不涉及 
      * @param {number} [beginTime] **参数解释**: 开始时间，13位时间戳 **约束限制**: 需小于等于end_time，未传end_time时默认查询至当前时间 **取值范围**: 最小值0，最大值9223372036854775807（UTC时区，从1970-01-01 00:00:00开始计算） **默认取值**: 不涉及 
      * @param {number} [endTime] **参数解释**: 结束时间，13位时间戳 **约束限制**: 需大于等于begin_time，未传begin_time时默认从时间戳0开始查询 **取值范围**: 最小值0，最大值9223372036854775807（UTC时区，从1970-01-01 00:00:00开始计算） **默认取值**: 不涉及 
+     * @param {number} [lastDays] **参数解释**: 查询时间范围天数，与自定义查询时间begin_time，end_time互斥。 **约束限制**: 不涉及 **取值范围**: 最小值1，最大值30 **默认取值**: 不涉及 
      * @param {string} [category] **参数解释**: 事件类别 **约束限制**: 不涉及 **取值范围**: - host：主机安全事件 - container：容器安全事件 - serverless：serverless - ai：AI Defender  **默认取值**: host 
      * @param {string} [hostName] **参数解释**: 服务器名称 **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
      * @param {string} [hostId] **参数解释**: 服务器的唯一标识ID **约束限制**: 不涉及 **取值范围**: 字符长度1-64位 **默认取值**: 不涉及 
@@ -5692,7 +5624,7 @@ export class HssClient {
      * Please refer to HUAWEI cloud API Explorer for details.
      *
      * @summary 校验当前账号是否是管理员账号（包含组织管理员和委托管理员）
-     * @param {string} [xSecurityToken] 如果正在使用临时安全凭据，则此header是必需的，该值是临时安全凭据的安全令牌（会话令牌）。
+     * @param {string} [xSecurityToken] **参数解释**: 如果正在使用临时安全凭据，则此 header 是必需的，该值是临时安全凭据的安全令牌（会话令牌）。通过IAM服务的获取临时访问密钥接口获取临时安全凭据。 **约束限制**: 不涉及 **取值范围**: 不涉及字符类型限制。 最小长度0、最大长度32768。 **默认取值**: 不涉及 
      * @param {string} [region] **参数解释**: 区域ID，用于查询目的区域内的资产。获取方式请参见[获取区域ID](hss_02_0026.xml)。 **约束限制**: 不涉及 **取值范围**: 字符长度1-128位 **默认取值**: 不涉及 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -7443,6 +7375,34 @@ export class HssClient {
      */
     public listProcessStatistics(listProcessStatisticsRequest?: ListProcessStatisticsRequest): Promise<ListProcessStatisticsResponse> {
         const options = ParamCreater().listProcessStatistics(listProcessStatisticsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 查询主机或容器上的进程列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询进程列表
+     * @param {string} hostId **参数解释**: 服务器ID **约束限制**: 不涉及 **取值范围**: 字符长度1-64位 **默认取值**: 不涉及 
+     * @param {string} [enterpriseProjectId] **参数解释**: 企业项目ID，用于过滤不同企业项目下的资产。获取方式请参见[获取企业项目ID](hss_02_0027.xml)。 如需查询所有企业项目下的资产请传参“all_granted_eps”。 **约束限制**: 开通企业项目功能后才需要配置企业项目ID参数。 **取值范围**: 字符长度1-256位 **默认取值**: 0，表示默认企业项目（default）。 
+     * @param {string} [hostName] **参数解释**: 服务器名称 **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
+     * @param {string} [hostIp] **参数解释**: 服务器IP **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
+     * @param {string} [user] **参数解释**: 进程启动用户 **约束限制**: 不涉及 **取值范围**: 字符长度1-64位 **默认取值**: 不涉及 
+     * @param {string} [path] **参数解释**: 进程可执行文件路径 **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
+     * @param {string} [launchParams] **参数解释**: 进程启动参数 **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
+     * @param {string} [category] **参数解释**: 类别 **约束限制**: 不涉及 **取值范围**: - host：主机 - container：容器 - serverless：无服务器  **默认取值**: host 
+     * @param {number} [offset] **参数解释**: 偏移量：指定返回记录的开始位置 **约束限制**: 不涉及 **取值范围**: 最小值0，最大值2000000 **默认取值**: 默认为0 
+     * @param {number} [limit] **参数解释**: 每页显示个数 **约束限制**: 不涉及 **取值范围**: 取值10-200 **默认取值**: 10 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listProcesses(listProcessesRequest?: ListProcessesRequest): Promise<ListProcessesResponse> {
+        const options = ParamCreater().listProcesses(listProcessesRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -10580,6 +10540,46 @@ export class HssClient {
     }
 
     /**
+     * 查询已忽略的服务器列表。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询已忽略的服务器列表
+     * @param {string} [enterpriseProjectId] **参数解释**: 企业项目ID，用于过滤不同企业项目下的资产。获取方式请参见[获取企业项目ID](hss_02_0027.xml)。 如需查询所有企业项目下的资产请传参“all_granted_eps”。 **约束限制**: 开通企业项目功能后才需要配置企业项目ID参数。 **取值范围**: 字符长度1-256位 **默认取值**: 0，表示默认企业项目（default）。 
+     * @param {string} [version] **参数解释**： 主机开通的版本 **约束限制**: 不涉及 **取值范围**： 包含如下7种输入。 - hss.version.null ：无。 - hss.version.basic ：基础版。 - hss.version.advanced ：专业版。 - hss.version.enterprise ：企业版。 - hss.version.premium ：旗舰版。 - hss.version.wtp ：网页防篡改版。 - hss.version.container.enterprise：容器版。 - hss.version.container.wtp：容器网页防篡改增值项。  **默认取值**: 不涉及
+     * @param {string} [agentStatus] **参数解释**： Agent状态 **约束限制**: 不涉及 **取值范围**： - installed：已安装 - not_installed：未安装 - online：在线 - offline：离线 - install_failed：安装失败 - installing：安装中  **默认取值**: 不涉及 
+     * @param {string} [detectResult] **参数解释**: 检测结果 **约束限制**: 不涉及 **取值范围**: 包含如下4种： - undetected：未检测 - clean：无风险 - risk：有风险 - scanning：检测中  **默认取值**: 不涉及 
+     * @param {string} [hostName] **参数解释**: 服务器名称 **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
+     * @param {string} [hostId] **参数解释**: 服务器的唯一标识ID **约束限制**: 不涉及 **取值范围**: 字符长度1-64位 **默认取值**: 不涉及 
+     * @param {string} [hostStatus] **参数解释**: 主机状态 **约束限制**: 不涉及 **取值范围**: 包含如下4种： - ACTIVE：正在运行 - SHUTOFF：关机 - BUILDING：创建中 - ERROR：故障  **默认取值**: 不涉及 
+     * @param {string} [osType] **参数解释**: 操作系统类型。 **约束限制**: 不涉及 **取值范围**: - Linux：Linux操作系统。 - Windows：Windows操作系统。  **默认取值**: 无 
+     * @param {string} [privateIp] **参数解释**: 服务器私有IP **约束限制**: 不涉及 **取值范围**: 字符长度1-128位 **默认取值**: 不涉及 
+     * @param {string} [publicIp] **参数解释**: 服务器弹性IP地址 **约束限制**: 不涉及 **取值范围**: IPv4格式（长度7-15位）、IPv6格式（长度15-39位） **默认取值**: 无 
+     * @param {string} [ipAddr] **参数解释**: 公网或私网IP **约束限制**: 不涉及 **取值范围**: 字符长度1-128位 **默认取值**: 不涉及 
+     * @param {string} [protectStatus] **参数解释**: 防护状态 **约束限制**: 不涉及 **取值范围**: 包含如下3种： - closed：关闭 - opened：开启 - protection_exception：防护异常  **默认取值**: 不涉及 
+     * @param {string} [groupId] **参数解释**: 服务器组的唯一标识ID **约束限制**: 不涉及 **取值范围**: 字符长度1-64位 **默认取值**: 不涉及 
+     * @param {string} [groupName] **参数解释**: 服务器组名称。 **约束限制**: 不涉及 **取值范围**: 字符长度1-64位 **默认取值**: 无 
+     * @param {string} [policyGroupId] **参数解释**: 策略组ID **约束限制**: 不涉及 **取值范围**: 字符长度1-128位 **默认取值**: 不涉及 
+     * @param {string} [policyGroupName] **参数解释**: 策略组名称 **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
+     * @param {string} [chargingMode] **参数解释**： 收费模式 **约束限制**: 不涉及 **取值范围**: - packet_cycle ：包年/包月。 - on_demand ：按需。  **默认取值**: 不涉及
+     * @param {string} [assetValue] **参数解释**: 资产重要性 **约束限制**: 不涉及 **取值范围**： - important：重要资产 - common：一般资产 - test：测试资产  **默认取值**: 不涉及 
+     * @param {string} [label] **参数解释**: 服务器标签，格式为\&quot;key:value\&quot; **约束限制**: 不涉及 **取值范围**: 字符长度1-256位 **默认取值**: 不涉及 
+     * @param {boolean} [hasIntrusion] **参数解释**: 存在告警事件 **约束限制**: 不涉及 **取值范围**: true或者false **默认取值**: 不涉及 
+     * @param {number} [offset] **参数解释**: 偏移量：指定返回记录的开始位置 **约束限制**: 不涉及 **取值范围**: 最小值0，最大值2000000 **默认取值**: 默认为0 
+     * @param {number} [limit] **参数解释**: 每页显示个数 **约束限制**: 不涉及 **取值范围**: 取值10-200 **默认取值**: 10 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listIgnoreHosts(listIgnoreHostsRequest?: ListIgnoreHostsRequest): Promise<ListIgnoreHostsResponse> {
+        const options = ParamCreater().listIgnoreHosts(listIgnoreHostsRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
      * 查询主机策略列表。
      * 
      * Please refer to HUAWEI cloud API Explorer for details.
@@ -11762,7 +11762,8 @@ export class HssClient {
      * @param {number} [offset] **参数解释**: 偏移量：指定返回记录的开始位置 **约束限制**: 不涉及 **取值范围**: 最小值0，最大值2000000 **默认取值**: 默认为0 
      * @param {string} [namespace] **参数解释**: 组织名称 **约束限制**: 不涉及 **取值范围**: 字符长度0-65535位 **默认取值**: 不涉及 
      * @param {string} [imageName] **参数解释**: 镜像名称 **约束限制**: 不涉及 **取值范围**: 字符长度0-65535位 **默认取值**: 不涉及 
-     * @param {string} [tagName] **参数解释**: 镜像版本名称 **约束限制**: 不涉及 **取值范围**: 字符长度0-65535位 **默认取值**: 不涉及 
+     * @param {string} [imageVersion] **参数解释**: 镜像版本名称 **约束限制**: 不涉及 **取值范围**: 字符长度0-65535位 **默认取值**: 不涉及 
+     * @param {string} [tagName] **参数解释**: 镜像版本名称，已废弃 **约束限制**: 不涉及 **取值范围**: 字符长度0-65535位 **默认取值**: 不涉及 
      * @param {string} [imageId] **参数解释**: 镜像id **约束限制**: 不涉及 **取值范围**: 字符长度0-65535位 **默认取值**: 不涉及 
      * @param {string} [userName] **参数解释**: 弱口令账号名称 **约束限制**: 不涉及 **取值范围**: 字符长度0-32位 **默认取值**: 不涉及 
      * @param {string} [instanceId] **参数解释**: 企业仓库实例ID，swr共享版无需使用该参数 **约束限制**: 不涉及 **取值范围**: 字符长度0-128位 **默认取值**: 不涉及 
@@ -12638,7 +12639,7 @@ export class HssClient {
      *
      * @summary 查询主机配额统计信息
      * @param {string} [enterpriseProjectId] **参数解释**: 企业项目ID，用于过滤不同企业项目下的资产。获取方式请参见[获取企业项目ID](hss_02_0027.xml)。 如需查询所有企业项目下的资产请传参“all_granted_eps”。 **约束限制**: 开通企业项目功能后才需要配置企业项目ID参数。 **取值范围**: 字符长度1-256位 **默认取值**: 0，表示默认企业项目（default）。 
-     * @param {string} [chargingMode] **参数解释**: 计费模式，用于过滤不同计费模式下的配额信息。 **约束限制**: 不涉及 **取值范围**: 字符长度1-32位 **默认取值**: 不涉及 
+     * @param {string} [chargingMode] **参数解释**: 计费模式，用于过滤不同计费模式下的配额信息。 **约束限制**: 不涉及 **取值范围**: - packet_cycle：包周期 - on_demand：按需 **默认取值**: 不涉及 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -21815,190 +21816,6 @@ export const ParamCreater = function () {
         },
     
         /**
-         * 查询已忽略的服务器列表。
-         * 
-         * Please refer to HUAWEI cloud API Explorer for details.
-         */
-        listIgnoreHosts(listIgnoreHostsRequest?: ListIgnoreHostsRequest) {
-            const options = {
-                method: "GET",
-                url: "/v5/{project_id}/hosts/ignore",
-                contentType: "application/json",
-                queryParams: {},
-                pathParams: {},
-                headers: {}
-            };
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-            
-            let enterpriseProjectId;
-            
-            let version;
-            
-            let agentStatus;
-            
-            let detectResult;
-            
-            let hostName;
-            
-            let hostId;
-            
-            let hostStatus;
-            
-            let osType;
-            
-            let privateIp;
-            
-            let publicIp;
-            
-            let ipAddr;
-            
-            let protectStatus;
-            
-            let groupId;
-            
-            let groupName;
-            
-            let policyGroupId;
-            
-            let policyGroupName;
-            
-            let chargingMode;
-            
-            let assetValue;
-            
-            let label;
-            
-            let hasIntrusion;
-            
-            let offset;
-            
-            let limit;
-
-            if (listIgnoreHostsRequest !== null && listIgnoreHostsRequest !== undefined) {
-                if (listIgnoreHostsRequest instanceof ListIgnoreHostsRequest) {
-                    enterpriseProjectId = listIgnoreHostsRequest.enterpriseProjectId;
-                    version = listIgnoreHostsRequest.version;
-                    agentStatus = listIgnoreHostsRequest.agentStatus;
-                    detectResult = listIgnoreHostsRequest.detectResult;
-                    hostName = listIgnoreHostsRequest.hostName;
-                    hostId = listIgnoreHostsRequest.hostId;
-                    hostStatus = listIgnoreHostsRequest.hostStatus;
-                    osType = listIgnoreHostsRequest.osType;
-                    privateIp = listIgnoreHostsRequest.privateIp;
-                    publicIp = listIgnoreHostsRequest.publicIp;
-                    ipAddr = listIgnoreHostsRequest.ipAddr;
-                    protectStatus = listIgnoreHostsRequest.protectStatus;
-                    groupId = listIgnoreHostsRequest.groupId;
-                    groupName = listIgnoreHostsRequest.groupName;
-                    policyGroupId = listIgnoreHostsRequest.policyGroupId;
-                    policyGroupName = listIgnoreHostsRequest.policyGroupName;
-                    chargingMode = listIgnoreHostsRequest.chargingMode;
-                    assetValue = listIgnoreHostsRequest.assetValue;
-                    label = listIgnoreHostsRequest.label;
-                    hasIntrusion = listIgnoreHostsRequest.hasIntrusion;
-                    offset = listIgnoreHostsRequest.offset;
-                    limit = listIgnoreHostsRequest.limit;
-                } else {
-                    enterpriseProjectId = listIgnoreHostsRequest['enterprise_project_id'];
-                    version = listIgnoreHostsRequest['version'];
-                    agentStatus = listIgnoreHostsRequest['agent_status'];
-                    detectResult = listIgnoreHostsRequest['detect_result'];
-                    hostName = listIgnoreHostsRequest['host_name'];
-                    hostId = listIgnoreHostsRequest['host_id'];
-                    hostStatus = listIgnoreHostsRequest['host_status'];
-                    osType = listIgnoreHostsRequest['os_type'];
-                    privateIp = listIgnoreHostsRequest['private_ip'];
-                    publicIp = listIgnoreHostsRequest['public_ip'];
-                    ipAddr = listIgnoreHostsRequest['ip_addr'];
-                    protectStatus = listIgnoreHostsRequest['protect_status'];
-                    groupId = listIgnoreHostsRequest['group_id'];
-                    groupName = listIgnoreHostsRequest['group_name'];
-                    policyGroupId = listIgnoreHostsRequest['policy_group_id'];
-                    policyGroupName = listIgnoreHostsRequest['policy_group_name'];
-                    chargingMode = listIgnoreHostsRequest['charging_mode'];
-                    assetValue = listIgnoreHostsRequest['asset_value'];
-                    label = listIgnoreHostsRequest['label'];
-                    hasIntrusion = listIgnoreHostsRequest['has_intrusion'];
-                    offset = listIgnoreHostsRequest['offset'];
-                    limit = listIgnoreHostsRequest['limit'];
-                }
-            }
-
-        
-            if (enterpriseProjectId !== null && enterpriseProjectId !== undefined) {
-                localVarQueryParameter['enterprise_project_id'] = enterpriseProjectId;
-            }
-            if (version !== null && version !== undefined) {
-                localVarQueryParameter['version'] = version;
-            }
-            if (agentStatus !== null && agentStatus !== undefined) {
-                localVarQueryParameter['agent_status'] = agentStatus;
-            }
-            if (detectResult !== null && detectResult !== undefined) {
-                localVarQueryParameter['detect_result'] = detectResult;
-            }
-            if (hostName !== null && hostName !== undefined) {
-                localVarQueryParameter['host_name'] = hostName;
-            }
-            if (hostId !== null && hostId !== undefined) {
-                localVarQueryParameter['host_id'] = hostId;
-            }
-            if (hostStatus !== null && hostStatus !== undefined) {
-                localVarQueryParameter['host_status'] = hostStatus;
-            }
-            if (osType !== null && osType !== undefined) {
-                localVarQueryParameter['os_type'] = osType;
-            }
-            if (privateIp !== null && privateIp !== undefined) {
-                localVarQueryParameter['private_ip'] = privateIp;
-            }
-            if (publicIp !== null && publicIp !== undefined) {
-                localVarQueryParameter['public_ip'] = publicIp;
-            }
-            if (ipAddr !== null && ipAddr !== undefined) {
-                localVarQueryParameter['ip_addr'] = ipAddr;
-            }
-            if (protectStatus !== null && protectStatus !== undefined) {
-                localVarQueryParameter['protect_status'] = protectStatus;
-            }
-            if (groupId !== null && groupId !== undefined) {
-                localVarQueryParameter['group_id'] = groupId;
-            }
-            if (groupName !== null && groupName !== undefined) {
-                localVarQueryParameter['group_name'] = groupName;
-            }
-            if (policyGroupId !== null && policyGroupId !== undefined) {
-                localVarQueryParameter['policy_group_id'] = policyGroupId;
-            }
-            if (policyGroupName !== null && policyGroupName !== undefined) {
-                localVarQueryParameter['policy_group_name'] = policyGroupName;
-            }
-            if (chargingMode !== null && chargingMode !== undefined) {
-                localVarQueryParameter['charging_mode'] = chargingMode;
-            }
-            if (assetValue !== null && assetValue !== undefined) {
-                localVarQueryParameter['asset_value'] = assetValue;
-            }
-            if (label !== null && label !== undefined) {
-                localVarQueryParameter['label'] = label;
-            }
-            if (hasIntrusion !== null && hasIntrusion !== undefined) {
-                localVarQueryParameter['has_intrusion'] = hasIntrusion;
-            }
-            if (offset !== null && offset !== undefined) {
-                localVarQueryParameter['offset'] = offset;
-            }
-            if (limit !== null && limit !== undefined) {
-                localVarQueryParameter['limit'] = limit;
-            }
-
-            options.queryParams = localVarQueryParameter;
-            options.headers = localVarHeaderParameter;
-            return options;
-        },
-    
-        /**
          * 查询已隔离文件列表。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -23071,109 +22888,6 @@ export const ParamCreater = function () {
             }
             if (batchInstall !== null && batchInstall !== undefined) {
                 localVarQueryParameter['batch_install'] = batchInstall;
-            }
-
-            options.queryParams = localVarQueryParameter;
-            options.headers = localVarHeaderParameter;
-            return options;
-        },
-    
-        /**
-         * 查询主机或容器上的进程列表。
-         * 
-         * Please refer to HUAWEI cloud API Explorer for details.
-         */
-        listProcesses(listProcessesRequest?: ListProcessesRequest) {
-            const options = {
-                method: "GET",
-                url: "/v5/{project_id}/asset/processes",
-                contentType: "application/json",
-                queryParams: {},
-                pathParams: {},
-                headers: {}
-            };
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-            
-            let hostId;
-            
-            let enterpriseProjectId;
-            
-            let hostName;
-            
-            let hostIp;
-            
-            let user;
-            
-            let path;
-            
-            let launchParams;
-            
-            let category;
-            
-            let offset;
-            
-            let limit;
-
-            if (listProcessesRequest !== null && listProcessesRequest !== undefined) {
-                if (listProcessesRequest instanceof ListProcessesRequest) {
-                    hostId = listProcessesRequest.hostId;
-                    enterpriseProjectId = listProcessesRequest.enterpriseProjectId;
-                    hostName = listProcessesRequest.hostName;
-                    hostIp = listProcessesRequest.hostIp;
-                    user = listProcessesRequest.user;
-                    path = listProcessesRequest.path;
-                    launchParams = listProcessesRequest.launchParams;
-                    category = listProcessesRequest.category;
-                    offset = listProcessesRequest.offset;
-                    limit = listProcessesRequest.limit;
-                } else {
-                    hostId = listProcessesRequest['host_id'];
-                    enterpriseProjectId = listProcessesRequest['enterprise_project_id'];
-                    hostName = listProcessesRequest['host_name'];
-                    hostIp = listProcessesRequest['host_ip'];
-                    user = listProcessesRequest['user'];
-                    path = listProcessesRequest['path'];
-                    launchParams = listProcessesRequest['launch_params'];
-                    category = listProcessesRequest['category'];
-                    offset = listProcessesRequest['offset'];
-                    limit = listProcessesRequest['limit'];
-                }
-            }
-
-        
-            if (hostId === null || hostId === undefined) {
-                throw new RequiredError('hostId','Required parameter hostId was null or undefined when calling listProcesses.');
-            }
-            if (hostId !== null && hostId !== undefined) {
-                localVarQueryParameter['host_id'] = hostId;
-            }
-            if (enterpriseProjectId !== null && enterpriseProjectId !== undefined) {
-                localVarQueryParameter['enterprise_project_id'] = enterpriseProjectId;
-            }
-            if (hostName !== null && hostName !== undefined) {
-                localVarQueryParameter['host_name'] = hostName;
-            }
-            if (hostIp !== null && hostIp !== undefined) {
-                localVarQueryParameter['host_ip'] = hostIp;
-            }
-            if (user !== null && user !== undefined) {
-                localVarQueryParameter['user'] = user;
-            }
-            if (path !== null && path !== undefined) {
-                localVarQueryParameter['path'] = path;
-            }
-            if (launchParams !== null && launchParams !== undefined) {
-                localVarQueryParameter['launch_params'] = launchParams;
-            }
-            if (category !== null && category !== undefined) {
-                localVarQueryParameter['category'] = category;
-            }
-            if (offset !== null && offset !== undefined) {
-                localVarQueryParameter['offset'] = offset;
-            }
-            if (limit !== null && limit !== undefined) {
-                localVarQueryParameter['limit'] = limit;
             }
 
             options.queryParams = localVarQueryParameter;
@@ -25343,11 +25057,11 @@ export const ParamCreater = function () {
             
             let enterpriseProjectId;
             
-            let lastDays;
-            
             let beginTime;
             
             let endTime;
+            
+            let lastDays;
             
             let category;
             
@@ -25388,9 +25102,9 @@ export const ParamCreater = function () {
             if (showEventStatisticsRequest !== null && showEventStatisticsRequest !== undefined) {
                 if (showEventStatisticsRequest instanceof ShowEventStatisticsRequest) {
                     enterpriseProjectId = showEventStatisticsRequest.enterpriseProjectId;
-                    lastDays = showEventStatisticsRequest.lastDays;
                     beginTime = showEventStatisticsRequest.beginTime;
                     endTime = showEventStatisticsRequest.endTime;
+                    lastDays = showEventStatisticsRequest.lastDays;
                     category = showEventStatisticsRequest.category;
                     hostName = showEventStatisticsRequest.hostName;
                     hostId = showEventStatisticsRequest.hostId;
@@ -25411,9 +25125,9 @@ export const ParamCreater = function () {
                     source = showEventStatisticsRequest.source;
                 } else {
                     enterpriseProjectId = showEventStatisticsRequest['enterprise_project_id'];
-                    lastDays = showEventStatisticsRequest['last_days'];
                     beginTime = showEventStatisticsRequest['begin_time'];
                     endTime = showEventStatisticsRequest['end_time'];
+                    lastDays = showEventStatisticsRequest['last_days'];
                     category = showEventStatisticsRequest['category'];
                     hostName = showEventStatisticsRequest['host_name'];
                     hostId = showEventStatisticsRequest['host_id'];
@@ -25439,14 +25153,14 @@ export const ParamCreater = function () {
             if (enterpriseProjectId !== null && enterpriseProjectId !== undefined) {
                 localVarQueryParameter['enterprise_project_id'] = enterpriseProjectId;
             }
-            if (lastDays !== null && lastDays !== undefined) {
-                localVarQueryParameter['last_days'] = lastDays;
-            }
             if (beginTime !== null && beginTime !== undefined) {
                 localVarQueryParameter['begin_time'] = beginTime;
             }
             if (endTime !== null && endTime !== undefined) {
                 localVarQueryParameter['end_time'] = endTime;
+            }
+            if (lastDays !== null && lastDays !== undefined) {
+                localVarQueryParameter['last_days'] = lastDays;
             }
             if (category !== null && category !== undefined) {
                 localVarQueryParameter['category'] = category;
@@ -32059,6 +31773,109 @@ export const ParamCreater = function () {
             }
             if (path !== null && path !== undefined) {
                 localVarQueryParameter['path'] = path;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 查询主机或容器上的进程列表。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        listProcesses(listProcessesRequest?: ListProcessesRequest) {
+            const options = {
+                method: "GET",
+                url: "/v5/{project_id}/asset/processes",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let hostId;
+            
+            let enterpriseProjectId;
+            
+            let hostName;
+            
+            let hostIp;
+            
+            let user;
+            
+            let path;
+            
+            let launchParams;
+            
+            let category;
+            
+            let offset;
+            
+            let limit;
+
+            if (listProcessesRequest !== null && listProcessesRequest !== undefined) {
+                if (listProcessesRequest instanceof ListProcessesRequest) {
+                    hostId = listProcessesRequest.hostId;
+                    enterpriseProjectId = listProcessesRequest.enterpriseProjectId;
+                    hostName = listProcessesRequest.hostName;
+                    hostIp = listProcessesRequest.hostIp;
+                    user = listProcessesRequest.user;
+                    path = listProcessesRequest.path;
+                    launchParams = listProcessesRequest.launchParams;
+                    category = listProcessesRequest.category;
+                    offset = listProcessesRequest.offset;
+                    limit = listProcessesRequest.limit;
+                } else {
+                    hostId = listProcessesRequest['host_id'];
+                    enterpriseProjectId = listProcessesRequest['enterprise_project_id'];
+                    hostName = listProcessesRequest['host_name'];
+                    hostIp = listProcessesRequest['host_ip'];
+                    user = listProcessesRequest['user'];
+                    path = listProcessesRequest['path'];
+                    launchParams = listProcessesRequest['launch_params'];
+                    category = listProcessesRequest['category'];
+                    offset = listProcessesRequest['offset'];
+                    limit = listProcessesRequest['limit'];
+                }
+            }
+
+        
+            if (hostId === null || hostId === undefined) {
+                throw new RequiredError('hostId','Required parameter hostId was null or undefined when calling listProcesses.');
+            }
+            if (hostId !== null && hostId !== undefined) {
+                localVarQueryParameter['host_id'] = hostId;
+            }
+            if (enterpriseProjectId !== null && enterpriseProjectId !== undefined) {
+                localVarQueryParameter['enterprise_project_id'] = enterpriseProjectId;
+            }
+            if (hostName !== null && hostName !== undefined) {
+                localVarQueryParameter['host_name'] = hostName;
+            }
+            if (hostIp !== null && hostIp !== undefined) {
+                localVarQueryParameter['host_ip'] = hostIp;
+            }
+            if (user !== null && user !== undefined) {
+                localVarQueryParameter['user'] = user;
+            }
+            if (path !== null && path !== undefined) {
+                localVarQueryParameter['path'] = path;
+            }
+            if (launchParams !== null && launchParams !== undefined) {
+                localVarQueryParameter['launch_params'] = launchParams;
+            }
+            if (category !== null && category !== undefined) {
+                localVarQueryParameter['category'] = category;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
             }
 
             options.queryParams = localVarQueryParameter;
@@ -40883,6 +40700,190 @@ export const ParamCreater = function () {
         },
     
         /**
+         * 查询已忽略的服务器列表。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        listIgnoreHosts(listIgnoreHostsRequest?: ListIgnoreHostsRequest) {
+            const options = {
+                method: "GET",
+                url: "/v5/{project_id}/hosts/ignore",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let enterpriseProjectId;
+            
+            let version;
+            
+            let agentStatus;
+            
+            let detectResult;
+            
+            let hostName;
+            
+            let hostId;
+            
+            let hostStatus;
+            
+            let osType;
+            
+            let privateIp;
+            
+            let publicIp;
+            
+            let ipAddr;
+            
+            let protectStatus;
+            
+            let groupId;
+            
+            let groupName;
+            
+            let policyGroupId;
+            
+            let policyGroupName;
+            
+            let chargingMode;
+            
+            let assetValue;
+            
+            let label;
+            
+            let hasIntrusion;
+            
+            let offset;
+            
+            let limit;
+
+            if (listIgnoreHostsRequest !== null && listIgnoreHostsRequest !== undefined) {
+                if (listIgnoreHostsRequest instanceof ListIgnoreHostsRequest) {
+                    enterpriseProjectId = listIgnoreHostsRequest.enterpriseProjectId;
+                    version = listIgnoreHostsRequest.version;
+                    agentStatus = listIgnoreHostsRequest.agentStatus;
+                    detectResult = listIgnoreHostsRequest.detectResult;
+                    hostName = listIgnoreHostsRequest.hostName;
+                    hostId = listIgnoreHostsRequest.hostId;
+                    hostStatus = listIgnoreHostsRequest.hostStatus;
+                    osType = listIgnoreHostsRequest.osType;
+                    privateIp = listIgnoreHostsRequest.privateIp;
+                    publicIp = listIgnoreHostsRequest.publicIp;
+                    ipAddr = listIgnoreHostsRequest.ipAddr;
+                    protectStatus = listIgnoreHostsRequest.protectStatus;
+                    groupId = listIgnoreHostsRequest.groupId;
+                    groupName = listIgnoreHostsRequest.groupName;
+                    policyGroupId = listIgnoreHostsRequest.policyGroupId;
+                    policyGroupName = listIgnoreHostsRequest.policyGroupName;
+                    chargingMode = listIgnoreHostsRequest.chargingMode;
+                    assetValue = listIgnoreHostsRequest.assetValue;
+                    label = listIgnoreHostsRequest.label;
+                    hasIntrusion = listIgnoreHostsRequest.hasIntrusion;
+                    offset = listIgnoreHostsRequest.offset;
+                    limit = listIgnoreHostsRequest.limit;
+                } else {
+                    enterpriseProjectId = listIgnoreHostsRequest['enterprise_project_id'];
+                    version = listIgnoreHostsRequest['version'];
+                    agentStatus = listIgnoreHostsRequest['agent_status'];
+                    detectResult = listIgnoreHostsRequest['detect_result'];
+                    hostName = listIgnoreHostsRequest['host_name'];
+                    hostId = listIgnoreHostsRequest['host_id'];
+                    hostStatus = listIgnoreHostsRequest['host_status'];
+                    osType = listIgnoreHostsRequest['os_type'];
+                    privateIp = listIgnoreHostsRequest['private_ip'];
+                    publicIp = listIgnoreHostsRequest['public_ip'];
+                    ipAddr = listIgnoreHostsRequest['ip_addr'];
+                    protectStatus = listIgnoreHostsRequest['protect_status'];
+                    groupId = listIgnoreHostsRequest['group_id'];
+                    groupName = listIgnoreHostsRequest['group_name'];
+                    policyGroupId = listIgnoreHostsRequest['policy_group_id'];
+                    policyGroupName = listIgnoreHostsRequest['policy_group_name'];
+                    chargingMode = listIgnoreHostsRequest['charging_mode'];
+                    assetValue = listIgnoreHostsRequest['asset_value'];
+                    label = listIgnoreHostsRequest['label'];
+                    hasIntrusion = listIgnoreHostsRequest['has_intrusion'];
+                    offset = listIgnoreHostsRequest['offset'];
+                    limit = listIgnoreHostsRequest['limit'];
+                }
+            }
+
+        
+            if (enterpriseProjectId !== null && enterpriseProjectId !== undefined) {
+                localVarQueryParameter['enterprise_project_id'] = enterpriseProjectId;
+            }
+            if (version !== null && version !== undefined) {
+                localVarQueryParameter['version'] = version;
+            }
+            if (agentStatus !== null && agentStatus !== undefined) {
+                localVarQueryParameter['agent_status'] = agentStatus;
+            }
+            if (detectResult !== null && detectResult !== undefined) {
+                localVarQueryParameter['detect_result'] = detectResult;
+            }
+            if (hostName !== null && hostName !== undefined) {
+                localVarQueryParameter['host_name'] = hostName;
+            }
+            if (hostId !== null && hostId !== undefined) {
+                localVarQueryParameter['host_id'] = hostId;
+            }
+            if (hostStatus !== null && hostStatus !== undefined) {
+                localVarQueryParameter['host_status'] = hostStatus;
+            }
+            if (osType !== null && osType !== undefined) {
+                localVarQueryParameter['os_type'] = osType;
+            }
+            if (privateIp !== null && privateIp !== undefined) {
+                localVarQueryParameter['private_ip'] = privateIp;
+            }
+            if (publicIp !== null && publicIp !== undefined) {
+                localVarQueryParameter['public_ip'] = publicIp;
+            }
+            if (ipAddr !== null && ipAddr !== undefined) {
+                localVarQueryParameter['ip_addr'] = ipAddr;
+            }
+            if (protectStatus !== null && protectStatus !== undefined) {
+                localVarQueryParameter['protect_status'] = protectStatus;
+            }
+            if (groupId !== null && groupId !== undefined) {
+                localVarQueryParameter['group_id'] = groupId;
+            }
+            if (groupName !== null && groupName !== undefined) {
+                localVarQueryParameter['group_name'] = groupName;
+            }
+            if (policyGroupId !== null && policyGroupId !== undefined) {
+                localVarQueryParameter['policy_group_id'] = policyGroupId;
+            }
+            if (policyGroupName !== null && policyGroupName !== undefined) {
+                localVarQueryParameter['policy_group_name'] = policyGroupName;
+            }
+            if (chargingMode !== null && chargingMode !== undefined) {
+                localVarQueryParameter['charging_mode'] = chargingMode;
+            }
+            if (assetValue !== null && assetValue !== undefined) {
+                localVarQueryParameter['asset_value'] = assetValue;
+            }
+            if (label !== null && label !== undefined) {
+                localVarQueryParameter['label'] = label;
+            }
+            if (hasIntrusion !== null && hasIntrusion !== undefined) {
+                localVarQueryParameter['has_intrusion'] = hasIntrusion;
+            }
+            if (offset !== null && offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+            if (limit !== null && limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
          * 查询主机策略列表。
          * 
          * Please refer to HUAWEI cloud API Explorer for details.
@@ -44695,6 +44696,8 @@ export const ParamCreater = function () {
             
             let imageName;
             
+            let imageVersion;
+            
             let tagName;
             
             let imageId;
@@ -44712,6 +44715,7 @@ export const ParamCreater = function () {
                     offset = listImageWeakPwdUsersRequest.offset;
                     namespace = listImageWeakPwdUsersRequest.namespace;
                     imageName = listImageWeakPwdUsersRequest.imageName;
+                    imageVersion = listImageWeakPwdUsersRequest.imageVersion;
                     tagName = listImageWeakPwdUsersRequest.tagName;
                     imageId = listImageWeakPwdUsersRequest.imageId;
                     userName = listImageWeakPwdUsersRequest.userName;
@@ -44724,6 +44728,7 @@ export const ParamCreater = function () {
                     offset = listImageWeakPwdUsersRequest['offset'];
                     namespace = listImageWeakPwdUsersRequest['namespace'];
                     imageName = listImageWeakPwdUsersRequest['image_name'];
+                    imageVersion = listImageWeakPwdUsersRequest['image_version'];
                     tagName = listImageWeakPwdUsersRequest['tag_name'];
                     imageId = listImageWeakPwdUsersRequest['image_id'];
                     userName = listImageWeakPwdUsersRequest['user_name'];
@@ -44752,6 +44757,9 @@ export const ParamCreater = function () {
             }
             if (imageName !== null && imageName !== undefined) {
                 localVarQueryParameter['image_name'] = imageName;
+            }
+            if (imageVersion !== null && imageVersion !== undefined) {
+                localVarQueryParameter['image_version'] = imageVersion;
             }
             if (tagName !== null && tagName !== undefined) {
                 localVarQueryParameter['tag_name'] = tagName;

@@ -2,9 +2,9 @@
 
 export class ShowEventStatisticsRequest {
     private 'enterprise_project_id'?: string;
-    private 'last_days'?: number;
     private 'begin_time'?: number;
     private 'end_time'?: number;
+    private 'last_days'?: number;
     public category?: string;
     private 'host_name'?: string;
     private 'host_id'?: string;
@@ -35,16 +35,6 @@ export class ShowEventStatisticsRequest {
     public get enterpriseProjectId(): string | undefined {
         return this['enterprise_project_id'];
     }
-    public withLastDays(lastDays: number): ShowEventStatisticsRequest {
-        this['last_days'] = lastDays;
-        return this;
-    }
-    public set lastDays(lastDays: number  | undefined) {
-        this['last_days'] = lastDays;
-    }
-    public get lastDays(): number | undefined {
-        return this['last_days'];
-    }
     public withBeginTime(beginTime: number): ShowEventStatisticsRequest {
         this['begin_time'] = beginTime;
         return this;
@@ -64,6 +54,16 @@ export class ShowEventStatisticsRequest {
     }
     public get endTime(): number | undefined {
         return this['end_time'];
+    }
+    public withLastDays(lastDays: number): ShowEventStatisticsRequest {
+        this['last_days'] = lastDays;
+        return this;
+    }
+    public set lastDays(lastDays: number  | undefined) {
+        this['last_days'] = lastDays;
+    }
+    public get lastDays(): number | undefined {
+        return this['last_days'];
     }
     public withCategory(category: string): ShowEventStatisticsRequest {
         this['category'] = category;

@@ -1,92 +1,92 @@
 
 
 export class ListTrafficMirrorSessionsRequest {
-    public id?: string;
-    public name?: string;
-    public description?: string;
-    private 'traffic_mirror_filter_id'?: string;
-    private 'traffic_mirror_target_id'?: string;
-    private 'traffic_mirror_target_type'?: string;
-    private 'virtual_network_id'?: string;
-    private 'packet_length'?: string;
-    public priority?: string;
-    public enabled?: string;
-    public type?: string;
+    public id?: Array<string>;
+    public name?: Array<string>;
+    public description?: Array<string>;
+    private 'traffic_mirror_filter_id'?: Array<string>;
+    private 'traffic_mirror_target_id'?: Array<string>;
+    private 'traffic_mirror_target_type'?: Array<string>;
+    private 'virtual_network_id'?: Array<number>;
+    private 'packet_length'?: Array<number>;
+    public priority?: Array<number>;
+    public enabled?: boolean;
+    public type?: Array<string>;
     public limit?: number;
     public marker?: string;
     public constructor() { 
     }
-    public withId(id: string): ListTrafficMirrorSessionsRequest {
+    public withId(id: Array<string>): ListTrafficMirrorSessionsRequest {
         this['id'] = id;
         return this;
     }
-    public withName(name: string): ListTrafficMirrorSessionsRequest {
+    public withName(name: Array<string>): ListTrafficMirrorSessionsRequest {
         this['name'] = name;
         return this;
     }
-    public withDescription(description: string): ListTrafficMirrorSessionsRequest {
+    public withDescription(description: Array<string>): ListTrafficMirrorSessionsRequest {
         this['description'] = description;
         return this;
     }
-    public withTrafficMirrorFilterId(trafficMirrorFilterId: string): ListTrafficMirrorSessionsRequest {
+    public withTrafficMirrorFilterId(trafficMirrorFilterId: Array<string>): ListTrafficMirrorSessionsRequest {
         this['traffic_mirror_filter_id'] = trafficMirrorFilterId;
         return this;
     }
-    public set trafficMirrorFilterId(trafficMirrorFilterId: string  | undefined) {
+    public set trafficMirrorFilterId(trafficMirrorFilterId: Array<string>  | undefined) {
         this['traffic_mirror_filter_id'] = trafficMirrorFilterId;
     }
-    public get trafficMirrorFilterId(): string | undefined {
+    public get trafficMirrorFilterId(): Array<string> | undefined {
         return this['traffic_mirror_filter_id'];
     }
-    public withTrafficMirrorTargetId(trafficMirrorTargetId: string): ListTrafficMirrorSessionsRequest {
+    public withTrafficMirrorTargetId(trafficMirrorTargetId: Array<string>): ListTrafficMirrorSessionsRequest {
         this['traffic_mirror_target_id'] = trafficMirrorTargetId;
         return this;
     }
-    public set trafficMirrorTargetId(trafficMirrorTargetId: string  | undefined) {
+    public set trafficMirrorTargetId(trafficMirrorTargetId: Array<string>  | undefined) {
         this['traffic_mirror_target_id'] = trafficMirrorTargetId;
     }
-    public get trafficMirrorTargetId(): string | undefined {
+    public get trafficMirrorTargetId(): Array<string> | undefined {
         return this['traffic_mirror_target_id'];
     }
-    public withTrafficMirrorTargetType(trafficMirrorTargetType: string): ListTrafficMirrorSessionsRequest {
+    public withTrafficMirrorTargetType(trafficMirrorTargetType: Array<string>): ListTrafficMirrorSessionsRequest {
         this['traffic_mirror_target_type'] = trafficMirrorTargetType;
         return this;
     }
-    public set trafficMirrorTargetType(trafficMirrorTargetType: string  | undefined) {
+    public set trafficMirrorTargetType(trafficMirrorTargetType: Array<string>  | undefined) {
         this['traffic_mirror_target_type'] = trafficMirrorTargetType;
     }
-    public get trafficMirrorTargetType(): string | undefined {
+    public get trafficMirrorTargetType(): Array<string> | undefined {
         return this['traffic_mirror_target_type'];
     }
-    public withVirtualNetworkId(virtualNetworkId: string): ListTrafficMirrorSessionsRequest {
+    public withVirtualNetworkId(virtualNetworkId: Array<number>): ListTrafficMirrorSessionsRequest {
         this['virtual_network_id'] = virtualNetworkId;
         return this;
     }
-    public set virtualNetworkId(virtualNetworkId: string  | undefined) {
+    public set virtualNetworkId(virtualNetworkId: Array<number>  | undefined) {
         this['virtual_network_id'] = virtualNetworkId;
     }
-    public get virtualNetworkId(): string | undefined {
+    public get virtualNetworkId(): Array<number> | undefined {
         return this['virtual_network_id'];
     }
-    public withPacketLength(packetLength: string): ListTrafficMirrorSessionsRequest {
+    public withPacketLength(packetLength: Array<number>): ListTrafficMirrorSessionsRequest {
         this['packet_length'] = packetLength;
         return this;
     }
-    public set packetLength(packetLength: string  | undefined) {
+    public set packetLength(packetLength: Array<number>  | undefined) {
         this['packet_length'] = packetLength;
     }
-    public get packetLength(): string | undefined {
+    public get packetLength(): Array<number> | undefined {
         return this['packet_length'];
     }
-    public withPriority(priority: string): ListTrafficMirrorSessionsRequest {
+    public withPriority(priority: Array<number>): ListTrafficMirrorSessionsRequest {
         this['priority'] = priority;
         return this;
     }
-    public withEnabled(enabled: string): ListTrafficMirrorSessionsRequest {
+    public withEnabled(enabled: boolean): ListTrafficMirrorSessionsRequest {
         this['enabled'] = enabled;
         return this;
     }
-    public withType(type: string): ListTrafficMirrorSessionsRequest {
+    public withType(type: Array<string>): ListTrafficMirrorSessionsRequest {
         this['type'] = type;
         return this;
     }

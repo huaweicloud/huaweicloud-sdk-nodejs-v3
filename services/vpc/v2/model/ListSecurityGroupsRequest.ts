@@ -5,6 +5,7 @@ export class ListSecurityGroupsRequest {
     public marker?: string;
     private 'vpc_id'?: string;
     private 'enterprise_project_id'?: string;
+    private 'remote_address_group_id'?: string;
     public constructor() { 
     }
     public withLimit(limit: number): ListSecurityGroupsRequest {
@@ -34,5 +35,15 @@ export class ListSecurityGroupsRequest {
     }
     public get enterpriseProjectId(): string | undefined {
         return this['enterprise_project_id'];
+    }
+    public withRemoteAddressGroupId(remoteAddressGroupId: string): ListSecurityGroupsRequest {
+        this['remote_address_group_id'] = remoteAddressGroupId;
+        return this;
+    }
+    public set remoteAddressGroupId(remoteAddressGroupId: string  | undefined) {
+        this['remote_address_group_id'] = remoteAddressGroupId;
+    }
+    public get remoteAddressGroupId(): string | undefined {
+        return this['remote_address_group_id'];
     }
 }

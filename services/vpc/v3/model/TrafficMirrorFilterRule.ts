@@ -16,7 +16,8 @@ export class TrafficMirrorFilterRule {
     public priority?: number;
     private 'created_at'?: Date;
     private 'updated_at'?: Date;
-    public constructor(id?: string, projectId?: string, description?: string, trafficMirrorFilterId?: string, direction?: string, sourceCidrBlock?: string, destinationCidrBlock?: string, sourcePortRange?: string, destinationPortRange?: string, ethertype?: string, protocol?: string, action?: string, priority?: number, createdAt?: Date, updatedAt?: Date) { 
+    public type?: string;
+    public constructor(id?: string, projectId?: string, description?: string, trafficMirrorFilterId?: string, direction?: string, sourceCidrBlock?: string, destinationCidrBlock?: string, sourcePortRange?: string, destinationPortRange?: string, ethertype?: string, protocol?: string, action?: string, priority?: number, createdAt?: Date, updatedAt?: Date, type?: string) { 
         this['id'] = id;
         this['project_id'] = projectId;
         this['description'] = description;
@@ -32,6 +33,7 @@ export class TrafficMirrorFilterRule {
         this['priority'] = priority;
         this['created_at'] = createdAt;
         this['updated_at'] = updatedAt;
+        this['type'] = type;
     }
     public withId(id: string): TrafficMirrorFilterRule {
         this['id'] = id;
@@ -140,5 +142,9 @@ export class TrafficMirrorFilterRule {
     }
     public get updatedAt(): Date | undefined {
         return this['updated_at'];
+    }
+    public withType(type: string): TrafficMirrorFilterRule {
+        this['type'] = type;
+        return this;
     }
 }

@@ -1,22 +1,23 @@
 
 
 export class ListTrafficMirrorFiltersRequest {
-    public id?: string;
-    public name?: string;
-    public description?: string;
+    public id?: Array<string>;
+    public name?: Array<string>;
+    public description?: Array<string>;
     public limit?: number;
     public marker?: string;
+    public type?: Array<string>;
     public constructor() { 
     }
-    public withId(id: string): ListTrafficMirrorFiltersRequest {
+    public withId(id: Array<string>): ListTrafficMirrorFiltersRequest {
         this['id'] = id;
         return this;
     }
-    public withName(name: string): ListTrafficMirrorFiltersRequest {
+    public withName(name: Array<string>): ListTrafficMirrorFiltersRequest {
         this['name'] = name;
         return this;
     }
-    public withDescription(description: string): ListTrafficMirrorFiltersRequest {
+    public withDescription(description: Array<string>): ListTrafficMirrorFiltersRequest {
         this['description'] = description;
         return this;
     }
@@ -26,6 +27,10 @@ export class ListTrafficMirrorFiltersRequest {
     }
     public withMarker(marker: string): ListTrafficMirrorFiltersRequest {
         this['marker'] = marker;
+        return this;
+    }
+    public withType(type: Array<string>): ListTrafficMirrorFiltersRequest {
+        this['type'] = type;
         return this;
     }
 }

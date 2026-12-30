@@ -12,7 +12,7 @@ export class ListFlowLogsRequest {
     private 'log_topic_id'?: string;
     private 'log_store_type'?: ListFlowLogsRequestLogStoreTypeEnum | string;
     public status?: ListFlowLogsRequestStatusEnum | string;
-    public limit?: string;
+    public limit?: number;
     public marker?: string;
     public constructor() { 
     }
@@ -102,7 +102,7 @@ export class ListFlowLogsRequest {
         this['status'] = status;
         return this;
     }
-    public withLimit(limit: string): ListFlowLogsRequest {
+    public withLimit(limit: number): ListFlowLogsRequest {
         this['limit'] = limit;
         return this;
     }

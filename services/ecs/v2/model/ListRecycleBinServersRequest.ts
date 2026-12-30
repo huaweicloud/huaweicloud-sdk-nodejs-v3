@@ -10,7 +10,7 @@ export class ListRecycleBinServersRequest {
     public name?: string;
     public offset?: string;
     public tags?: Array<string>;
-    private 'tags_key'?: Array<string>;
+    private 'sort_key'?: Array<string>;
     public constructor() { 
     }
     public withAllTenants(allTenants: string): ListRecycleBinServersRequest {
@@ -73,15 +73,15 @@ export class ListRecycleBinServersRequest {
         this['tags'] = tags;
         return this;
     }
-    public withTagsKey(tagsKey: Array<string>): ListRecycleBinServersRequest {
-        this['tags_key'] = tagsKey;
+    public withSortKey(sortKey: Array<string>): ListRecycleBinServersRequest {
+        this['sort_key'] = sortKey;
         return this;
     }
-    public set tagsKey(tagsKey: Array<string>  | undefined) {
-        this['tags_key'] = tagsKey;
+    public set sortKey(sortKey: Array<string>  | undefined) {
+        this['sort_key'] = sortKey;
     }
-    public get tagsKey(): Array<string> | undefined {
-        return this['tags_key'];
+    public get sortKey(): Array<string> | undefined {
+        return this['sort_key'];
     }
 }
 

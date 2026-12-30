@@ -7,11 +7,10 @@ export class CreateClusterInstanceBody {
     private 'volume_type'?: CreateClusterInstanceBodyVolumeTypeEnum | string;
     private 'volume_size'?: number;
     private 'flavor_type'?: string;
-    public constructor(instanceType?: string, instanceNum?: number, flavor?: string, volumeSize?: number) { 
+    public constructor(instanceType?: string, instanceNum?: number, flavor?: string) { 
         this['instance_type'] = instanceType;
         this['instance_num'] = instanceNum;
         this['flavor'] = flavor;
-        this['volume_size'] = volumeSize;
     }
     public withInstanceType(instanceType: CreateClusterInstanceBodyInstanceTypeEnum | string): CreateClusterInstanceBody {
         this['instance_type'] = instanceType;

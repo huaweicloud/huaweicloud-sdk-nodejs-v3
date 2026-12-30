@@ -746,6 +746,10 @@ import { ListFactoryScriptsRequest } from './model/ListFactoryScriptsRequest';
 import { ListFactoryScriptsResponse } from './model/ListFactoryScriptsResponse';
 import { ListFactorySearchBaselineInstancesRequest } from './model/ListFactorySearchBaselineInstancesRequest';
 import { ListFactorySearchBaselineInstancesResponse } from './model/ListFactorySearchBaselineInstancesResponse';
+import { ListFactorySupplementDataDayInstancesRequest } from './model/ListFactorySupplementDataDayInstancesRequest';
+import { ListFactorySupplementDataDayInstancesResponse } from './model/ListFactorySupplementDataDayInstancesResponse';
+import { ListFactorySupplementDataDaysRequest } from './model/ListFactorySupplementDataDaysRequest';
+import { ListFactorySupplementDataDaysResponse } from './model/ListFactorySupplementDataDaysResponse';
 import { ListFactoryTaskCompletionRequest } from './model/ListFactoryTaskCompletionRequest';
 import { ListFactoryTaskCompletionResAverage } from './model/ListFactoryTaskCompletionResAverage';
 import { ListFactoryTaskCompletionResToday } from './model/ListFactoryTaskCompletionResToday';
@@ -1265,6 +1269,8 @@ import { SubNodeLineageConfig } from './model/SubNodeLineageConfig';
 import { SupplementDataRespRows } from './model/SupplementDataRespRows';
 import { SupplementDataRespSupplementDataInstanceTime } from './model/SupplementDataRespSupplementDataInstanceTime';
 import { SupplementDataRespSupplementDataRunTime } from './model/SupplementDataRespSupplementDataRunTime';
+import { SupplementDay } from './model/SupplementDay';
+import { SupplementDayInstance } from './model/SupplementDayInstance';
 import { SyncStatusEnum } from './model/SyncStatusEnum';
 import { SyncStatusStatisticVO } from './model/SyncStatusStatisticVO';
 import { TableApprover } from './model/TableApprover';
@@ -5775,6 +5781,56 @@ export class DataArtsStudioClient {
      */
     public listFactorySearchBaselineInstances(listFactorySearchBaselineInstancesRequest?: ListFactorySearchBaselineInstancesRequest): Promise<ListFactorySearchBaselineInstancesResponse> {
         const options = ParamCreater().listFactorySearchBaselineInstances(listFactorySearchBaselineInstancesRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 查询指定补数据实例在指定日期孵化的作业实例列表，支持按状态、作业名称过滤，支持分页查询。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询补数据实例指定天的作业实例列表
+     * @param {string} workspace 工作空间ID，获取方法请参见[实例ID和工作空间ID](dataartsstudio_02_0350.xml)。
+     * @param {string} instanceName **参数解释**： 补数据实例名称。指定要查询作业实例列表的目标补数据实例名称，可通过\&quot;查询补数据实例列表\&quot;接口获取。 **约束限制**： 不涉及。 **取值范围**： 长度为1~128个字符。 **默认取值**： 不涉及。
+     * @param {number} day **参数解释**： 补数据业务日期，13位毫秒时间戳（当天0点）。可通过\&quot;查询补数据实例的天列表\&quot;接口获取。 **约束限制**： 不涉及。 **取值范围**： 13位毫秒时间戳，当天0点整。 **默认取值**： 不涉及。
+     * @param {string} zoneString **参数解释**： 时区偏移，用于按指定时区解释补数据业务日期。 **约束限制**： 必须传入。 **取值范围**： 形如+08:00的时区偏移，长度为1~6个字符，URL编码为%2B08:00。 **默认取值**： 不涉及。
+     * @param {string} [xProjectId] 项目ID，获取方法请参见[项目ID和账号ID](projectid_accountid.xml)。  多project场景采用AK/SK认证的接口请求，则该字段必选。
+     * @param {string} [status] **参数解释**： 实例运行状态，用于筛选指定状态的作业实例。 **约束限制**： 不涉及。 **取值范围**： 长度为0~32个字符，取值如下： - waiting：等待运行。 - running：运行中。 - success：运行成功。 - fail：运行失败。 - running-exception：运行异常。 - pause：暂停。 - manual-stop：取消。 - freeze：冻结。 - skip-by-depend：跳过。 不传入该参数时查询所有状态。 **默认取值**： 不涉及。
+     * @param {string} [jobName] **参数解释**： 作业名称，用于筛选指定作业的实例。 **约束限制**： 不涉及。 **取值范围**： 长度为0~128个字符。 **默认取值**： 不涉及。
+     * @param {number} [page] **参数解释**： 分页列表的起始页，指定返回第几页的数据。 **约束限制**： 不涉及。 **取值范围**： 大于等于0的整数。 **默认取值**： 0。
+     * @param {number} [size] **参数解释**： 分页返回结果，指定每页最大记录数。 **约束限制**： 不涉及。 **取值范围**： 1~1000的整数。 **默认取值**： 20。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listFactorySupplementDataDayInstances(listFactorySupplementDataDayInstancesRequest?: ListFactorySupplementDataDayInstancesRequest): Promise<ListFactorySupplementDataDayInstancesResponse> {
+        const options = ParamCreater().listFactorySupplementDataDayInstances(listFactorySupplementDataDayInstancesRequest);
+
+         // @ts-ignore
+        options['responseHeaders'] = [''];
+
+        return this.hcClient.sendRequest(options);
+    }
+
+    /**
+     * 查询指定补数据实例的补数据天列表，支持分页查询。
+     * 
+     * Please refer to HUAWEI cloud API Explorer for details.
+     *
+     * @summary 查询补数据实例的天列表
+     * @param {string} workspace 工作空间ID，获取方法请参见[实例ID和工作空间ID](dataartsstudio_02_0350.xml)。
+     * @param {string} instanceName **参数解释**： 补数据实例名称。指定要查询天列表的目标补数据实例名称，可通过\&quot;查询补数据实例列表\&quot;接口获取。 **约束限制**： 不涉及。 **取值范围**： 长度为1~128个字符。 **默认取值**： 不涉及。
+     * @param {string} [xProjectId] 项目ID，获取方法请参见[项目ID和账号ID](projectid_accountid.xml)。  多project场景采用AK/SK认证的接口请求，则该字段必选。
+     * @param {number} [page] **参数解释**： 分页列表的起始页，指定返回第几页的数据。 **约束限制**： 不涉及。 **取值范围**： 大于等于0的整数。 **默认取值**： 0。
+     * @param {number} [size] **参数解释**： 分页返回结果，指定每页最大记录数。 **约束限制**： 不涉及。 **取值范围**： 1~1000的整数。 **默认取值**： 20。
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listFactorySupplementDataDays(listFactorySupplementDataDaysRequest?: ListFactorySupplementDataDaysRequest): Promise<ListFactorySupplementDataDaysResponse> {
+        const options = ParamCreater().listFactorySupplementDataDays(listFactorySupplementDataDaysRequest);
 
          // @ts-ignore
         options['responseHeaders'] = [''];
@@ -23101,6 +23157,169 @@ export const ParamCreater = function () {
 
             options.queryParams = localVarQueryParameter;
             options.pathParams = { 'instance_id': instanceId, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 查询指定补数据实例在指定日期孵化的作业实例列表，支持按状态、作业名称过滤，支持分页查询。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        listFactorySupplementDataDayInstances(listFactorySupplementDataDayInstancesRequest?: ListFactorySupplementDataDayInstancesRequest) {
+            const options = {
+                method: "GET",
+                url: "/v2/{project_id}/factory/supplement-data/{instance_name}/{day}/instances",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let workspace;
+            
+            let instanceName;
+            
+            let day;
+            
+            let zoneString;
+            
+            let xProjectId;
+            
+            let status;
+            
+            let jobName;
+            
+            let page;
+            
+            let size;
+
+            if (listFactorySupplementDataDayInstancesRequest !== null && listFactorySupplementDataDayInstancesRequest !== undefined) {
+                if (listFactorySupplementDataDayInstancesRequest instanceof ListFactorySupplementDataDayInstancesRequest) {
+                    workspace = listFactorySupplementDataDayInstancesRequest.workspace;
+                    instanceName = listFactorySupplementDataDayInstancesRequest.instanceName;
+                    day = listFactorySupplementDataDayInstancesRequest.day;
+                    zoneString = listFactorySupplementDataDayInstancesRequest.zoneString;
+                    xProjectId = listFactorySupplementDataDayInstancesRequest.xProjectId;
+                    status = listFactorySupplementDataDayInstancesRequest.status;
+                    jobName = listFactorySupplementDataDayInstancesRequest.jobName;
+                    page = listFactorySupplementDataDayInstancesRequest.page;
+                    size = listFactorySupplementDataDayInstancesRequest.size;
+                } else {
+                    workspace = listFactorySupplementDataDayInstancesRequest['workspace'];
+                    instanceName = listFactorySupplementDataDayInstancesRequest['instance_name'];
+                    day = listFactorySupplementDataDayInstancesRequest['day'];
+                    zoneString = listFactorySupplementDataDayInstancesRequest['zone_string'];
+                    xProjectId = listFactorySupplementDataDayInstancesRequest['X-Project-Id'];
+                    status = listFactorySupplementDataDayInstancesRequest['status'];
+                    jobName = listFactorySupplementDataDayInstancesRequest['job_name'];
+                    page = listFactorySupplementDataDayInstancesRequest['page'];
+                    size = listFactorySupplementDataDayInstancesRequest['size'];
+                }
+            }
+
+        
+            if (instanceName === null || instanceName === undefined) {
+            throw new RequiredError('instanceName','Required parameter instanceName was null or undefined when calling listFactorySupplementDataDayInstances.');
+            }
+            if (day === null || day === undefined) {
+            throw new RequiredError('day','Required parameter day was null or undefined when calling listFactorySupplementDataDayInstances.');
+            }
+            if (zoneString === null || zoneString === undefined) {
+                throw new RequiredError('zoneString','Required parameter zoneString was null or undefined when calling listFactorySupplementDataDayInstances.');
+            }
+            if (zoneString !== null && zoneString !== undefined) {
+                localVarQueryParameter['zone_string'] = zoneString;
+            }
+            if (status !== null && status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+            if (jobName !== null && jobName !== undefined) {
+                localVarQueryParameter['job_name'] = jobName;
+            }
+            if (page !== null && page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+            if (size !== null && size !== undefined) {
+                localVarQueryParameter['size'] = size;
+            }
+            if (workspace !== undefined && workspace !== null) {
+                localVarHeaderParameter['workspace'] = String(workspace);
+            }
+            if (xProjectId !== undefined && xProjectId !== null) {
+                localVarHeaderParameter['X-Project-Id'] = String(xProjectId);
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.pathParams = { 'instance_name': instanceName,'day': day, };
+            options.headers = localVarHeaderParameter;
+            return options;
+        },
+    
+        /**
+         * 查询指定补数据实例的补数据天列表，支持分页查询。
+         * 
+         * Please refer to HUAWEI cloud API Explorer for details.
+         */
+        listFactorySupplementDataDays(listFactorySupplementDataDaysRequest?: ListFactorySupplementDataDaysRequest) {
+            const options = {
+                method: "GET",
+                url: "/v2/{project_id}/factory/supplement-data/{instance_name}/days",
+                contentType: "application/json",
+                queryParams: {},
+                pathParams: {},
+                headers: {}
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            
+            let workspace;
+            
+            let instanceName;
+            
+            let xProjectId;
+            
+            let page;
+            
+            let size;
+
+            if (listFactorySupplementDataDaysRequest !== null && listFactorySupplementDataDaysRequest !== undefined) {
+                if (listFactorySupplementDataDaysRequest instanceof ListFactorySupplementDataDaysRequest) {
+                    workspace = listFactorySupplementDataDaysRequest.workspace;
+                    instanceName = listFactorySupplementDataDaysRequest.instanceName;
+                    xProjectId = listFactorySupplementDataDaysRequest.xProjectId;
+                    page = listFactorySupplementDataDaysRequest.page;
+                    size = listFactorySupplementDataDaysRequest.size;
+                } else {
+                    workspace = listFactorySupplementDataDaysRequest['workspace'];
+                    instanceName = listFactorySupplementDataDaysRequest['instance_name'];
+                    xProjectId = listFactorySupplementDataDaysRequest['X-Project-Id'];
+                    page = listFactorySupplementDataDaysRequest['page'];
+                    size = listFactorySupplementDataDaysRequest['size'];
+                }
+            }
+
+        
+            if (instanceName === null || instanceName === undefined) {
+            throw new RequiredError('instanceName','Required parameter instanceName was null or undefined when calling listFactorySupplementDataDays.');
+            }
+            if (page !== null && page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+            if (size !== null && size !== undefined) {
+                localVarQueryParameter['size'] = size;
+            }
+            if (workspace !== undefined && workspace !== null) {
+                localVarHeaderParameter['workspace'] = String(workspace);
+            }
+            if (xProjectId !== undefined && xProjectId !== null) {
+                localVarHeaderParameter['X-Project-Id'] = String(xProjectId);
+            }
+
+            options.queryParams = localVarQueryParameter;
+            options.pathParams = { 'instance_name': instanceName, };
             options.headers = localVarHeaderParameter;
             return options;
         },
